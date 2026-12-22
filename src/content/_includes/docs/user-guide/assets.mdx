@@ -21,12 +21,12 @@ A common pattern: model the physical structure with assets (`Building → Floor 
 1. Navigate to **Devices & assets &#8702; Assets**.
 2. Click **+ Add asset** and select **Add new asset** — or **Import assets** to create many at once from a CSV file (see <DocLink product={props.product} path='user-guide/provisioning/#bulk-provisioning' target="_blank">Bulk Provisioning</DocLink>).
 3. Enter a **Name** (must be unique within the tenant).
-4. Optionally select an <DocLink product={props.product} path='user-guide/asset-profiles' target="_blank">Asset profile</DocLink> (defaults to `default`), **Label**, or **Description**.
+4. Optionally enter a **Label**, change the <DocLink product={props.product} path='user-guide/asset-profiles' target="_blank">Asset profile</DocLink> (preselected with the tenant's default asset profile), or add a **Description**.
 5. Click **Add**.
 </Steps>
 
 <Aside type="tip">
-  The creation form also includes a standalone <strong>Assign to customer</strong> field, plus an <strong>Owner and groups</strong> section (<strong>Owner</strong> — Tenant or a specific Customer — and <strong>Groups</strong>) for organization and access control.
+  Below these fields, the <strong>Owner and groups</strong> section sets the asset's <strong>Owner</strong> (the Tenant or a specific Customer) and the <strong>Groups</strong> it belongs to, for organization and access control.
 </Aside>
 
 <Aside type="tip">
@@ -107,14 +107,14 @@ You can create, view, edit, and delete <DocLink product={props.product} path='us
 **Add a relation:**
 <Steps>
 1. Open the asset details → **Relations** tab.
-2. Select the direction: **From** (outbound) or **To** (inbound).
+2. In **Direction**, select **From** (outbound) or **To** (inbound).
 3. Click **+**.
-4. Set the **Relation type** and choose the target entity — see <DocLink product={props.product} path='user-guide/digital-twins/relations/#relation-types' target="_blank">Relation Types</DocLink> for the full list (Contains, Manages, Uses, Supports).
+4. Set the **Relation type** (`Contains`, `Manages`, or any other type; see <DocLink product={props.product} path='user-guide/digital-twins/relations/#relation-types' target="_blank">Relation Types</DocLink>). In **To entity** (or **From entity** when **Direction** is **To**), select the entity type and one or more entities of that type.
 5. Click **Add**.
 </Steps>
 
 <Aside type="tip">
-  Relations are directional. Use "From" to define relations originating from the current asset, or "To" to show relations pointing to this asset.
+  Relations are directional. Select **From** to list relations that start at this asset, or **To** to list relations that point to it.
 </Aside>
 
 ## Troubleshooting

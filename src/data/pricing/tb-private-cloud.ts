@@ -1,4 +1,11 @@
 import type { PrivateCloudData, AddOnItem } from './types';
+import {
+	MOBILE_APP_SERVICE,
+	MOBILE_APP_SERVICE_CARD_DESCRIPTION,
+	MOBILE_APP_SERVICE_CARD_TOOLTIP,
+	MOBILE_APP_SERVICE_NAME,
+	mobileAppServiceFaqId,
+} from './mobile-app-service';
 
 import edgeIcon from '../../assets/pricing/edge-add-on-icon.svg?raw';
 import trendzIcon from '../../assets/pricing/trendz-add-on-icon.svg?raw';
@@ -35,7 +42,7 @@ export const tbPrivateCloudData: PrivateCloudData = {
 					text: '500 GB of storage included',
 					faqId: 'tb-private-cloud-what-telemetry-storage-is-included-and-what-data-consumes-it',
 					faqTooltip:
-						'Includes 500 GB to store your platform data (telemetry, attributes, events, files). Near the limit: prune old data, add storage, or upgrade plan.',
+						'Includes 500 GB of provisioned storage for all data services, replicas included. Above 500 GB: $0.50 per GB per month, with notice first.',
 				},
 				{
 					text: '$0.10 /extra device',
@@ -72,7 +79,7 @@ export const tbPrivateCloudData: PrivateCloudData = {
 					text: '1 TB of storage included',
 					faqId: 'tb-private-cloud-what-telemetry-storage-is-included-and-what-data-consumes-it',
 					faqTooltip:
-						'Includes 1 TB to store your platform data (telemetry, attributes, events, files). Near the limit: prune old data, add storage, or upgrade plan.',
+						'Includes 1 TB of provisioned storage for all data services, replicas included. Above 1 TB: $0.50 per GB per month, with notice first.',
 				},
 				{
 					text: '$0.09 /extra device',
@@ -109,7 +116,7 @@ export const tbPrivateCloudData: PrivateCloudData = {
 					text: '2 TB of storage included',
 					faqId: 'tb-private-cloud-what-telemetry-storage-is-included-and-what-data-consumes-it',
 					faqTooltip:
-						'Includes 2 TB to store your platform data (telemetry, attributes, events, files). Near the limit: prune old data, add storage, or upgrade plan.',
+						'Includes 2 TB of provisioned storage for all data services, replicas included. Above 2 TB: $0.50 per GB per month, with notice first.',
 				},
 				{
 					text: '$0.08 /extra device',
@@ -194,14 +201,14 @@ export const tbPrivateCloudAddOns: AddOnItem[] = [
 	},
 	{
 		id: 'pc-mobile',
-		name: 'White-labeled Mobile App',
-		description: 'Customizable mobile application',
+		name: MOBILE_APP_SERVICE_NAME,
+		description: MOBILE_APP_SERVICE_CARD_DESCRIPTION,
 		icon: mobileIcon,
-		priceUsd: 99,
+		priceUsd: MOBILE_APP_SERVICE.monthlyUsd,
 		period: '/month',
-		setupFee: 1000,
-		faqId: 'tb-private-cloud-what-is-included-in-the-white-labeled-mobile-app-add-on',
-		faqTooltip:
-			'Launch a client-ready mobile app under your brand \u2014 your name, logo, colors, and a fully polished look & feel \u2014 so customers experience your product, not a third-party app.',
+		setupFee: MOBILE_APP_SERVICE.setupFeeUsd,
+		unit: 'app',
+		faqId: mobileAppServiceFaqId('private-cloud', 'included'),
+		faqTooltip: MOBILE_APP_SERVICE_CARD_TOOLTIP,
 	},
 ];
