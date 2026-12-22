@@ -8,6 +8,9 @@ import TabItem from '@components/TabItem.astro';
 The **Analytics view** widget shows a saved Trendz view on a ThingsBoard dashboard. This page shows how to add the
 widget, filter it by a dashboard alias, set up its settings, and react to clicks inside the view.
 
+To see what views you can create in Trendz, go to
+<DocLink product={props.product} path='visualizations-overview'>Visualizations overview</DocLink>.
+
 <ImageGallery images={[
   {
     src: '/src/assets/images/trendz/widgets/view/welcome-heatmap.webp',
@@ -242,8 +245,10 @@ into a filter of the view.
   },
 ]} />
 
+<Aside type="note">
 If you shared the view from Trendz with **Create alias from filter** turned on, all of this already works. Trendz
 created the table and the alias for you, so you can skip the steps below.
+</Aside>
 
 ### Set up the alias
 
@@ -322,146 +327,159 @@ Now users need a way to select an entity. Use one of these:
   to the table and turn on **Set entity from widget**.
 - **A Trendz table**: See [Click a table row to select an entity](#click-a-table-row-to-select-an-entity).
 
-<Aside type="tip">
+<Aside type="note">
 If the view still shows all data, check **Filter name**. It must be the same as the filter name in the view, including
 capital letters.
 </Aside>
 
 ## Widget settings
 
-The widget settings are on the **Appearance** tab of the widget editor. To open them, click **Edit mode** on the
-dashboard and click **Edit widget** on the view.
+To open the settings, click **Edit mode** on the dashboard and click **Edit widget** on the view. The widget editor has
+five tabs. Most of the time you need only **Appearance**.
+
+- **Data**: Needs only the entity alias, and only if you
+  [filter the view by a dashboard alias](#filter-by-dashboard-alias). Otherwise, leave it empty.
+- **Appearance**: Holds the settings of the view in five blocks:
+  - [Data settings](#data-settings): view and dates.
+  - [Display settings](#display-settings): cancel button.
+  - [Real-time update](#real-time-update): automatic refresh.
+  - [Filter settings](#filter-settings): alias filter.
+  - [Filter change event](#filter-change-event): shared filters.
+- **Actions**: Sets what happens when a user clicks the view. See [Configure widget actions](#configure-widget-actions).
+- **Widget card** and **Layout**: Work the same as in any ThingsBoard widget.
+
+### Data settings
+
+Choose the view and the date range it shows.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/view/settings-1-form.webp',
-    alt: 'Appearance tab of the Analytics view widget editor with four blocks: Data settings with View URL, Use dashboard time window, and Enable view caching, then Display settings, Real-time update, and Filter settings',
-    caption: 'Data settings, Display settings, Real-time update, and Filter settings.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/view/settings-2-form-bottom.webp',
-    alt: 'Bottom of the Appearance tab with the Filter change event block: Broadcast filter change event, Listen filter change event, and Filter change event name',
-    caption: 'Filter change event at the bottom of the tab.',
+    src: '/src/assets/images/trendz/widgets/view/settings-data.webp',
+    alt: 'Appearance tab with the Data settings block highlighted: View URL, Use dashboard time window, and Enable view caching',
+    caption: 'Data settings.',
   },
 ]} />
 
-The table lists every setting, block by block.
+- **View URL**: The link to the view, from **Copy Link For Widget** in Trendz. This field is required.
+- **Use dashboard time window**: The view takes its date range, grouping, and time zone from the dashboard. When it is
+  off, the view uses the date range saved in Trendz. Off by default.
 
-| Block | Setting | Default | What it does |
-|---|---|---|---|
-| Data settings | **View URL** | Empty, required | The link to the view, from **Copy Link For Widget** in Trendz. |
-| Data settings | **Use dashboard time window** | Off | The view takes its date range, grouping, and time zone from the dashboard. See [Use the dashboard time window](#use-the-dashboard-time-window). |
-| Data settings | **Enable view caching** | On | The widget reuses a view result that it already built while the dashboard page is open. Turn it off to build the view again every time. |
-| Display settings | **Show button for cancel view loading** | Off | Shows a **Cancel loading** button while the view builds. |
-| Real-time update | **Update data in real-time** | Off | Builds the view again at a fixed interval. You can turn it on when **Use dashboard time window** is on. See [Refresh data automatically](#refresh-data-automatically). |
-| Real-time update | **Interval for updating data in real-time** | 1 minute | How often the view builds again. |
-| Filter settings | **Filter name** | Empty | The view filter that follows the dashboard alias. See [Filter by dashboard alias](#filter-by-dashboard-alias). |
-| Filter settings | **Save filters selection** | Off | Stores the filter selection of the view for the current user. The selection comes back when the user opens the dashboard again. |
-| Filter change event | **Broadcast filter change event** | Off | Sends the filter selection of this view to the other views. See [Share filters between views](#share-filters-between-views). |
-| Filter change event | **Listen filter change event** | Off | Applies filter selections that come from the other views. |
-| Filter change event | **Filter change event name** | `analytics-filter` | The channel for filter selections. You can change it when **Broadcast** or **Listen** is on. |
+  <ImageGallery images={[
+    {
+      src: '/src/assets/images/trendz/widgets/view/time-window-2-toggle.webp',
+      alt: 'Appearance tab with Use dashboard time window turned on and highlighted',
+      caption: 'Turn on Use dashboard time window.',
+    },
+    {
+      src: '/src/assets/images/trendz/widgets/view/time-window-month.webp',
+      alt: 'Dashboard with the time window set to Current month so far and the view showing Dec 1 to Dec 22, both highlighted',
+      caption: 'The dashboard shows the current month, and so does the view.',
+    },
+    {
+      src: '/src/assets/images/trendz/widgets/view/time-window-week.webp',
+      alt: 'Dashboard with the time window set to Previous week and the view showing Dec 14 to Dec 20, both highlighted',
+      caption: 'The dashboard shows the previous week, and the view follows.',
+    },
+  ]} />
 
-The other tabs of the widget editor work as in any ThingsBoard widget. The **Data** tab holds the datasource for
-the alias. The **Actions** tab holds the widget actions, described in
-[Configure widget actions](#configure-widget-actions).
+- **Enable view caching**: While the dashboard page is open, the widget reuses a view result that it already built. Turn
+  it off to build the view again every time. On by default.
 
-### Use the dashboard time window
+### Display settings
 
-By default, the view uses the date range saved in Trendz. Turn on **Use dashboard time window** to let the dashboard
-choose the range instead. When a user changes the dashboard time window, the view builds again for the new range.
+Let users stop a view that builds for too long.
 
-<Steps>
-1. Open the dashboard in ThingsBoard, click **Edit mode**, and click **Edit widget** on the view.
-2. On the **Appearance** tab, turn on **Use dashboard time window**.
-3. Click **Apply**, close the editor, and click **Save**.
-4. Change the dashboard time window. The view shows the same range.
-</Steps>
+- **Show button for cancel view loading**: Shows a **Cancel loading** button while the view builds. Off by default.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/view/time-window-1-edit-widget.webp',
-    alt: 'Dashboard in edit mode with the Edit widget button of the view highlighted',
-    caption: 'Step 1: Edit widget.',
+    src: '/src/assets/images/trendz/widgets/view/settings-display.webp',
+    alt: 'Appearance tab with the Display settings block highlighted: Show button for cancel view loading',
+    caption: 'Display settings.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/view/time-window-2-toggle.webp',
-    alt: 'Appearance tab with Use dashboard time window turned on and highlighted',
-    caption: 'Step 2: Use dashboard time window.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/view/time-window-3-apply.webp',
-    alt: 'Widget editor with the Apply button highlighted',
-    caption: 'Step 3: Apply.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/view/time-window-4-result.webp',
-    alt: 'Dashboard with the time window set to Current month so far and the view showing the same range, from Dec 1 to Dec 22, both highlighted',
-    caption: 'Step 4: the view follows the dashboard.',
+    src: '/src/assets/images/trendz/widgets/view/settings-display-cancel-loading.webp',
+    alt: 'Dashboard with a view that is still building: a spinner, the time spent for loading, and the Cancel loading button highlighted',
+    caption: 'The Cancel loading button while the view builds.',
   },
 ]} />
 
-The widget also takes the time zone of the dashboard. It sets the view grouping from the grouping interval of the
-dashboard time window:
+### Real-time update
 
-| Dashboard grouping interval | View grouping |
-|---|---|
-| Less than 1 hour | Minute |
-| 1 hour to less than 1 day | Hour |
-| 1 day to less than 7 days | Day |
-| 7 days to less than 30 days | Week |
-| 30 days to less than 365 days | Month |
-| 365 days or more | Year |
-
-### Refresh data automatically
-
-The widget can build the view again at a fixed interval. Use it for dashboards that stay open, for example on a wall
-screen.
-
-<Steps>
-1. Open the dashboard in ThingsBoard, click **Edit mode**, and click **Edit widget** on the view.
-2. On the **Appearance** tab, turn on **Use dashboard time window**.
-3. In **Real-time update**, turn on **Update data in real-time** and enter the interval in minutes.
-4. Click **Apply**, close the editor, and click **Save**.
-5. Set the dashboard time window to **Realtime**.
-</Steps>
+Build the view again at a fixed interval. Use it for dashboards that stay open, for example on a wall screen.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/view/refresh-1-edit-widget.webp',
-    alt: 'Dashboard in edit mode with the Edit widget button of the view highlighted',
-    caption: 'Step 1: Edit widget.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/view/refresh-2-time-window.webp',
-    alt: 'Appearance tab with Use dashboard time window turned on and highlighted',
-    caption: 'Step 2: Use dashboard time window.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/view/refresh-3-interval.webp',
-    alt: 'Real-time update block with Update data in real-time turned on and the interval set to 5 minutes, both highlighted',
-    caption: 'Step 3: Update data in real-time and the interval.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/view/refresh-4-apply.webp',
-    alt: 'Widget editor with the Apply button highlighted',
-    caption: 'Step 4: Apply.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/view/refresh-5-realtime.webp',
-    alt: 'Dashboard with the Realtime time window highlighted in the toolbar',
-    caption: 'Step 5: a Realtime time window.',
+    src: '/src/assets/images/trendz/widgets/view/settings-real-time.webp',
+    alt: 'Appearance tab with the Real-time update block highlighted: Update data in real-time and Interval for updating data in real-time',
+    caption: 'Real-time update.',
   },
 ]} />
 
-<Aside type="caution">
+- **Update data in real-time**: Turns the updates on. You can change it only when **Use dashboard time window** is on.
+  Off by default.
+- **Interval for updating data in real-time**: How often the view builds again, in minutes. The default is 1 minute.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/view/refresh-on.webp',
+    alt: 'Appearance tab with Update data in real-time turned on and the interval set to 1 minute, both highlighted',
+    caption: 'Turn on Update data in real-time and set the interval.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/view/refresh-before.webp',
+    alt: 'Dashboard with a view that shows data up to 14:06:09, with the date range highlighted',
+    caption: 'The view shows data up to 14:06.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/view/refresh-after.webp',
+    alt: 'The same view one minute later, showing data up to 14:07:09, with the date range highlighted',
+    caption: 'One minute later, the view refreshes itself and shows data up to 14:07.',
+  },
+]} />
+
+<Aside type="note">
 The view refreshes only while the dashboard time window is **Realtime**. With **History**, it does not refresh. The
 interval must be at least 0.5 minutes.
 </Aside>
 
-### Share filters between views
+### Filter settings
+
+Connect a view filter to the dashboard and keep the filter selection of each user.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/view/settings-filter.webp',
+    alt: 'Appearance tab with the Filter settings block highlighted: Filter name and Save filters selection',
+    caption: 'Filter settings.',
+  },
+]} />
+
+- **Filter name**: The view filter that follows the dashboard alias. Empty by default. For details, see
+  [Filter by dashboard alias](#filter-by-dashboard-alias).
+- **Save filters selection**: Stores the filter selection of the view for the current user. The selection comes back
+  when the user opens the dashboard again. Off by default.
+
+### Filter change event
 
 Views on one dashboard can share filter selections. A user changes a filter in one view, and the other views show
 the same selection. You do not need an alias for this.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/view/settings-filter-event.webp',
+    alt: 'Appearance tab with the Filter change event block highlighted: Broadcast filter change event, Listen filter change event, and Filter change event name',
+    caption: 'Filter change event.',
+  },
+]} />
+
+- **Broadcast filter change event**: Sends the filter selection of this view to the other views. Off by default.
+- **Listen filter change event**: Applies filter selections that come from the other views. Off by default.
+- **Filter change event name**: The channel for filter selections. Views share selections only when the name is the
+  same, so give each group of views its own name. The default is `analytics-filter`. You can change it when
+  **Broadcast** or **Listen** is on.
+
+**Share a filter between two views**
 
 <ImageGallery images={[
   {
@@ -471,76 +489,80 @@ the same selection. You do not need an alias for this.
   },
 ]} />
 
-Both views need a filter with the same name.
-
 <Steps>
-1. Open the dashboard in ThingsBoard, click **Edit mode**, and click **Edit widget** on the view that
-   sends the selection.
-2. In **Filter change event**, turn on **Broadcast filter change event** and click **Apply**.
-3. Close the editor and click **Edit widget** on the view that receives the selection.
-4. In **Filter change event**, turn on **Listen filter change event** and click **Apply**.
-5. Close the editor and click **Save**.
-6. Change the filter in the first view. The second view applies the same selection.
+1. Make sure both views have a filter with the same name.
+2. In the settings of the main view, turn on **Broadcast filter change event** and click **Apply**.
+3. In the settings of the dependent view, turn on **Listen filter change event** and click **Apply**.
+4. Make sure **Filter change event name** is the same in both views.
+5. Save the dashboard and change the filter in the main view. The dependent view applies the same selection.
 </Steps>
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/view/shared-1-edit-widget.webp',
-    alt: 'Dashboard in edit mode with a table view and a bar chart view, and the Edit widget button of the table highlighted',
-    caption: 'Step 1: Edit widget on the first view.',
+    src: '/src/assets/images/trendz/widgets/view/shared-same-filter.webp',
+    alt: 'Dashboard with a table view and a bar chart view that both have a Campus filter, both highlighted',
+    caption: 'Step 1: the same filter in both views.',
   },
   {
     src: '/src/assets/images/trendz/widgets/view/shared-2-broadcast.webp',
     alt: 'Filter change event block with Broadcast filter change event turned on, and the Apply button, both highlighted',
-    caption: 'Step 2: Broadcast filter change event and Apply.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/view/shared-3-edit-other.webp',
-    alt: 'Dashboard in edit mode with the Edit widget button of the bar chart highlighted',
-    caption: 'Step 3: Edit widget on the second view.',
+    caption: 'Step 2: Broadcast filter change event in the main view.',
   },
   {
     src: '/src/assets/images/trendz/widgets/view/shared-4-listen.webp',
     alt: 'Filter change event block with Listen filter change event turned on, and the Apply button, both highlighted',
-    caption: 'Step 4: Listen filter change event and Apply.',
+    caption: 'Step 3: Listen filter change event in the dependent view.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/view/shared-5-save.webp',
-    alt: 'Dashboard in edit mode with the Save button highlighted',
-    caption: 'Step 5: Save.',
+    src: '/src/assets/images/trendz/widgets/view/shared-event-name-main.webp',
+    alt: 'Settings of the main view with Filter change event name set to analytics-filter and highlighted',
+    caption: 'Step 4: the event name in the main view.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/view/shared-event-name-dependent.webp',
+    alt: 'Settings of the dependent view with Filter change event name set to analytics-filter and highlighted',
+    caption: 'Step 4: the same event name in the dependent view.',
   },
   {
     src: '/src/assets/images/trendz/widgets/view/shared-6-result.webp',
     alt: 'Dashboard where the Campus filter is South campus in both the table and the bar chart, both highlighted',
-    caption: 'Step 6: one filter for both views.',
+    caption: 'Step 5: one filter for both views.',
   },
 ]} />
 
-To keep groups of views apart, give each group its own **Filter change event name**. Views share selections only when
-the name is the same.
-
-To keep the selection between visits, turn on **Save filters selection**. The widget stores the selection for the
-current user and restores it when the user opens the dashboard again.
-
 ## Configure widget actions
 
-Widget actions run when a user clicks inside the view. You add them on the **Actions** tab of the widget editor. The
-widget offers these action sources:
+With widget actions, a dashboard reacts to clicks in the view. Here are three actions that can fit your solution:
 
-| Action source | When it fires |
-|---|---|
-| **date-selected** | A user clicks a day in a calendar view. |
-| **On row click** | A user clicks a table row or a chart item that has an entity. |
-| **Widget header button** | A user clicks a button that you add to the widget header. |
-| **On HTML element click** | A user clicks an HTML element of the widget. |
-
-Each source supports the standard ThingsBoard action types, like **Update current dashboard state**,
-**Navigate to new dashboard state**, **Open URL**, or **Custom action**.
+- [Click a calendar date to set the time window](#click-a-calendar-date-to-set-the-time-window)
+- [Click a table row to select an entity](#click-a-table-row-to-select-an-entity)
+- [Click a table row to fill an alias with related entities](#click-a-table-row-to-fill-an-alias-with-related-entities)
 
 ### Click a calendar date to set the time window
 
-A user clicks a day in a calendar view, and the other views show that day. Turn on
-[Use dashboard time window](#use-the-dashboard-time-window) in the other views first.
+A user clicks a day in a calendar view, and the other views show that day.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/view/demo-date-1.webp',
+    alt: 'Dashboard with a calendar view and a line chart that shows Dec 1 to Dec 15',
+    caption: 'Before a click, the chart shows two weeks.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/view/demo-date-2.webp',
+    alt: 'Dashboard with December 9 selected in the calendar, and the dashboard time window and the line chart set to that day, all highlighted',
+    caption: 'A click on December 9 shows that day.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/view/demo-date-3.webp',
+    alt: 'Dashboard with August 12 selected in the calendar, and the dashboard time window and the line chart set to that day, all highlighted',
+    caption: 'A click on August 12 shows another day.',
+  },
+]} />
+
+**How to set up**
+
+Turn on [Use dashboard time window](#data-settings) in the other views first.
 
 <Steps>
 1. Open the dashboard in ThingsBoard, click **Edit mode**, and click **Edit widget** on the calendar
@@ -557,7 +579,6 @@ A user clicks a day in a calendar view, and the other views show that day. Turn 
    ```
 
 5. Click **Apply**, close the editor, and click **Save**.
-6. Click a day in the calendar. The dashboard time window changes to that day.
 </Steps>
 
 <ImageGallery images={[
@@ -586,24 +607,44 @@ A user clicks a day in a calendar view, and the other views show that day. Turn 
     alt: 'Actions tab with the new action in the list and the Apply button highlighted',
     caption: 'Step 5: Apply.',
   },
-  {
-    src: '/src/assets/images/trendz/widgets/view/date-6-result.webp',
-    alt: 'Dashboard with December 9 selected in the calendar, the dashboard time window set to that day, and the line chart showing the same day, with both ranges highlighted',
-    caption: 'Step 6: the dashboard shows the selected day.',
-  },
 ]} />
 
 ### Click a table row to select an entity
 
-A user clicks a row in a table view, and the other widgets show the entity of that row. The other widgets need an
-**Entity from dashboard state** alias. For details, see [Set up the alias](#set-up-the-alias).
+A user clicks a row in a table view, and the other widgets show the entity of that row.
 
-**Choose the entity in Trendz**
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/view/demo-row-1.webp',
+    alt: 'Dashboard with a table view of buildings and a line chart that shows the default building',
+    caption: 'Before a click, the chart shows the default building.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/view/demo-row-2.webp',
+    alt: 'Dashboard with the South Office Block row selected in the table, and the Building filter of the line chart set to South Office Block, both highlighted',
+    caption: 'A click on a row shows its building in the chart.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/view/demo-row-3.webp',
+    alt: 'Dashboard with the North Lecture Hall A row selected in the table, and the Building filter of the line chart set to North Lecture Hall A, both highlighted',
+    caption: 'A click on another row changes the chart.',
+  },
+]} />
+
+**How to set up**
+
+The other widgets need an **Entity from dashboard state** alias. If you do not have one, [set up the alias](#set-up-the-alias)
+first.
 
 <Steps>
 1. Open the table view in Trendz and click **View settings**.
-2. In **View Mode fields**, select the entity in **Row click entity** and click **Save changes**. The table must have
-   a field of this entity.
+2. In <DocLink product={props.product} path='view-settings#view-mode-fields'>View Mode fields</DocLink>, select the entity
+   in **Row click entity** and click **Save changes**. The table must have a field of this entity.
+3. Open the dashboard in ThingsBoard, click **Edit mode**, and click **Edit widget** on the table view.
+4. On the **Actions** tab, click **Add action** (+).
+5. Set **Action source** to **On row click**, enter a name, and set **Action** to **Update current dashboard state**.
+   Keep **Set entity from widget** turned on and click **Add**.
+6. Click **Apply**, close the editor, and click **Save**.
 </Steps>
 
 <ImageGallery images={[
@@ -617,62 +658,65 @@ A user clicks a row in a table view, and the other widgets show the entity of th
     alt: 'Chart settings panel with Row click entity set to Building, and the Save changes button, both highlighted',
     caption: 'Step 2: Row click entity and Save changes.',
   },
-]} />
-
-**Add the action in ThingsBoard**
-
-<Steps>
-1. Open the dashboard in ThingsBoard, click **Edit mode**, and click **Edit widget** on the table view.
-2. On the **Actions** tab, click **Add action** (+).
-3. Set **Action source** to **On row click**, enter a name, and set **Action** to **Update current dashboard state**.
-   Keep **Set entity from widget** turned on and click **Add**.
-4. Click **Apply**, close the editor, and click **Save**.
-5. Click a row in the table. The other widgets show the entity of the row.
-</Steps>
-
-<ImageGallery images={[
   {
     src: '/src/assets/images/trendz/widgets/view/row-3-edit-widget.webp',
     alt: 'Dashboard in edit mode with a table view and a line chart view, and the Edit widget button of the table highlighted',
-    caption: 'Step 1: Edit widget.',
+    caption: 'Step 3: Edit widget.',
   },
   {
     src: '/src/assets/images/trendz/widgets/view/row-4-add-action.webp',
     alt: 'Actions tab of the widget editor with the Add action button highlighted',
-    caption: 'Step 2: Add action.',
+    caption: 'Step 4: Add action.',
   },
   {
     src: '/src/assets/images/trendz/widgets/view/row-5-action-dialog.webp',
     alt: 'Add action dialog with Action source On row click, a name, Action Update current dashboard state, Set entity from widget turned on, and the Add button, all highlighted',
-    caption: 'Step 3: Action source, Name, Action, and Set entity from widget.',
+    caption: 'Step 5: Action source, Name, Action, and Set entity from widget.',
   },
   {
     src: '/src/assets/images/trendz/widgets/view/row-6-apply.webp',
     alt: 'Actions tab with the new action in the list and the Apply button highlighted',
-    caption: 'Step 4: Apply.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/view/row-7-result.webp',
-    alt: 'Dashboard with the South Office Block row selected in the table, and the Building filter of the line chart set to South Office Block, both highlighted',
-    caption: 'Step 5: the chart shows the selected building.',
+    caption: 'Step 6: Apply.',
   },
 ]} />
 
-**Row click entity** is described with the other view mode fields in
-<DocLink product={props.product} path='view-settings#view-mode-fields'>View settings</DocLink>.
-
 ### Click a table row to fill an alias with related entities
 
-One table row can stand for many entities. For example, a row is a campus, and the campus has four buildings. A click
-on the row fills an alias with these buildings, and every widget on the alias shows them.
+When a user clicks a row, the table view passes all entities related to this row to a dashboard alias. Every
+ThingsBoard widget on this alias, like a map, a chart, or an entities table, then shows only these entities.
 
-**Prepare the view in Trendz**
+For example, a table has one row for each campus. A click on a campus passes its buildings to the alias, and the other
+widgets show these buildings.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/view/demo-alias-1.webp',
+    alt: 'Dashboard with a table view of campuses, and an entities table and a bar chart on the alias that show the default buildings',
+    caption: 'Before a click, the widgets on the alias show the default buildings.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/view/demo-alias-2.webp',
+    alt: 'Dashboard with the South campus row selected, and the entities table and the bar chart showing its four buildings, all highlighted',
+    caption: 'A click on a campus passes its buildings to the alias, and both widgets update.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/view/demo-alias-3.webp',
+    alt: 'Dashboard with the North campus row selected, and the entities table and the bar chart showing its four buildings, all highlighted',
+    caption: 'A click on another campus passes other buildings.',
+  },
+]} />
+
+**How to set up**
+
+The setup has three parts.
+
+**1. Prepare the view in Trendz**
 
 <Steps>
 1. Open the table view and add a field of the related entity. Use an aggregation, for example **COUNT**, to keep one row
    for each parent entity.
 2. In **View settings** > **View Mode fields**, select the related entity in **Row click entity** and click
-   **Save changes**.
+   **Save changes**. A click on a row passes the entities of this type.
 </Steps>
 
 <ImageGallery images={[
@@ -688,7 +732,7 @@ on the row fills an alias with these buildings, and every widget on the alias sh
   },
 ]} />
 
-**Create the alias in ThingsBoard**
+**2. Create the alias in ThingsBoard**
 
 <Steps>
 1. Open the dashboard in ThingsBoard, click **Edit mode**, and click **Aliases**.
@@ -696,8 +740,8 @@ on the row fills an alias with these buildings, and every widget on the alias sh
 3. Enter the alias name, turn on **Resolve as multiple entities**, and set **Filter type** to **Entity list**. Select the
    type and the entities to show before the first click. Click **Add**.
 4. Click **Save**.
-5. Click **Edit widget** on the widget that shows the related entities. On the **Data** tab, select your alias in
-   **Entity alias**. Click **Apply** and close the editor.
+5. Add any ThingsBoard widget, or click **Edit widget** on an existing one. On the **Data** tab, select your alias in
+   **Entity alias**. Click **Apply** and close the editor. Repeat this for every widget that must follow the click.
 </Steps>
 
 <ImageGallery images={[
@@ -728,12 +772,12 @@ on the row fills an alias with these buildings, and every widget on the alias sh
   },
 ]} />
 
-<Aside type="caution">
+<Aside type="note">
 Give the **Entity list** alias at least one entity. With an empty list, the widgets on the alias show an error until
 the first click.
 </Aside>
 
-**Add the action to the table view**
+**3. Add the action to the table view**
 
 <Steps>
 1. Stay in edit mode and click **Edit widget** on the table view.
@@ -751,7 +795,6 @@ the first click.
    ```
 
 5. Click **Apply**, close the editor, and click **Save**.
-6. Click a row in the table. The widgets on the alias show the related entities of the row.
 </Steps>
 
 <ImageGallery images={[
@@ -779,10 +822,5 @@ the first click.
     src: '/src/assets/images/trendz/widgets/view/related-12-apply.webp',
     alt: 'Actions tab with the new action in the list and the Apply button highlighted',
     caption: 'Step 5: Apply.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/view/related-13-result.webp',
-    alt: 'Dashboard with the South campus row selected in the table view, and the entities table showing its four buildings, both highlighted',
-    caption: 'Step 6: the table shows the buildings of the campus.',
   },
 ]} />
