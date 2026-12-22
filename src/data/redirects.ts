@@ -1317,6 +1317,12 @@ export const SINGLE_REDIRECTS: SingleRedirect[] = [
 	{ oldPath: 'trendz/data-grouping-aggregation', target: '/docs/trendz/telemetry-aggregation/' },
 	{ oldPath: 'trendz/releases', target: '/docs/trendz/releases/releases-table/' },
 	{ oldPath: 'trendz/view-builder', target: '/docs/trendz/telemetry-aggregation/' },
+	{ oldPath: 'trendz/embed-visuals', target: '/docs/trendz/widgets/view/' },
+	{ oldPath: 'trendz/widget-filter-by-alias', target: '/docs/trendz/widgets/view/' },
+	{ oldPath: 'trendz/widget-actions', target: '/docs/trendz/widgets/view/' },
+	{ oldPath: 'trendz/widget-settings', target: '/docs/trendz/widgets/view/' },
+	{ oldPath: 'trendz/trendz-bundle', target: '/docs/trendz/widgets/advanced-analytics-bundle/' },
+	{ oldPath: 'trendz/ai-assistance-widget', target: '/docs/trendz/widgets/chat-assistant/' },
 
 	// Trendz prediction
 	{ oldPath: 'trendz/prediction', target: '/docs/trendz/prediction/overview/' },

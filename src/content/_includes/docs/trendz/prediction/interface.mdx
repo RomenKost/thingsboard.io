@@ -361,6 +361,17 @@ Its layout depends on the intent, and each one is described on its intent page:
 | **Time to Threshold** | The time left until the value crosses a limit | <DocLink product={props.product} path='prediction/intents/time-to-threshold#time-to-threshold-result-page'>Time to Threshold</DocLink> |
 | **Hit Target** | Whether each item reaches its goal by the end of the period | <DocLink product={props.product} path='prediction/intents/hit-target#hit-target-result-page'>Hit Target</DocLink> |
 
+When the model trains on <DocLink product={props.product} path='prediction/models-and-accuracy#general'>items related to another profile</DocLink>,
+the items table has a **Related to** column: the item of that profile each row is linked to.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/prediction/interface-items-related-to.webp',
+    alt: 'Result tab of a Forecast model with the Related to column of the items table highlighted, showing North region for site-energy-001 to site-energy-004',
+    caption: 'The Related to column.',
+  },
+]} />
+
 Two parts are the same for every intent: the item actions, and the **Data status** card.
 
 ### Item actions

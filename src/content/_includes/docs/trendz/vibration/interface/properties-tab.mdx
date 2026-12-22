@@ -92,21 +92,27 @@ type.
 |------|----------|
 | **All items** | Every machine the profile holds, including ones added later |
 | **Manual selection** | Only the machines you pick from a searchable list |
+| **Related to…** | The machines linked through ThingsBoard relations to items of another profile, all of them or the ones you pick |
 
 <ImageGallery images={[
   {
     src: '/src/assets/images/trendz/vibration/interface-properties-items-mode.webp',
-    alt: 'Items to analyze select open, offering All items and Manual selection',
-    caption: 'Choose All items or Manual selection.',
+    alt: 'Items to analyze select open, offering All items, Manual selection, and Related to…',
+    caption: 'Choose All items, Manual selection, or Related to….',
   },
   {
     src: '/src/assets/images/trendz/vibration/interface-properties-items-manual.webp',
     alt: 'Items to analyze switched to Manual selection, with the search field for picking machines',
     caption: 'Manual selection: search and pick the machines.',
   },
+  {
+    src: '/src/assets/images/trendz/vibration/interface-properties-items-related.webp',
+    alt: 'Items to analyze set to Related to… with the Pump station profile and All items, 2 items included',
+    caption: 'Related to…: the pumps linked to every pump station.',
+  },
 ]} />
 
-**Excluded items.** In **All items** mode, a machine you delete from the model, with **Delete** in its
+**Excluded items.** In **All items** and **Related to…** modes, a machine you delete from the model, with **Delete** in its
 <DocLink product={props.product} path='vibration/interface/overview-tab#items-table'>row menu on the Overview tab</DocLink>, is not scanned any more and is listed under **Excluded items**. To bring it back:
 
 1. Open the **Properties** tab. The machine is listed under **Excluded items**.

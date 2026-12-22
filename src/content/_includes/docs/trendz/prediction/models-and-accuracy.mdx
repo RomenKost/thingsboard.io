@@ -88,7 +88,7 @@ The name of the model and the data it learns from.
 | **Model name** | The name the model is listed under |
 | **Entity** | The device or asset profile the model learns from |
 | **Predicted field** | The telemetry key to predict |
-| **Items to train** | **All items**: every item of the profile, including ones added later. **Manual selection**: only the items you pick |
+| **Items to train** | **All items**: every item of the profile, including ones added later. **Manual selection**: only the items you pick. **Related to…**: the items linked through ThingsBoard relations to items of another profile, all of them or the ones you pick |
 
 <ImageGallery images={[
   {
@@ -103,17 +103,22 @@ The name of the model and the data it learns from.
   },
   {
     src: '/src/assets/images/trendz/prediction/ma3-general-items.webp',
-    alt: 'Items to train select open, offering All items and Manual selection',
-    caption: 'All items or Manual selection.',
+    alt: 'Items to train select open, offering All items, Manual selection, and Related to…',
+    caption: 'All items, Manual selection, or Related to….',
   },
   {
     src: '/src/assets/images/trendz/prediction/ma3-general-manual.webp',
     alt: 'Items to train switched to Manual selection, with the search field for picking items highlighted',
     caption: 'Manual selection: search and pick the items.',
   },
+  {
+    src: '/src/assets/images/trendz/prediction/ma3-general-related.webp',
+    alt: 'Items to train set to Related to… with the Region profile and All items, 2 items included',
+    caption: 'Related to…: the sites linked to every region.',
+  },
 ]} />
 
-**Excluded items.** In **All items** mode, an item you delete from the model, with **Delete** in its row menu on the
+**Excluded items.** In **All items** and **Related to…** modes, an item you delete from the model, with **Delete** in its row menu on the
 Result tab, is not trained or refreshed any more and is listed under **Excluded items**. Its history stays in
 ThingsBoard. To bring it back:
 

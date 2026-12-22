@@ -1039,6 +1039,12 @@
 /docs/trendz/data-grouping-aggregation/ /docs/trendz/telemetry-aggregation/ 301
 /docs/trendz/releases/ /docs/trendz/releases/releases-table/ 301
 /docs/trendz/view-builder/ /docs/trendz/telemetry-aggregation/ 301
+/docs/trendz/embed-visuals/ /docs/trendz/widgets/view/ 301
+/docs/trendz/widget-filter-by-alias/ /docs/trendz/widgets/view/ 301
+/docs/trendz/widget-actions/ /docs/trendz/widgets/view/ 301
+/docs/trendz/widget-settings/ /docs/trendz/widgets/view/ 301
+/docs/trendz/trendz-bundle/ /docs/trendz/widgets/advanced-analytics-bundle/ 301
+/docs/trendz/ai-assistance-widget/ /docs/trendz/widgets/chat-assistant/ 301
 /docs/trendz/prediction/ /docs/trendz/prediction/overview/ 301
 /docs/trendz/predict-with-python-models/ /docs/trendz/prediction/models-and-accuracy/ 301
 /docs/trendz/predict-remaining-time/ /docs/trendz/prediction/intents/time-to-threshold/ 301

@@ -1,0 +1,344 @@
+import ImageGallery from '@components/ImageGallery.astro';
+import DocLink from '@components/DocLink.astro';
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Tabs from '@components/Tabs.astro';
+import TabItem from '@components/TabItem.astro';
+
+The **Prediction analysis** widget shows the result of a Trendz prediction model on a ThingsBoard dashboard. It draws
+the model as a chart or sums up one item in an information card, and it follows the item selected on the dashboard.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/welcome.webp',
+    alt: 'Building energy forecast dashboard: a Buildings table with East Lecture Hall selected, three information cards with the monthly energy budget on track, the monthly energy total, and the next hour of high load in 3 days, and a chart of hourly energy with the forecast for the next days as a dashed line',
+    caption: 'Four prediction models on a ThingsBoard dashboard. Click a building in the table, and every widget shows its prediction.',
+  },
+]} />
+
+## Share to a dashboard
+
+You can add a prediction model in two ways. Share it from Trendz, and Trendz builds the widgets for you. Or add the
+widget from the ThingsBoard widgets library and select the model in its settings.
+
+### From Trendz
+
+From Trendz, you can share a prediction model to a new dashboard or to a dashboard that already exists.
+
+<Tabs>
+<TabItem label="New dashboard">
+
+<Steps>
+1. Open the prediction model and click **Share to dashboard**.
+2. Click **New dashboard**.
+3. Enter the dashboard name and state.
+4. Select what to add. For details, see [Sharing options](#sharing-options).
+5. Click **Add**.
+6. Trendz creates the dashboard with the widgets on it.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/share-button.webp',
+    alt: 'Result tab of the Building energy budget prediction model in Trendz with the Share to dashboard button highlighted',
+    caption: 'Step 1: Share to dashboard.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/share-new-1.webp',
+    alt: 'Share to dashboard dialog with the New dashboard tab highlighted',
+    caption: 'Step 2: New dashboard.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/share-new-2.webp',
+    alt: 'New dashboard tab of the dialog with Dashboard name and Select state highlighted together',
+    caption: 'Step 3: Dashboard name and Select state.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/share-new-3.webp',
+    alt: 'New dashboard tab of the dialog with all checkboxes selected and highlighted: Chart, Information card, Entities table, and Open dashboard in separate window',
+    caption: 'Step 4: Sharing options.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/share-new-4.webp',
+    alt: 'Share to dashboard dialog with the Add button highlighted',
+    caption: 'Step 5: Add.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/share-new-5.webp',
+    alt: 'New Energy budget dashboard with the information card at the top left, the Entities table below it, and the prediction chart with the target line on the right',
+    caption: 'Step 6: the new dashboard.',
+  },
+]} />
+
+</TabItem>
+<TabItem label="Existing dashboard">
+
+<Steps>
+1. Open the prediction model and click **Share to dashboard**.
+2. Stay on the **Existing dashboard** tab.
+3. Select the dashboard and state.
+4. Select what to add. For details, see [Sharing options](#sharing-options).
+5. Click **Add**.
+6. Trendz adds the widgets to the dashboard, below the widgets it already has.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/share-button.webp',
+    alt: 'Result tab of the Building energy budget prediction model in Trendz with the Share to dashboard button highlighted',
+    caption: 'Step 1: Share to dashboard.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/share-existing-1.webp',
+    alt: 'Share to dashboard dialog with the Existing dashboard tab highlighted',
+    caption: 'Step 2: Existing dashboard.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/share-existing-2.webp',
+    alt: 'Existing dashboard tab of the dialog with Dashboard and Select state highlighted together',
+    caption: 'Step 3: Dashboard and Select state.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/share-existing-3.webp',
+    alt: 'Existing dashboard tab of the dialog with all checkboxes selected and highlighted: Chart, Information card, Entities table, and Open dashboard in separate window',
+    caption: 'Step 4: Sharing options.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/share-existing-4.webp',
+    alt: 'Share to dashboard dialog for an existing dashboard with the Add button highlighted',
+    caption: 'Step 5: Add.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/share-existing-5.webp',
+    alt: 'Campus status dashboard with its six earlier value cards at the top, and the information card, the Entities table, and the prediction chart added below them',
+    caption: 'Step 6: the widgets added to the dashboard.',
+  },
+]} />
+
+</TabItem>
+</Tabs>
+
+<div id="sharing-options">
+<Aside type="note" title="Sharing options">
+- **Chart** and **Information card** add the [parts of the widget](#widget-parts). A Forecast model has only a chart.
+- **Entities table** adds a table of the trained items. Click a row to show that item in the other widgets. You cannot
+  add the table alone.
+- **Open dashboard in separate window** opens the dashboard in a new browser tab.
+</Aside>
+</div>
+
+### From the widgets library
+
+You can also add the widget to a dashboard yourself. One widget shows a chart or an information card, so add two
+widgets if you need both.
+
+<Steps>
+1. Open the dashboard in ThingsBoard and click **Edit mode**.
+2. Click **Add widget**.
+3. Select **Advanced analytics bundle**.
+4. Select **Prediction analysis**.
+5. On the **Appearance** tab, select the model in **Prediction model** and the part in **Widget kind**. A Forecast
+   model has only a chart, so **Widget kind** does not appear for it.
+6. Click **Add**.
+7. Click **Save**. The dashboard shows the prediction.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/library-1-edit-mode.webp',
+    alt: 'Empty dashboard in ThingsBoard with the Edit mode button highlighted',
+    caption: 'Step 1: Edit mode.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/library-2-add-widget.webp',
+    alt: 'Empty dashboard in edit mode with the Add widget button in the toolbar highlighted',
+    caption: 'Step 2: Add widget.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/library-3-bundle.webp',
+    alt: 'List of widget bundles with the Advanced analytics bundle card highlighted',
+    caption: 'Step 3: Advanced analytics bundle.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/library-4-prediction-analysis.webp',
+    alt: 'Widgets of the Advanced analytics bundle with the Prediction analysis card highlighted',
+    caption: 'Step 4: Prediction analysis.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/library-5-settings.webp',
+    alt: 'Add widget dialog on the Appearance tab with a model selected in Prediction model and Information card in Widget kind, both highlighted',
+    caption: 'Step 5: Prediction model and Widget kind.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/library-6-add.webp',
+    alt: 'Add widget dialog with the Add button highlighted',
+    caption: 'Step 6: Add.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/library-7-result.webp',
+    alt: 'Dashboard with the information card of a prediction model: On track, High risk, predicted total 85,172.41, and 94.6% of the target',
+    caption: 'Step 7: the prediction on the dashboard.',
+  },
+]} />
+
+In edit mode, the widget shows a **Model** line with two links. **Open** opens the model result in Trendz. **Edit**
+opens the model properties.
+
+A widget added this way shows the first trained item. To make it follow a dashboard selection, see
+[Filter by dashboard alias](#filter-by-dashboard-alias).
+
+## Widget parts
+
+The widget shows one of two parts, chosen in **Widget kind**: a chart or an information card. To show both, add the
+widget twice, as the Share to dashboard dialog does.
+
+### Chart
+
+The chart is the same chart as on the **Result** tab of the model in Trendz. Its content depends on the intent of the
+model:
+
+| Intent | What the chart shows |
+|---|---|
+| Forecast | The recent actual values and the forecast for the model horizon, with a **Now** line between them. |
+| Period total | The actual and predicted values of the current period. **Cumulative** turns it into a running total, and **Compare with previous period** adds the previous period. |
+| Hit target | The running total of the current period, its forecast, and the target line. |
+| Time to threshold | The recent actual values, the forecast, and the threshold of the rule. |
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/chart-intents.webp',
+    alt: 'Prediction charts dashboard with four charts of East Lecture Hall: Forecast, Hit target with the target line, Period total as a running total with the previous period, and Time to threshold with the threshold line',
+    caption: 'The chart of each intent for the same building.',
+  },
+]} />
+
+### Information card
+
+The **Information card** sums up the prediction for one item in a few numbers. Forecast models have no card, so the
+**Widget kind** setting is hidden for them and the widget always shows the chart.
+
+| Intent | What the card shows |
+|---|---|
+| Hit target | The target name, **On track** or **Off track**, and the risk: **Low**, **Medium**, or **High**. Below them, the predicted total of the period and how far it is from the target, the target value, and the **% of target** bar. |
+| Period total | The predicted total of the current period, split into the **Actual** part up to now and the **Predicted** rest. With comparison turned on in the model, **vs Previous** shows the change from the previous period. |
+| Time to threshold | The rule name, the time to the next event, for example **in 4d 5h** or **Now**, the **Threshold**, the **Predicted value**, and the time of the crossing. When no crossing is predicted, the card says so. |
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/card-hit-target.webp',
+    alt: 'Hit target information card for East Lecture Hall highlighted: Monthly energy budget, On track, High risk, predicted total 85,172.41, 4,827.59 below the target of under 90,000, 94.6% of target',
+    caption: 'Hit target: the building stays under the monthly budget, but close to it.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/card-period-total.webp',
+    alt: 'Period total information card for East Lecture Hall highlighted: total 85,303.29 for December, actual 58,383.87, predicted 26,919.42, and -11.9% versus the previous period',
+    caption: 'Period total: the December total, split into actual and predicted parts.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/card-time-to-threshold.webp',
+    alt: 'Time to threshold information card for East Lecture Hall highlighted: High hourly load, time to event in 4d 5h, threshold above 150, predicted value 155, crossing at Dec 25, 21:00, no alarm',
+    caption: 'Time to threshold: the next hour above 150 is in four days.',
+  },
+]} />
+
+## Filter by dashboard alias
+
+The widget shows one item at a time. It takes the item from the entity of its datasource:
+
+- With an alias of the **Entity from dashboard state** type, the widget follows the entity selected on the dashboard,
+  for example a row clicked in the **Entities** table.
+- With no datasource entity, the widget shows the first trained item of the model.
+- With an alias that has no entity selected, the widget shows **Select an entity to show prediction**.
+
+The Share to dashboard dialog sets this up for you. It creates an **All Entities** alias for the table and a
+**SelectedEntity** alias for the prediction widgets, and its default entity is the first trained item. To connect a
+widget you added from the widgets library, set **Entity alias** on its **Data** tab. The steps to create an alias are
+in <DocLink product={props.product} path='widgets/view#set-up-the-alias'>Set up the alias</DocLink>.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/alias-datasource.webp',
+    alt: 'Data tab of the Prediction analysis widget editor with the SelectedEntity Energy meter alias in Entity alias highlighted',
+    caption: 'The datasource alias that Trendz created.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/alias-row-selected.webp',
+    alt: 'Building energy outlook dashboard with Health Center selected in the Entities table and highlighted: all four widgets show Health Center, and the budget card is Off track at 142.1%',
+    caption: 'Click another row, and every widget shows that building.',
+  },
+]} />
+
+## Widget settings
+
+The widget settings are on the **Appearance** tab of the widget editor. To open them, click **Edit mode** on the
+dashboard and click **Edit widget** on the prediction widget. Some settings appear only for one intent or one widget
+kind.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/settings-hit-target.webp',
+    alt: 'Appearance tab of the Prediction analysis widget editor for a Hit target card: Prediction model Building energy budget, Widget kind Information card, Target Monthly energy budget, Show item name on, and Real-time update configuration',
+    caption: 'Settings of a Hit target information card.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/settings-widget-kind.webp',
+    alt: 'Widget kind list open with the two options Chart and Information card highlighted',
+    caption: 'Widget kind offers Chart and Information card.',
+  },
+]} />
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Prediction model** | Empty | The trained model to show. When you select a model, the settings that follow take its defaults. |
+| **Widget kind** | Chart | **Chart** or **Information card**. Hidden for Forecast models, which have no card. |
+| **Target** | The first target by name | The target to show. Appears for Hit target models. |
+| **Rule** | The first rule by name | The event rule to show. Appears for Time to threshold models. |
+| **Aggregation** | From the model | How the period is summed up: **Sum**, **Maximum**, **Average**, or **Minimum**. Appears for Period total models. |
+| **Cumulative** | From the model | Draws the period as a running total. Appears for a Period total chart. |
+| **Compare with previous period** | From the model | Adds the previous period to the chart. Appears for a Period total chart when the model has comparison turned on. |
+| **Reverse comparison colors** | Off | Shows a rise as red and a drop as green in **vs Previous**. Use it for values where less is better, for example energy. Appears for a Period total card when the model has comparison turned on. |
+| **Show item name** | Off | Shows the name of the item in the widget. See [Show the item name](#show-the-item-name). |
+| **Update data in real-time** | Off | Loads the model result again at a fixed interval. See [Refresh data automatically](#refresh-data-automatically). |
+| **Interval for updating data in real-time** | One minute | How often the widget loads the result. You can change it when **Update data in real-time** is on. |
+
+The **Data settings** group at the top of the tab is the standard ThingsBoard group. The prediction widget does not
+use it.
+
+The widget has no time window setting and ignores the dashboard time window. It shows the result of the latest model
+refresh in Trendz, over the same range as the **Result** tab of the model. Forecast and Time to threshold models show
+the recent history and the model horizon. Period total and Hit target models show the current period, for example
+the current month.
+
+### Refresh data automatically
+
+Turn on real-time updates to keep a dashboard open on a wall screen up to date.
+
+<Steps>
+1. In **Real-time update configuration**, turn on **Update data in real-time**.
+2. Set **Interval for updating data in real-time** in minutes, for example **5**, and click **Apply**. Click **Save**
+   on the dashboard.
+
+   <ImageGallery images={[
+     {
+       src: '/src/assets/images/trendz/widgets/prediction/refresh-settings.webp',
+       alt: 'Real-time update configuration with Update data in real-time turned on and the interval set to 5 minutes, both highlighted',
+     },
+   ]} />
+</Steps>
+
+The widget loads the stored model result again. It does not run the model. New values appear only after the model
+refreshes in Trendz, so turn on **Periodic refresh** in the
+<DocLink product={props.product} path='prediction/monitoring'>continuous monitoring</DocLink> of the model too, and
+keep the widget interval shorter than the refresh interval.
+
+### Show the item name
+
+Turn on **Show item name** to show the name of the displayed item in a pill at the top of the widget. Widgets that
+Trendz shares have it turned off, so on a new dashboard you cannot see which item a widget shows until you click a
+row. Turn it on when the dashboard has no table, or when several widgets follow one selection.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/settings-show-item-name.webp',
+    alt: 'Appearance tab of the widget editor with the Show item name switch turned on and highlighted, and the East Lecture Hall pill on the card in the dashboard',
+  },
+]} />

@@ -1,0 +1,162 @@
+import ImageGallery from '@components/ImageGallery.astro';
+import DocLink from '@components/DocLink.astro';
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+With the **Chat assistant** widget, users ask questions about their data right on a ThingsBoard dashboard. They write
+a question in plain words, and Trendz answers with a chart, a table, or a card.
+
+## Add the widget to a dashboard
+
+<Aside type="note">
+The chat needs an AI model. If Trendz does not have one yet, see
+<DocLink product={props.product} path="custom-ai-model-configuration">AI Settings</DocLink>.
+</Aside>
+
+<Steps>
+1. Open the dashboard in ThingsBoard, click **Edit mode**, and click **Add widget**.
+2. Select **Advanced analytics bundle**.
+3. Select **Chat assistant**.
+4. Click **Add**.
+5. Click **Save**. The dashboard shows the **START AI CHAT** button.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/add-1-add-widget.webp',
+    alt: 'Dashboard in edit mode with a Buildings table and the Add widget button in the toolbar highlighted',
+    caption: 'Step 1: Add widget.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/add-2-bundle.webp',
+    alt: 'List of widget bundles next to the dashboard with the Advanced analytics bundle card highlighted',
+    caption: 'Step 2: Advanced analytics bundle.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/add-3-chat-assistant.webp',
+    alt: 'Widgets of the Advanced analytics bundle with the Chat assistant card highlighted',
+    caption: 'Step 3: Chat assistant.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/add-4-add.webp',
+    alt: 'Add widget dialog of the Chat assistant widget with the Add button highlighted',
+    caption: 'Step 4: Add.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/add-5-result.webp',
+    alt: 'Building insights dashboard with a table of buildings on the left and the Chat assistant widget with the START AI CHAT button on the right',
+    caption: 'Step 5: the widget on the dashboard.',
+  },
+]} />
+
+## Chat with your data
+
+### Ask a question
+
+<Steps>
+1. Click **START AI CHAT**.
+2. Type your question and press **Enter**.
+3. Wait while Trendz builds the answer. To stop it, click **Cancel**.
+</Steps>
+
+A good question names the metric, the period, and how to group the data:
+
+- Show the temperature of each device for the last 7 days, by hour.
+- Which building used the most energy last month?
+- Compare the energy use of this week and the previous week, by day.
+
+If the answer is close but not right, write what to change, for example, "Show it as a bar chart". For everything the
+assistant can build, see
+<DocLink product={props.product} path="ai-assistance-overview#capabilities">AI assistant capabilities</DocLink>.
+
+To change the topic, click **New conversation**.
+
+<Aside type="note">
+The widget keeps your conversations, and you can switch between them in **Current Chat**. Users of the same customer
+share this history, and tenant administrators can see it too. If you select another entity on the dashboard, the
+widget shows the conversations for that entity.
+</Aside>
+
+### Work with the answer
+
+Your questions are on the left, and the answer is on the right. The answer is a Trendz view, so you can change its
+dates and filters without asking again.
+
+- To see an earlier answer, click its question. Trendz builds the view again with current data.
+- To check how Trendz understood you, open **Assistant's interpretation** under the question.
+
+### Edit or repeat a question
+
+You can edit or repeat only the last question of a conversation.
+
+- To edit it, click the pencil icon, change the text, and confirm.
+- To repeat it, click the refresh icon next to **Messages**.
+
+In both cases, the new answer replaces the old one.
+
+### Get a chart summary
+
+Click the **Get chart summary** icon above the chart. Trendz describes in a few sentences what the chart shows.
+
+The summary uses the AI model set for **Prompts** in the Trendz AI settings.
+
+## Filter by dashboard alias
+
+By default, the chat answers about all data the user can access. You can limit it to one type of entity, like
+buildings, or to the entity selected on the dashboard.
+
+### How it works
+
+Two settings work together:
+
+| **Business entity name** | **Entity alias** | The chat answers about |
+|--------------------------|------------------|------------------------|
+| Empty | Any | All data the user can access |
+| Building | Not set | All buildings |
+| Building | Selected building | The building selected on the dashboard |
+
+An alias works only when **Business entity name** is set too.
+
+The widget reads the selected entity when the chat opens. After you select another entity on the dashboard, open the
+chat again.
+
+### Set up the alias
+
+<Steps>
+1. Create an alias of the **Entity from dashboard state** type, as described in
+   <DocLink product={props.product} path="widgets/view#set-up-the-alias">Set up the alias</DocLink> for the View widget.
+2. Click **Edit widget** on the **Chat assistant** widget.
+3. On the **Data** tab, set **Entity alias** to your alias and **Data key** to **name**.
+4. On the **Appearance** tab, enter the name of the Trendz business entity in **Business entity name**.
+5. Click **Apply**, close the editor, and click **Save**.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/alias-2-edit-widget.webp',
+    alt: 'Dashboard in edit mode with the Edit widget icon in the corner of the Chat assistant widget highlighted',
+    caption: 'Step 2: Edit widget.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/alias-3-data.webp',
+    alt: 'Data tab of the Chat assistant widget editor with Entity alias Selected building and Data key name highlighted',
+    caption: 'Step 3: Entity alias and Data key.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/alias-4-business-entity.webp',
+    alt: 'Appearance tab of the Chat assistant widget editor with Business entity name Building and the Apply button highlighted',
+    caption: 'Steps 4 and 5: Business entity name and Apply.',
+  },
+]} />
+
+**Business entity name** must match the name in Trendz exactly, including capital letters. If it does not match, the
+chat answers about all data.
+
+## Widget settings
+
+The settings are on the **Appearance** tab of the widget editor.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Business entity name** | Empty | The Trendz business entity the chat answers about. See [Filter by dashboard alias](#filter-by-dashboard-alias). |
+| **Analytics server custom URL** | Empty | The address of the Trendz server. Leave it empty on ThingsBoard 4.3 and newer: ThingsBoard finds Trendz by itself. |
+| **Units by default**, **Decimals by default**, **"No data to display" alternative message** | Empty | The standard ThingsBoard **Data settings** group. The chat does not use these fields. |

@@ -101,12 +101,13 @@ The **Inputs configuration** step defines the items the model trains on and the 
 |------|----------|
 | **All items** | Includes every item in the profile, including devices added to it later. |
 | **Manual selection** | Pick specific items from a searchable list. |
+| **Related to…** | Includes the items linked through ThingsBoard relations to items of another profile, for example the sites of one region. Pick that profile, then all of its items or specific ones. |
 
 <ImageGallery images={[
   {
     src: '/src/assets/images/trendz/prediction/forecast-s2-items-mode.webp',
-    alt: 'Item scope dropdown open showing All items and Manual selection',
-    caption: 'Choose between All items and Manual selection.',
+    alt: 'Item scope dropdown open showing All items, Manual selection, and Related to…',
+    caption: 'Choose All items, Manual selection, or Related to….',
   },
   {
     src: '/src/assets/images/trendz/prediction/forecast-s2-items-all.webp',
@@ -117,6 +118,11 @@ The **Inputs configuration** step defines the items the model trains on and the 
     src: '/src/assets/images/trendz/prediction/forecast-s2-items-manual.webp',
     alt: 'Inputs configuration step with Manual selection and three devices picked as chips',
     caption: '"Manual selection" — pick specific items; the chosen ones appear as removable chips.',
+  },
+  {
+    src: '/src/assets/images/trendz/prediction/forecast-s2-items-related.webp',
+    alt: 'Related to… with the Region profile and North region picked (1), and Data readiness showing 5 Site Energy to analyze, related to 1 Region (2)',
+    caption: '"Related to…" — the sites of North region (1); Data readiness counts the items they lead to (2).',
   },
 ]} />
 

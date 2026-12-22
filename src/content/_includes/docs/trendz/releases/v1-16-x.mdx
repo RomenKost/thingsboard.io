@@ -1,6 +1,38 @@
 import DocLink from '@components/DocLink.astro';
 import { Products } from '@models/site.models';
 
+## v1.16.2 (Jan 13, 2027)
+
+**New features:**
+
+- Added Telemetry explorer widget.
+- Added dedicated widgets for <DocLink product={Products.TRENDZ} path="widgets/anomaly">anomaly</DocLink>, <DocLink product={Products.TRENDZ} path="widgets/prediction">prediction</DocLink>, and <DocLink product={Products.TRENDZ} path="widgets/vibration">vibration</DocLink> models.
+- Added related items scope for anomaly, prediction, and vibration models.
+- Redesigned Anomaly Review tab, and added Clusters tab with labels and groups for clusters.
+- Added Training report for anomaly models.
+- Added health index and sensor error detection for vibration models.
+- Redesigned vibration overview page.
+
+**Improvements:**
+
+- Significantly improved anomaly detection algorithm. Existing anomaly models must be retrained after the upgrade.
+- Added the reasons for each detected anomaly.
+- Improved AUTO prediction models for seasonal data.
+- Improved topology discovery on large tenants.
+- Reduced database space used by vibration data.
+- Added vibration models to import/export.
+
+**Bug fixes:**
+
+- Fixed incomplete raw telemetry for long time ranges.
+- Fixed date format in XLSX exports.
+- Fixed scheduled tasks running twice in a cluster.
+- Fixed Period Total and Hit Target results for items without new telemetry.
+- Fixed Scan Recent Data clearing stored anomalies.
+- Fixed anomaly alarms staying active after a model is deleted.
+
+---
+
 ## v1.16.1.3 (Nov 23, 2026)
 
 **Bug fixes:**

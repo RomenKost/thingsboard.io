@@ -1,0 +1,64 @@
+import ImageGallery from '@components/ImageGallery.astro';
+import DocLink from '@components/DocLink.astro';
+import RuleNodeCardGrid from '@components/RuleNodeCardGrid.astro';
+
+The **Advanced analytics bundle** brings Trendz to your ThingsBoard dashboards. It has six widgets, and each one does
+one job: explore telemetry, find anomalies, predict values, show a saved view, analyze vibration, or answer questions.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/overview/bundle.webp',
+    alt: 'ThingsBoard dashboard in edit mode with the Advanced analytics bundle open: the Telemetry explorer, Anomaly detection, Prediction analysis, Analytics view, Vibration analysis, and Chat assistant widgets',
+    caption: 'The Advanced analytics bundle in the ThingsBoard widgets library.',
+  },
+]} />
+
+From ThingsBoard 4.3, the bundle is already in the widgets library once Trendz is connected. For older versions, see
+<DocLink product={props.product} path="widgets/advanced-analytics-bundle">Advanced Analytics Bundle</DocLink>.
+
+## Choose a widget
+
+<RuleNodeCardGrid items={[
+  {
+    href: '/docs/trendz/widgets/telemetry-explorer/',
+    title: 'Telemetry explorer',
+    description: 'Pick any telemetry of a device or asset, see it on charts right away, and compare two time periods. No view to build first.',
+    image: '/src/assets/images/trendz/widgets/overview/card-telemetry-explorer.webp',
+    alt: 'List of telemetry keys with three keys selected and a chart for each of them',
+  },
+  {
+    href: '/docs/trendz/widgets/anomaly/',
+    title: 'Anomaly detection',
+    description: 'Show what an anomaly model found: key metrics, an activity heatmap, the top anomalies, and a chart of each one.',
+    image: '/src/assets/images/trendz/widgets/overview/card-anomaly.webp',
+    alt: 'Line chart with a spike and a drop marked as anomalies and the anomaly score below them',
+  },
+  {
+    href: '/docs/trendz/widgets/prediction/',
+    title: 'Prediction analysis',
+    description: 'Show what a prediction model expects next, as a chart or as an information card for one device or asset.',
+    image: '/src/assets/images/trendz/widgets/overview/card-prediction.webp',
+    alt: 'Line chart that continues as a dashed forecast and reaches a limit line',
+  },
+  {
+    href: '/docs/trendz/widgets/view/',
+    title: 'Analytics view',
+    description: 'Show a saved Trendz view, such as a chart, table, or heatmap, and filter it by the entity selected on the dashboard.',
+    image: '/src/assets/images/trendz/widgets/overview/card-view.webp',
+    alt: 'Bar chart with a time range and a filter above it',
+  },
+  {
+    href: '/docs/trendz/widgets/vibration/',
+    title: 'Vibration analysis',
+    description: 'Open the vibration recordings of a machine and find the frequencies that point to a fault, such as a worn bearing.',
+    image: '/src/assets/images/trendz/widgets/overview/card-vibration.webp',
+    alt: 'Vibration spectrum with a bearing fault frequency and its two harmonics marked',
+  },
+  {
+    href: '/docs/trendz/widgets/chat-assistant/',
+    title: 'Chat assistant',
+    description: 'Ask a question about your data in plain words and get the answer as a chart or a table.',
+    image: '/src/assets/images/trendz/widgets/overview/card-chat-assistant.webp',
+    alt: 'Chat messages next to a bar chart built as the answer',
+  },
+]} />

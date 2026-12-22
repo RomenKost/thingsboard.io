@@ -3780,14 +3780,24 @@ export const trendzSidebar: SidebarConfig = [
 				],
 			},
 			{
-				label: 'Trendz on Dashboards',
+				label: 'Trendz Widgets',
 				collapsed: true,
+				badge: { text: 'NEW', class: 'tb-badge' },
 				items: [
-					'docs/trendz/embed-visuals',
-					'docs/trendz/widget-filter-by-alias',
-					'docs/trendz/widget-actions',
-					'docs/trendz/widget-settings',
-					'docs/trendz/trendz-bundle',
+					{ slug: 'docs/trendz/widgets/overview', label: 'Overview' },
+					{
+						label: 'Widgets',
+						collapsed: true,
+						items: [
+							'docs/trendz/widgets/view',
+							'docs/trendz/widgets/telemetry-explorer',
+							'docs/trendz/widgets/anomaly',
+							'docs/trendz/widgets/prediction',
+							'docs/trendz/widgets/vibration',
+							'docs/trendz/widgets/chat-assistant',
+						],
+					},
+					'docs/trendz/widgets/advanced-analytics-bundle',
 				],
 			},
 			{
@@ -3825,14 +3835,12 @@ export const trendzSidebar: SidebarConfig = [
 			{
 				label: 'Prediction',
 				collapsed: true,
-				badge: { text: 'NEW', class: 'tb-badge' },
 				items: [
 					{ slug: 'docs/trendz/prediction/overview', label: 'Overview' },
 					{ slug: 'docs/trendz/prediction/getting-started', label: 'Getting Started' },
 					{
 						label: 'Prediction Intents',
 						collapsed: true,
-						badge: { text: 'NEW', class: 'tb-badge' },
 						items: [
 							{ slug: 'docs/trendz/prediction/intents/forecast', label: 'Forecast' },
 							{ slug: 'docs/trendz/prediction/intents/time-to-threshold', label: 'Time to Threshold' },
@@ -3849,7 +3857,6 @@ export const trendzSidebar: SidebarConfig = [
 			{
 				label: 'Vibration Analysis',
 				collapsed: true,
-				badge: { text: 'NEW', class: 'tb-badge' },
 				items: [
 					{ slug: 'docs/trendz/vibration/overview', label: 'Overview' },
 					{ slug: 'docs/trendz/vibration/getting-started', label: 'Getting Started' },
@@ -3873,7 +3880,6 @@ export const trendzSidebar: SidebarConfig = [
 				collapsed: true,
 				items: [
 					'docs/trendz/ai-assistance-overview',
-					'docs/trendz/ai-assistance-widget',
 					'docs/trendz/ai-widget-summary',
 					'docs/trendz/ai-assistance-prompts',
 				],

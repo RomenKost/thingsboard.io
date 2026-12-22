@@ -88,6 +88,8 @@ Pick the **Entity type**, **Device** or **Asset**, and the profile of your machi
 - **All items** covers every machine of the profile, including machines added to it later. Use it for a fleet.
 - **Manual selection** covers only the machines you check in the list. Use it to start with a few machines, or to
   leave out the ones without a sensor.
+- **Related to…** covers the machines linked through ThingsBoard relations to items of another profile, for example
+  the conveyors of one production line. Pick that profile, then all of its items or the ones you check.
 
 <ImageGallery images={[
   {
@@ -97,13 +99,18 @@ Pick the **Entity type**, **Device** or **Asset**, and the profile of your machi
   },
   {
     src: '/src/assets/images/trendz/vibration/getting-started-wizard-items-mode.webp',
-    alt: 'Items to analyze list open with All items, which includes all 5 items of the profile, and Manual selection',
-    caption: 'Choose All items or Manual selection.',
+    alt: 'Items to analyze list open with All items, which includes all 5 items of the profile, Manual selection, and Related to…',
+    caption: 'Choose All items, Manual selection, or Related to….',
   },
   {
     src: '/src/assets/images/trendz/vibration/getting-started-wizard-items-manual.webp',
     alt: 'Manual selection with Conveyor 4A and Conveyor 4E checked in the item list, 2 of 5 selected',
     caption: 'Manual selection: check the machines to analyze.',
+  },
+  {
+    src: '/src/assets/images/trendz/vibration/getting-started-wizard-items-related.webp',
+    alt: 'Related to… with the Production line profile and Line 1 picked (1), and Data readiness showing 3 Conveyor drives to analyze, related to 1 Production line (2)',
+    caption: 'Related to…: the conveyors of Line 1 (1); Data readiness counts the machines they lead to (2).',
   },
 ]} />
 
