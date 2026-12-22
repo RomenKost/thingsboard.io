@@ -156,8 +156,7 @@ You can also add the widget to a dashboard yourself.
 3. Select **Vibration analysis**.
 4. On the **Appearance** tab, select the model in **Vibration model**.
 5. Click **Add**.
-6. Click **Save** and set a dashboard time window that covers the recordings. The widget shows the first machine of
-   the model.
+6. Click **Save**. The widget shows the first machine of the model.
 </Steps>
 
 <ImageGallery images={[
@@ -177,53 +176,24 @@ You can also add the widget to a dashboard yourself.
     caption: 'Step 3: Vibration analysis.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/vibration/library-5-model.webp',
+    src: '/src/assets/images/trendz/widgets/vibration/library-step-4-model.webp',
     alt: 'Add widget dialog with the Appearance tab and the Vibration model field highlighted',
     caption: 'Step 4: Vibration model.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/vibration/library-6-add.webp',
+    src: '/src/assets/images/trendz/widgets/vibration/library-step-5-add.webp',
     alt: 'Add widget dialog with the Add button highlighted',
     caption: 'Step 5: Add.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/vibration/library-7-result.webp',
-    alt: 'Dashboard with the time window set to the last 7 days and highlighted, and the Vibration analysis widget with the waveform of a machine',
-    caption: 'Step 6: the widget with a time window that covers the recordings.',
+    src: '/src/assets/images/trendz/widgets/vibration/library-step-6-result.webp',
+    alt: 'Dashboard with the Vibration analysis widget that shows the waveform of a machine and all its recordings in the sample navigator',
+    caption: 'Step 6: the widget on the dashboard.',
   },
 ]} />
-
-<Aside type="note">
-A new dashboard shows the last hour, and a widget from the library follows the dashboard time window. If the machine
-has no recordings in the last hour, the widget is empty until you choose a longer range.
-</Aside>
 
 In edit mode, the widget shows a **Model** line with two links. **Open** opens the **Analyzer** tab of the model in a
 new tab, with the same machine and view. **Edit** opens the **Properties** tab of the model.
-
-## What the widget shows
-
-The widget shows one machine in three views: **Waveform**, **Spectrum**, and **Envelope**. The sample navigator at the
-bottom has a cell for each recording. Click a cell to open that recording. For details about the charts, see
-<DocLink product={props.product} path='vibration/interface/analyzer-tab'>Analyzer tab</DocLink>.
-
-<ImageGallery images={[
-  {
-    src: '/src/assets/images/trendz/widgets/vibration/view-waveform.webp',
-    alt: 'Vibration analysis widget with the Waveform view: the acceleration of a conveyor drive over 1.2 seconds, and the sample navigator below it',
-    caption: 'Waveform: the signal in time.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/vibration/view-spectrum.webp',
-    alt: 'Vibration analysis widget with the Spectrum view: peaks of the same recording by frequency, with the highest one at 1083.6 Hz',
-    caption: 'Spectrum: the energy at each frequency.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/vibration/view-envelope.webp',
-    alt: 'Vibration analysis widget with the Envelope view: a row of evenly spaced peaks that starts at 108.6 Hz, labeled BPFO',
-    caption: 'Envelope: repeating impacts, often a sign of bearing damage.',
-  },
-]} />
 
 ## Filter by dashboard alias
 
@@ -240,16 +210,11 @@ widget works for all machines of the model.
 
 ### How it works
 
-An alias remembers which entity is selected on the dashboard. The widget takes the alias from its datasource:
-
-- **The alias has a machine of the model**: The widget shows this machine.
-- **The alias is empty**: The widget asks to select an item.
-- **The alias has another entity**: The widget says that the item is not part of the model.
-- **The widget has no alias**: The widget shows the first scanned machine by name.
+An alias remembers which machine is selected on the dashboard, and the widget shows this machine. Without an alias, the
+widget always shows the first machine of the model.
 
 <Aside type="note">
-If you shared the model from Trendz with **Entities table** selected, all of this already works. Trendz created the
-table and the alias for you, so you can skip the steps below.
+If you shared the model from Trendz with **Entities table** selected, the alias is already set up. Skip the steps below.
 </Aside>
 
 ### Set up the alias
@@ -340,7 +305,7 @@ Choose the model and the recordings it shows.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/vibration/settings-data.webp',
+    src: '/src/assets/images/trendz/widgets/vibration/block-data.webp',
     alt: 'Appearance tab with the Data settings block highlighted: Model source, Vibration model, Axis, and Use dashboard time window',
     caption: 'Data settings.',
   },
@@ -356,12 +321,11 @@ Choose the model and the recordings it shows.
 - **Axis**: The measurement axis to show. The field appears after you select a model. The default is the first axis of
   the model.
 - **Use dashboard time window**: The widget shows only the recordings from the dashboard time window. When it is off,
-  the widget shows all recordings of the machine. On by default when you add the widget from the library, and off when
-  you share the model from Trendz.
+  the widget shows all recordings of the machine. Off by default.
 
   <ImageGallery images={[
     {
-      src: '/src/assets/images/trendz/widgets/vibration/time-window-on.webp',
+      src: '/src/assets/images/trendz/widgets/vibration/time-window-switch.webp',
       alt: 'Appearance tab with Use dashboard time window turned on and highlighted',
       caption: 'Turn on Use dashboard time window.',
     },
@@ -386,12 +350,12 @@ Choose what users see first.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/vibration/settings-display.webp',
+    src: '/src/assets/images/trendz/widgets/vibration/block-display.webp',
     alt: 'Appearance tab with the Display settings block highlighted: Default view',
     caption: 'Display settings.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/vibration/default-view-setting.webp',
+    src: '/src/assets/images/trendz/widgets/vibration/default-view-envelope.webp',
     alt: 'Appearance tab with Default view set to Envelope and highlighted',
     caption: 'Default view set to Envelope.',
   },
@@ -413,12 +377,12 @@ Show new recordings while the dashboard is open. Use it for dashboards that stay
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/vibration/settings-real-time.webp',
+    src: '/src/assets/images/trendz/widgets/vibration/block-real-time.webp',
     alt: 'Appearance tab with the Real-time update block highlighted: Update data in real-time and Interval for updating data in real-time',
     caption: 'Real-time update.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/vibration/real-time-on.webp',
+    src: '/src/assets/images/trendz/widgets/vibration/real-time-switch.webp',
     alt: 'Appearance tab with Update data in real-time turned on and the interval set to 5 minutes, both highlighted',
     caption: 'The widget checks for new recordings every 5 minutes.',
   },
@@ -435,7 +399,7 @@ Let users open a recording from another widget on the dashboard.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/vibration/settings-click-actions.webp',
+    src: '/src/assets/images/trendz/widgets/vibration/block-click-actions.webp',
     alt: 'Appearance tab with the Click actions block highlighted: Open sample clicked in another widget and its parameter field',
     caption: 'Click actions.',
   },

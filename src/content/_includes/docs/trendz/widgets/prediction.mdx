@@ -152,12 +152,17 @@ The options are the same for a new and an existing dashboard:
 
 You can also add the widget to a dashboard yourself.
 
+<Aside type="note">
+The library has one widget for predictions, and it can take two forms. **Widget kind** in its settings turns it into a
+**Chart** or an **Information card**. Add the widget once for each [kind](#widget-kinds) you need.
+</Aside>
+
 <Steps>
 1. Open the dashboard in edit mode and click **Add widget**.
 2. Select **Advanced analytics bundle**.
 3. Select **Prediction analysis**.
-4. On the **Appearance** tab, select the model in **Prediction model** and the form of the widget in
-   **Widget kind**. A Forecast model has only a chart, so **Widget kind** does not appear for it.
+4. On the **Appearance** tab, select **Prediction model** and **Widget kind**. A Forecast model has only a chart, so it
+   has no **Widget kind**.
 5. Click **Add**.
 6. Click **Save**. The dashboard shows the prediction.
 </Steps>
@@ -218,57 +223,110 @@ A widget added this way shows the first trained item. To make it follow a dashbo
 2. [**Information card**](#information-card): The prediction for one item in a few numbers.
 
 One widget shows one kind at a time. To show both, add the widget twice, as on this dashboard. What you see in each kind
-depends on the <DocLink product={props.product} path='prediction/overview'>intent</DocLink> of the model.
+depends on the intent of the model: Forecast, Period total, Hit target, or Time to threshold.
 
 ### Chart
 
-The same chart as on the **Result** tab of the model in Trendz: the actual values, the forecast, and the **Now** line
-between them.
+Shows how the value of one item has changed so far and how it will change next.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/prediction/chart-forecast.webp',
-    alt: 'Dashboard with the chart of a Forecast model: hourly energy of East Lecture Hall for the last two weeks, a Now line, and the forecast for the next days as a dashed line',
-    caption: 'Forecast: the recent values and the forecast for the next days.',
+    src: '/src/assets/images/trendz/widgets/prediction/chart-parts.webp',
+    alt: 'Prediction chart with three numbered elements: a solid blue line, a vertical Now line, and a dashed green line',
+    caption: 'The elements of the chart.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/prediction/chart-period-total.webp',
+    src: '/src/assets/images/trendz/widgets/prediction/chart-hover.webp',
+    alt: 'Prediction chart with a tooltip over the dashed line that shows the date, the time, and the forecast value',
+    caption: 'Point at the line to see the exact value.',
+  },
+]} />
+
+1. **Actual**: The values that the item has already reported.
+2. **Now**: The moment where the actual values end and the forecast begins.
+3. **Forecast**: The values that the model predicts.
+
+This is the chart of a Forecast model. The other intents add their own lines to it:
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/chart-previous-period.webp',
     alt: 'Dashboard with the chart of a Period total model: the running total of December, its forecast to the end of the month, and the previous period as a gray dashed line above it',
     caption: 'Period total: the running total of this period, next to the previous period.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/prediction/chart-hit-target.webp',
+    src: '/src/assets/images/trendz/widgets/prediction/chart-target.webp',
     alt: 'Dashboard with the chart of a Hit target model: the running total of December, its forecast to the end of the month, and the target line at 90K above it',
     caption: 'Hit target: the running total and the target line.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/prediction/chart-time-to-threshold.webp',
+    src: '/src/assets/images/trendz/widgets/prediction/chart-threshold.webp',
     alt: 'Dashboard with the chart of a Time to threshold model: hourly energy, the forecast, the threshold line at 150, and a vertical line at the predicted event on Dec 25',
     caption: 'Time to threshold: the threshold and the predicted event.',
   },
 ]} />
 
+To learn more, see <DocLink product={props.product} path='prediction/interface#result-tab'>Result tab</DocLink>.
+
 ### Information card
 
-The prediction for one item in a few numbers. Forecast models have no card.
+The prediction for one item in a few numbers. The numbers depend on the intent of the model. Forecast models have no
+card.
+
+<Tabs>
+<TabItem label="Period total">
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/prediction/card-hit-target.webp',
-    alt: 'Hit target information card for East Lecture Hall highlighted: Monthly energy budget, On track, High risk, predicted total 85,172.41, 4,827.59 below the target of under 90,000, 94.6% of target',
-    caption: 'Hit target: on track or off track, the risk, and how far the total is from the target.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/prediction/card-period-total.webp',
-    alt: 'Period total information card for East Lecture Hall highlighted: total 85,303.29 for December, actual 58,383.87, predicted 26,919.42, and -11.9% versus the previous period',
-    caption: 'Period total: the predicted total, its actual and predicted parts, and the change from the previous period.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/prediction/card-time-to-threshold.webp',
-    alt: 'Time to threshold information card for East Lecture Hall highlighted: High hourly load, time to event in 4d 5h, threshold above 150, predicted value 155, crossing at Dec 25, 21:00, no alarm',
-    caption: 'Time to threshold: the time left to the next event, the threshold, and the predicted value.',
+    src: '/src/assets/images/trendz/widgets/prediction/info-card-period-total.webp',
+    alt: 'Period total card with four numbered rows: the total, the actual part, the predicted part, and the change from the previous period',
+    caption: 'How much it will be by the end of the period.',
   },
 ]} />
+
+1. **Total**: The predicted value for the whole period.
+2. **Actual**: The part that is already measured.
+3. **Predicted**: The part that is still to come.
+4. **vs Previous**: The change from the previous period.
+
+</TabItem>
+<TabItem label="Hit target">
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/info-card-hit-target.webp',
+    alt: 'Hit target card with four numbered rows: the status and the risk, the predicted total, the target, and the period',
+    caption: 'Whether the item will meet its target.',
+  },
+]} />
+
+1. **On track** or **Off track**: Whether the item will meet the target, the risk of missing it, and the day when the
+   total crosses it.
+2. **Predicted total**: The value by the end of the period and how far it is from the target.
+3. **Target** and **% of target**: The target, and the predicted total as a share of it.
+4. **Period**: The dates of the target.
+
+</TabItem>
+<TabItem label="Time to threshold">
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/info-card-time-to-threshold.webp',
+    alt: 'Time to threshold card with four numbered rows: the time to the event, the threshold and the predicted value, the crossing time, and the alarm',
+    caption: 'When the value will cross the threshold.',
+  },
+]} />
+
+1. **Time to event**: The time left until the value crosses the threshold.
+2. **Threshold** and **Predicted value**: The limit and the value expected at that moment.
+3. **Crossing at**: The date and time of the event.
+4. **Alarm**: The severity of the alarm, if there is one.
+
+</TabItem>
+</Tabs>
+
+To learn more, see
+<DocLink product={props.product} path='prediction/overview#what-you-can-predict'>What you can predict</DocLink>.
 
 ## Filter by dashboard alias
 
@@ -291,7 +349,8 @@ widget shows that item.
 ### How it works
 
 An alias remembers which entity is selected on the dashboard. The widget finds this entity among the items of the
-model and shows its prediction. Without an alias, the widget always shows the first trained item.
+model and shows its prediction. The widget shows one item at a time, so the alias must point to one entity. Without an
+alias, the widget always shows the first trained item.
 
 <Aside type="note">
 If you shared the model from Trendz with **Entities table** selected, all of this already works. Trendz created the
@@ -393,9 +452,14 @@ Choose the model and what to show from it.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/prediction/settings-data.webp',
+    src: '/src/assets/images/trendz/widgets/prediction/data-target.webp',
     alt: 'Appearance tab with the Data settings block highlighted: Prediction model and Target',
     caption: 'Data settings of a Hit target model.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/data-rule.webp',
+    alt: 'Appearance tab of the widget editor with a red box around Data settings, which has Prediction model and Rule',
+    caption: 'Data settings of a Time to threshold model.',
   },
 ]} />
 
@@ -410,73 +474,18 @@ The widget does not use the dashboard time window. It shows the same dates as th
 
 ### Display settings
 
-Choose what the widget shows and how it looks. Some settings appear only for one intent.
+Choose the kind of the widget and whether it shows the item name.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/prediction/settings-display.webp',
-    alt: 'Appearance tab with the Display settings block highlighted: Widget kind, Aggregation, Cumulative, Compare with previous period, and Show item name',
-    caption: 'Display settings of a Period total chart.',
+    src: '/src/assets/images/trendz/widgets/prediction/display-common.webp',
+    alt: 'Appearance tab of the widget editor with a red box around Display settings, which has Widget kind and Show item name',
+    caption: 'Display settings.',
   },
 ]} />
 
-- **Widget kind**: A [chart](#chart) or an [information card](#information-card). Forecast models have only a chart, so
-  they do not have this setting. The default is **Chart**.
-- **Aggregation**: How the values of the period are combined: **Sum**, **Minimum**, **Maximum**, or **Average**. Only
-  for Period total models. The default comes from the model.
-- **Cumulative**: Shows the period as a running total. Only for a Period total chart. The default comes from the model.
-
-  <ImageGallery images={[
-    {
-      src: '/src/assets/images/trendz/widgets/prediction/cumulative-off.webp',
-      alt: 'Dashboard with a Period total chart that shows the energy of each hour in December and the forecast to the end of the month',
-      caption: 'Cumulative is off: the chart shows the energy of each hour.',
-    },
-    {
-      src: '/src/assets/images/trendz/widgets/prediction/cumulative-on.webp',
-      alt: 'The same chart as a running total that grows from zero to 85K at the end of December',
-      caption: 'Cumulative is on: the chart shows the running total.',
-    },
-  ]} />
-
-- **Compare with previous period**: Adds the previous period to the chart. Only for a Period total chart, and only if
-  comparison is turned on in the model. The default comes from the model.
-
-  <ImageGallery images={[
-    {
-      src: '/src/assets/images/trendz/widgets/prediction/cumulative-on.webp',
-      alt: 'Dashboard with a Period total chart that shows the running total of December and its forecast',
-      caption: 'Comparison is off: only the current period.',
-    },
-    {
-      src: '/src/assets/images/trendz/widgets/prediction/compare-on.webp',
-      alt: 'The same chart with the previous period as a gray dashed line above the current period',
-      caption: 'Comparison is on: the gray line is the previous period.',
-    },
-  ]} />
-
-- **Reverse comparison colors**: Shows growth in red and a drop in green. Use it when less is better, for example for
-  energy. Only for a Period total card, and only if comparison is turned on in the model. The default comes from the
-  model.
-
-  <ImageGallery images={[
-    {
-      src: '/src/assets/images/trendz/widgets/prediction/reverse-1-setting.webp',
-      alt: 'Appearance tab with Reverse comparison colors turned on and highlighted',
-      caption: 'Turn on Reverse comparison colors.',
-    },
-    {
-      src: '/src/assets/images/trendz/widgets/prediction/reverse-2-off.webp',
-      alt: 'Dashboard with the vs Previous line of the Period total card highlighted: -11.9% in red',
-      caption: 'The setting is off: a drop of 11.9% is red.',
-    },
-    {
-      src: '/src/assets/images/trendz/widgets/prediction/reverse-3-on.webp',
-      alt: 'The same card with the vs Previous line highlighted: -11.9% in green',
-      caption: 'The setting is on: the same drop is green.',
-    },
-  ]} />
-
+- **Widget kind**: Shows the model as a [chart](#chart) or as an [information card](#information-card). Forecast models
+  have only a chart, so they do not have this setting. The default is **Chart**.
 - **Show item name**: Shows whose prediction it is in the corner of the widget. Off by default.
 
   <ImageGallery images={[
@@ -489,6 +498,77 @@ Choose what the widget shows and how it looks. Some settings appear only for one
       src: '/src/assets/images/trendz/widgets/prediction/item-name-on.webp',
       alt: 'The same dashboard with the East Lecture Hall name in the corner of each card and of the chart, all highlighted',
       caption: 'The setting is on: each widget shows the building name.',
+    },
+  ]} />
+
+Period total models have more settings, different for each kind. Their defaults come from the model.
+
+**Period total chart**
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/display-period-chart.webp',
+    alt: 'Appearance tab of the widget editor with a red box around Aggregation, Cumulative, and Compare with previous period',
+    caption: 'More settings of a Period total chart.',
+  },
+]} />
+
+- **Aggregation**: Shows the **Sum**, **Minimum**, **Maximum**, or **Average** of the period.
+- **Cumulative**: Shows the period as a running total.
+
+  <ImageGallery images={[
+    {
+      src: '/src/assets/images/trendz/widgets/prediction/period-chart-hourly.webp',
+      alt: 'Dashboard with a Period total chart that shows the energy of each hour in December and the forecast to the end of the month',
+      caption: 'Cumulative is off: the chart shows the energy of each hour.',
+    },
+    {
+      src: '/src/assets/images/trendz/widgets/prediction/period-chart-cumulative.webp',
+      alt: 'The same chart as a running total that grows from zero to 85K at the end of December',
+      caption: 'Cumulative is on: the chart shows the running total.',
+    },
+  ]} />
+
+- **Compare with previous period**: Adds the previous period to the chart. Appears only if comparison is turned on in the
+  model.
+
+  <ImageGallery images={[
+    {
+      src: '/src/assets/images/trendz/widgets/prediction/period-chart-cumulative.webp',
+      alt: 'Dashboard with a Period total chart that shows the running total of December and its forecast',
+      caption: 'Comparison is off: only the current period.',
+    },
+    {
+      src: '/src/assets/images/trendz/widgets/prediction/chart-previous-period.webp',
+      alt: 'The same chart with the previous period as a gray dashed line above the current period',
+      caption: 'Comparison is on: the gray line is the previous period.',
+    },
+  ]} />
+
+**Period total card**
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/prediction/display-period-card.webp',
+    alt: 'Appearance tab of the widget editor with a red box around Aggregation and Reverse comparison colors',
+    caption: 'More settings of a Period total card.',
+  },
+]} />
+
+- **Aggregation**: The same as for the chart.
+- **Reverse comparison colors**: Shows growth in red and a drop in green. Use it when less is better, for example for
+  energy. Appears only if comparison is turned on in the model.
+
+  <ImageGallery images={[
+    {
+      src: '/src/assets/images/trendz/widgets/prediction/reverse-colors-off.webp',
+      alt: 'Dashboard with the vs Previous line of the Period total card highlighted: -11.9% in red',
+      caption: 'The setting is off: a drop of 11.9% is red.',
+    },
+    {
+      src: '/src/assets/images/trendz/widgets/prediction/reverse-colors-on.webp',
+      alt: 'The same card with the vs Previous line highlighted: -11.9% in green',
+      caption: 'The setting is on: the same drop is green.',
     },
   ]} />
 

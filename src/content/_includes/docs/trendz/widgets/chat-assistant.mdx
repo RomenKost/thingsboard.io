@@ -5,6 +5,17 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 With the **Chat assistant** widget, users ask questions about their data right on a ThingsBoard dashboard. They write
 a question in plain words, and Trendz answers with a chart, a table, or a card.
 
+For everything the assistant can build, see
+<DocLink product={props.product} path="ai-assistance-overview#capabilities">AI Assistant capabilities</DocLink>.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/ask-4-answer.webp',
+    alt: 'Chat window over a ThingsBoard dashboard with a question about building energy on the left and a bar chart of the total energy of each building on the right',
+    caption: 'A question about energy and the answer on the dashboard.',
+  },
+]} />
+
 ## Add the widget to a dashboard
 
 <Aside type="note">
@@ -50,13 +61,58 @@ The chat needs an AI model. If Trendz does not have one yet, see
 
 ## Chat with your data
 
+Click **START AI CHAT** to open the chat. The conversation is on the left, and the answer is on the right.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/chat-window.webp',
+    alt: 'Chat window with six numbered elements: the New conversation button, the Current Chat list, the messages, the message field, the answer, and the Get chart summary icon',
+    caption: 'The chat window.',
+  },
+]} />
+
+1. **New conversation**: Starts a new topic.
+2. **Current Chat**: Switches between your conversations.
+3. **Messages**: The questions and the replies. Click a question to see its answer again.
+4. **Message field**: For your next question.
+5. **Answer**: A chart, a table, or a card with current data.
+6. **Get chart summary**: Describes the answer in a few sentences.
+
+<Aside type="note">
+The widget keeps the conversations. Users of the same customer share them, and tenant administrators can see them too.
+</Aside>
+
 ### Ask a question
 
 <Steps>
 1. Click **START AI CHAT**.
 2. Type your question and press **Enter**.
 3. Wait while Trendz builds the answer. To stop it, click **Cancel**.
+4. See the answer.
 </Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/ask-1-start.webp',
+    alt: 'Building insights dashboard with the START AI CHAT button of the Chat assistant widget highlighted',
+    caption: 'Step 1: START AI CHAT.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/ask-2-question.webp',
+    alt: 'Empty chat window with a question about the energy of buildings typed in the message field, which is highlighted',
+    caption: 'Step 2: your question.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/ask-3-progress.webp',
+    alt: 'Chat window with a progress bar at 20 percent and the Cancel button',
+    caption: 'Step 3: Trendz builds the answer.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/ask-4-answer.webp',
+    alt: 'Chat window with the question and the reply on the left and a bar chart of the energy of each building on the right',
+    caption: 'Step 4: the answer.',
+  },
+]} />
 
 A good question names the metric, the period, and how to group the data:
 
@@ -64,60 +120,147 @@ A good question names the metric, the period, and how to group the data:
 - Which building used the most energy last month?
 - Compare the energy use of this week and the previous week, by day.
 
-If the answer is close but not right, write what to change, for example, "Show it as a bar chart". For everything the
-assistant can build, see
-<DocLink product={props.product} path="ai-assistance-overview#capabilities">AI assistant capabilities</DocLink>.
+Name the metric as it is called in Trendz. If the assistant does not know which data to use, it asks you. Answer in the
+same conversation.
 
-To change the topic, click **New conversation**.
+### Refine the answer
+
+Write what to change, for example, "Show it as a pie chart". The assistant remembers the conversation, so you do not
+need to repeat the whole question.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/repeat-2-result.webp',
+    alt: 'Chat window with the follow-up question Show it as a pie chart and a pie chart of the energy of each building',
+    caption: 'The same data as a pie chart.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/refine-3-interpretation.webp',
+    alt: 'Chat window with the open Assistant\'s interpretation block under the last question highlighted',
+    caption: 'Assistant\'s interpretation shows how Trendz understood you.',
+  },
+]} />
 
 <Aside type="note">
-The widget keeps your conversations, and you can switch between them in **Current Chat**. Users of the same customer
-share this history, and tenant administrators can see it too. If you select another entity on the dashboard, the
-widget shows the conversations for that entity.
+The assistant can make mistakes. Check that the answer shows the metric and the period you asked for. To see how Trendz
+understood you, open **Assistant's interpretation** in the reply.
 </Aside>
 
-### Work with the answer
+### Repeat or edit a question
 
-Your questions are on the left, and the answer is on the right. The answer is a Trendz view, so you can change its
-dates and filters without asking again.
+You can repeat or edit only the last question of a conversation. The new answer replaces the old one.
 
-- To see an earlier answer, click its question. Trendz builds the view again with current data.
-- To check how Trendz understood you, open **Assistant's interpretation** under the question.
+**Repeat a question**
 
-### Edit or repeat a question
+If the answer is not what you asked for, let the assistant try again. Click the refresh icon next to **Messages**.
 
-You can edit or repeat only the last question of a conversation.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/repeat-1-icon.webp',
+    alt: 'Chat window where the user asked for a pie chart but got a bar chart, with the refresh icon next to Messages highlighted',
+    caption: 'The answer is still a bar chart. Click the refresh icon.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/repeat-2-result.webp',
+    alt: 'The same conversation with a pie chart of the energy of each building',
+    caption: 'The new answer is a pie chart.',
+  },
+]} />
 
-- To edit it, click the pencil icon, change the text, and confirm.
-- To repeat it, click the refresh icon next to **Messages**.
+**Edit a question**
 
-In both cases, the new answer replaces the old one.
+Click the pencil icon next to the question, change the text, and click the check mark.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/edit-1-icon.webp',
+    alt: 'Chat window with the pencil icon next to the last question highlighted',
+    caption: 'Click the pencil icon.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/edit-2-text.webp',
+    alt: 'The last question in edit mode with the text Show it for the last 30 days highlighted',
+    caption: 'Change the text and click the check mark.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/edit-3-result.webp',
+    alt: 'Chat window with a bar chart of the energy of each building for the last 30 days',
+    caption: 'The new answer covers the last 30 days.',
+  },
+]} />
+
+### Switch between conversations
+
+To change the topic, start a new conversation. The old one stays in **Current Chat**.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/history-1-new.webp',
+    alt: 'Chat window with the New conversation button highlighted',
+    caption: 'Click New conversation to change the topic.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/history-2-list.webp',
+    alt: 'Chat window with the open Current Chat list, which has two conversations',
+    caption: 'Select an old conversation in Current Chat.',
+  },
+]} />
 
 ### Get a chart summary
 
-Click the **Get chart summary** icon above the chart. Trendz describes in a few sentences what the chart shows.
+Click the **Get chart summary** icon above the answer. Trendz describes in a few sentences what the chart shows.
 
-The summary uses the AI model set for **Prompts** in the Trendz AI settings.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/summary-icon.webp',
+    alt: 'Chat window with the Get chart summary icon above the bar chart highlighted',
+    caption: 'Click Get chart summary.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/summary-result.webp',
+    alt: 'Chat window with a highlighted Chart Summary block above the bar chart that names the buildings with the highest and the lowest energy',
+    caption: 'The summary above the chart.',
+  },
+]} />
 
 ## Filter by dashboard alias
 
-By default, the chat answers about all data the user can access. You can limit it to one type of entity, like
-buildings, or to the entity selected on the dashboard.
+By default, the chat uses all data that the user can access. You can limit it to one type of entity and show the
+answers only for the item selected on the dashboard.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/alias-demo-1.webp',
+    alt: 'Energy meters dashboard with the East Retail Center meter row in the table highlighted',
+    caption: 'Select an item in the table and open the chat.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/alias-demo-2.webp',
+    alt: 'Chat window with a bar chart of energy by day and the highlighted filter by the East Retail Center meter',
+    caption: 'The chart shows only the selected meter.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/alias-demo-3.webp',
+    alt: 'The same conversation with a chart for the East Office Block meter and the highlighted filter by it',
+    caption: 'Select another meter, and the same chart shows its data.',
+  },
+]} />
 
 ### How it works
 
 Two settings work together:
 
-| **Business entity name** | **Entity alias** | The chat answers about |
-|--------------------------|------------------|------------------------|
-| Empty | Any | All data the user can access |
-| Building | Not set | All buildings |
-| Building | Selected building | The building selected on the dashboard |
+- **Business entity name** limits the chat to one Trendz business entity. The chat then sees only the fields of this
+  entity, so choose the one that has the data users ask about, for example, the energy meter and not the building.
+- **Entity alias** filters the charts by the item selected on the dashboard. It works only together with
+  **Business entity name**, and it must point to an entity of the same type.
 
-An alias works only when **Business entity name** is set too.
+The conversation is the same for all items. When a user selects another item and opens the chat again, the charts show
+this item.
 
-The widget reads the selected entity when the chat opens. After you select another entity on the dashboard, open the
-chat again.
+<Aside type="note">
+The alias filters only the chart. The text of the reply is about all items.
+</Aside>
 
 ### Set up the alias
 
@@ -126,37 +269,61 @@ chat again.
    <DocLink product={props.product} path="widgets/view#set-up-the-alias">Set up the alias</DocLink> for the View widget.
 2. Click **Edit widget** on the **Chat assistant** widget.
 3. On the **Data** tab, set **Entity alias** to your alias and **Data key** to **name**.
-4. On the **Appearance** tab, enter the name of the Trendz business entity in **Business entity name**.
+4. On the **Appearance** tab, enter the address of your ThingsBoard in **Analytics server custom URL** and the name of
+   the Trendz business entity in **Business entity name**.
 5. Click **Apply**, close the editor, and click **Save**.
 </Steps>
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/chat-assistant/alias-2-edit-widget.webp',
-    alt: 'Dashboard in edit mode with the Edit widget icon in the corner of the Chat assistant widget highlighted',
+    src: '/src/assets/images/trendz/widgets/chat-assistant/alias-step-2.webp',
+    alt: 'Energy meters dashboard in edit mode with the Edit widget icon in the corner of the Chat assistant widget highlighted',
     caption: 'Step 2: Edit widget.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/chat-assistant/alias-3-data.webp',
-    alt: 'Data tab of the Chat assistant widget editor with Entity alias Selected building and Data key name highlighted',
+    src: '/src/assets/images/trendz/widgets/chat-assistant/alias-step-3.webp',
+    alt: 'Data tab of the Chat assistant widget editor with Entity alias Selected meter and Data key name highlighted',
     caption: 'Step 3: Entity alias and Data key.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/chat-assistant/alias-4-business-entity.webp',
-    alt: 'Appearance tab of the Chat assistant widget editor with Business entity name Building and the Apply button highlighted',
-    caption: 'Steps 4 and 5: Business entity name and Apply.',
+    src: '/src/assets/images/trendz/widgets/chat-assistant/alias-step-4-apply.webp',
+    alt: 'Appearance tab of the Chat assistant widget editor with Analytics server custom URL, Business entity name, and the Apply button highlighted',
+    caption: 'Steps 4 and 5: the address, the business entity, and Apply.',
   },
 ]} />
 
 **Business entity name** must match the name in Trendz exactly, including capital letters. If it does not match, the
-chat answers about all data.
+chat uses all data.
 
 ## Widget settings
 
-The settings are on the **Appearance** tab of the widget editor.
+To open the settings, click **Edit mode** on the dashboard and click **Edit widget** on the **Chat assistant** widget.
+The widget editor has five tabs. Most of the time you need only **Data** and **Appearance**.
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| **Business entity name** | Empty | The Trendz business entity the chat answers about. See [Filter by dashboard alias](#filter-by-dashboard-alias). |
-| **Analytics server custom URL** | Empty | The address of the Trendz server. Leave it empty on ThingsBoard 4.3 and newer: ThingsBoard finds Trendz by itself. |
-| **Units by default**, **Decimals by default**, **"No data to display" alternative message** | Empty | The standard ThingsBoard **Data settings** group. The chat does not use these fields. |
+- **Data**: Needs only the entity alias, and only if you
+  [filter the chat by a dashboard alias](#filter-by-dashboard-alias). Otherwise, leave it empty.
+- **Appearance**: Holds the [chat settings](#chat-settings): server address and business entity.
+- **Widget card**, **Actions**, and **Layout**: Work the same as in any ThingsBoard widget. On **Actions**, you can
+  add only buttons in the widget header.
+
+### Chat settings
+
+Set where the chat gets its answers and which data it can use.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/chat-assistant/chat-settings.webp',
+    alt: 'Appearance tab with Analytics server custom URL and Business entity name highlighted',
+    caption: 'Chat settings.',
+  },
+]} />
+
+- **Analytics server custom URL**: The address of your ThingsBoard, for example, `https://thingsboard.example.com`. On
+  ThingsBoard versions before 4.3, enter the address of Trendz. Empty by default.
+- **Business entity name**: The Trendz business entity that the chat uses, for example, `Energy meter`. When it is empty,
+  the chat uses all data that the user can access. Empty by default.
+
+<Aside type="note">
+A new widget works with an empty **Analytics server custom URL**. If you change any setting of the widget, fill it in too.
+Otherwise, the chat does not work correctly.
+</Aside>

@@ -601,94 +601,62 @@ move while the dashboard is open, so reload the page to see a new day.
 
 ### Click actions
 
-Choose which widgets react to clicks in other widgets. The switches depend on **Widget kind**.
+The widgets react to two clicks: on a day and on an anomaly. Each click has its own pair of switches and its own channel.
+Everything is on by default.
+
+**1. Click a day**
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/anomaly/settings-click-actions.webp',
-    alt: 'Appearance tab of a Top Anomalies widget with the Click actions block highlighted: Filter by day clicked on heatmap and Show clicked anomaly on chart, each with a channel name',
-    caption: 'Click actions of a Top anomalies widget.',
+    src: '/src/assets/images/trendz/widgets/anomaly/channel-day.svg',
+    alt: 'Activity Heatmap with the switch Filter other widgets by clicked day sends the day through the channel anomaly-day to Key Metrics, Top Anomalies, and Anomaly chart with the switch Filter by day clicked on heatmap',
+    caption: 'The clicked day goes from the heatmap to the other three widgets.',
   },
 ]} />
 
-- **Filter other widgets by clicked day**: Sends the day that a user clicks to the other widgets. Only for
-  **Activity Heatmap**. On by default.
-- **Filter by day clicked on heatmap**: Shows only the day clicked on the heatmap. For **Key Metrics**,
-  **Top Anomalies**, and **Anomaly chart**. On by default.
-- **Show clicked anomaly on chart**: Sends the anomaly that a user clicks to the chart. Only for **Top Anomalies**. On by
-  default.
-- **Show anomaly clicked in Top Anomalies**: Opens the anomaly clicked in the list. Only for **Anomaly chart**. On by
-  default.
-- **Channel name**: The field next to each switch. The default is `anomaly-day-<model ID>` for days and
-  `anomaly-selected-<model ID>` for anomalies. You can change the name when the switch is on.
-
-**How it works**
-
-The widgets pass clicks to each other through **channels**. One widget sends the click to a channel, and every widget on
-the dashboard with the same channel name gets it:
-
-- **Day channel**: **Activity Heatmap** sends the day. **Key Metrics**, **Top Anomalies**, and **Anomaly chart** get it.
-- **Anomaly channel**: **Top Anomalies** sends the anomaly. **Anomaly chart** gets it.
+- **Filter other widgets by clicked day**: The heatmap sends the clicked day.
+- **Filter by day clicked on heatmap**: The other widgets show only this day.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/anomaly/parts-channels.svg',
-    alt: 'Two channels between the widgets: a click on a day in Activity heatmap goes to the day channel and changes Key metrics, Top anomalies, and Anomaly chart. A click on an anomaly in Top anomalies goes to the anomaly channel and changes Anomaly chart',
-    caption: 'One channel carries the clicked day, the other one carries the clicked anomaly.',
+    src: '/src/assets/images/trendz/widgets/anomaly/link-day-sender.webp',
+    alt: 'Settings of the Activity Heatmap widget with the switch Filter other widgets by clicked day and its channel name highlighted',
+    caption: 'The switch and the channel in Activity Heatmap.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/link-day-receiver.webp',
+    alt: 'Settings of the Key Metrics widget with the switch Filter by day clicked on heatmap and the same channel name highlighted',
+    caption: 'The switch and the same channel in Key Metrics.',
   },
 ]} />
 
-The default channel names contain the ID of the model. This is why widgets with the same model are linked from the
-start, and widgets with different models are not.
-
-**Link two widgets**
-
-Use these steps if someone turned the link off or changed a channel name. The steps link the heatmap to another widget.
-To link **Top Anomalies** to **Anomaly chart**, do the same with **Show clicked anomaly on chart** and **Show anomaly
-clicked in Top Anomalies**.
-
-<Steps>
-1. Make sure both widgets use the same **Anomaly model**.
-2. In the settings of the heatmap, turn on **Filter other widgets by clicked day** and click **Apply**.
-3. In the settings of the other widget, turn on **Filter by day clicked on heatmap** and click **Apply**.
-4. Make sure the channel name is the same in both widgets.
-5. Save the dashboard and click a day on the heatmap. The other widget shows the same day.
-</Steps>
+**2. Click an anomaly**
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/anomaly/link-1-model.webp',
-    alt: 'Dashboard in edit mode with an Activity Heatmap and a Top Anomalies widget, and the same model name above both widgets highlighted',
-    caption: 'Step 1: the same model in both widgets.',
+    src: '/src/assets/images/trendz/widgets/anomaly/channel-anomaly.svg',
+    alt: 'Top Anomalies with the switch Show clicked anomaly on chart sends the anomaly through the channel anomaly-selected to Anomaly chart with the switch Show anomaly clicked in Top Anomalies',
+    caption: 'The clicked anomaly goes from the list to the chart.',
+  },
+]} />
+
+- **Show clicked anomaly on chart**: The list sends the clicked anomaly.
+- **Show anomaly clicked in Top Anomalies**: The chart opens this anomaly.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/link-anomaly-sender.webp',
+    alt: 'Settings of the Top Anomalies widget with the switch Show clicked anomaly on chart and its channel name highlighted',
+    caption: 'The switch and the channel in Top Anomalies.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/anomaly/link-2-sender.webp',
-    alt: 'Settings of the Activity Heatmap with Filter other widgets by clicked day turned on, and the Apply button, both highlighted',
-    caption: 'Step 2: Filter other widgets by clicked day in the heatmap.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/anomaly/link-3-listener.webp',
-    alt: 'Settings of the Top Anomalies widget with Filter by day clicked on heatmap turned on, and the Apply button, both highlighted',
-    caption: 'Step 3: Filter by day clicked on heatmap in the other widget.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/anomaly/link-4-name-sender.webp',
-    alt: 'Settings of the Activity Heatmap with the channel name of the clicked day highlighted',
-    caption: 'Step 4: the channel name in the heatmap.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/anomaly/link-5-name-listener.webp',
-    alt: 'Settings of the Top Anomalies widget with the same channel name highlighted',
-    caption: 'Step 4: the same channel name in the other widget.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/anomaly/link-6-result.webp',
-    alt: 'Dashboard with Dec 17 selected on the Activity Heatmap and Top Anomalies showing only the anomaly of Dec 17, both highlighted',
-    caption: 'Step 5: one day in both widgets.',
+    src: '/src/assets/images/trendz/widgets/anomaly/link-anomaly-receiver.webp',
+    alt: 'Settings of the Anomaly chart widget with the switch Show anomaly clicked in Top Anomalies and the same channel name highlighted',
+    caption: 'The switch and the same channel in Anomaly chart.',
   },
 ]} />
 
 <Aside type="note">
-To keep two groups of widgets separate on one dashboard, give each group its own channel name, for example `classrooms-day`
-and `offices-day`.
+The channel name is the field next to the switch. Change it only to keep two groups of widgets separate on one dashboard.
+For example, use `classrooms-day` in one group and `offices-day` in the other.
 </Aside>
