@@ -1,0 +1,221 @@
+import { Aside, Steps } from '@astrojs/starlight/components';
+import DocLink from '@components/DocLink.astro';
+import ImageGallery from '@components/ImageGallery.astro';
+import InstallationCardGrid from '@components/InstallationCardGrid.astro';
+
+The **Clusters** tab shows what the model learned from the history. A cluster is a group of windows with similar
+behavior, like a working day or a weekend. Use this tab to check that the model learned the right behavior as normal,
+and to correct it.
+
+If clusters are new to you, read
+<DocLink product={props.product} path='anomaly/how-it-works#clusters-normal-and-rare-behavior'>How It Works</DocLink>
+first.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/clusters-rare.webp',
+    alt: 'Clusters tab with a rare cluster selected: one shaded day with an energy spike on the chart, the status Rare, and a diamond on the map',
+    caption: 'A rare cluster: this behavior happened on one day in the whole year.',
+  },
+]} />
+
+## Layout
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/clusters-layout.webp',
+    alt: 'Clusters tab with four numbered areas: the telemetry chart, the card of the selected cluster, the table of clusters, and the map',
+    caption: 'The Clusters tab: the chart (1), the selected cluster (2), all clusters (3), and the map (4).',
+  },
+]} />
+
+| # | Area | Contents |
+|---|------|----------|
+| **1** | **[Chart](#chart)** | The telemetry of one item. The windows of the selected cluster are shaded |
+| **2** | **[Selected cluster](#selected-cluster)** | How often the behavior happens, and the buttons to correct it |
+| **3** | **[Clusters table](#clusters-table)** | All clusters of the model |
+| **4** | **[Map](#map)** | How close the clusters are to each other |
+
+The four areas work together. When you select a cluster in the table, on the map, or on the chart, all of them show it.
+
+## Components
+
+### Chart
+
+The chart shows when the selected cluster happened. In every shaded window, the band is the usual range of the cluster,
+and the dashed line is its typical value. If the telemetry stays inside the band, the window is typical for the cluster.
+
+The colored strip under the chart shows the cluster of every window. Click a window to select its cluster.
+
+- **Arrows and dates**: Move to an earlier or a later period.
+- **Show**: The length of the period on the chart. The default is 20 days.
+- **Previous and next window**: Jump to the nearest window of the selected cluster.
+- **Item**: The device or asset on the chart. The number next to the name shows how many windows of the selected cluster
+  it has.
+- **Group by**: Combines the points of an hour, a day, or a longer interval into one. The default is **no grouping**.
+- **Aggregation**: The value to show for each interval: **Average**, **Min**, **Max**, or a band from the minimum to the
+  maximum. It works together with **Group by**. The default is **Average**.
+
+<Aside type="note">
+The chart shows only the period the model was trained on. To see newer anomalies, open the
+<DocLink product={props.product} path='anomaly/interface/anomaly-review-tab'>Anomaly Review tab</DocLink>.
+</Aside>
+
+### Selected cluster
+
+This card shows the status of the cluster, how often it happens, and how many windows and items it has.
+
+- **Mark anomalous** or **Mark normal**: Changes what the model thinks about this behavior. See [Mark a cluster as
+  normal or anomalous](#mark-a-cluster-as-normal-or-anomalous).
+- **Add to group**: Puts the cluster into a [group](#group-clusters).
+- **Close icon**: Clears the selection.
+
+### Clusters table
+
+| Column | Description |
+|--------|-------------|
+| **Cluster** | The number of the cluster |
+| **Status** | **Normal** or **Rare**. After you mark a cluster, **Marked normal** or **Marked anomalous** |
+| **Frequency** | How often the behavior happens, like **Every day** or **Seldom** |
+| **Recurred** | The number of different days with this behavior |
+| **Windows** | The number of windows, and their share of all windows |
+| **Items** | The number of devices or assets with this behavior |
+
+The most frequent clusters are at the top. Use the filter above the table to see only normal, rare, or marked clusters.
+To compare clusters, hold **Ctrl** and click several rows. Hold **Shift** to select all rows between two clicks.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/clusters-compare.webp',
+    alt: 'Clusters tab with three clusters selected: each one has its own color on the chart, in the table, and on the map',
+    caption: 'Three clusters together, each in its own color.',
+  },
+]} />
+
+To mark one cluster, you can also click the three dots at the end of its row.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/clusters-row-menu.webp',
+    alt: 'Clusters table with the row menu of a cluster open: Mark normal and Mark anomalous',
+    caption: 'The row menu of a cluster.',
+  },
+]} />
+
+### Map
+
+The map shows how similar the clusters are: the closer two circles are, the more similar their behavior. It has these
+views:
+
+- **Solar systems**: Every cluster with its windows around it. The shaded circle is the usual distance of the windows,
+  and the dashed circle is the threshold. Windows over the threshold have a red ring. Rare clusters are diamonds.
+- **Centres**: Only the centers of the clusters. Use it when the first view has too many points.
+- **Groups**: The clusters by group. This view appears when you create the first [group](#group-clusters).
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/clusters-map-full-screen.webp',
+    alt: 'Map of clusters on the full screen in the Solar systems view, with normal clusters as circles and the rare cluster as a diamond',
+    caption: 'The Solar systems view on the full screen.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/clusters-centres.webp',
+    alt: 'Clusters tab with the map in the Centres view, which shows one point for each cluster',
+    caption: 'The Centres view.',
+  },
+]} />
+
+Use the buttons on the map to zoom, reset the view, zoom to the selected cluster, or open the map on the full screen.
+The map is a flat picture of a more complex space, so the distances between clusters are approximate.
+
+## Correct the model
+
+### Mark a cluster as normal or anomalous
+
+The model decides by how often the behavior happens. You know why it happens. Correct the model in two cases:
+
+- **A rare cluster is normal for you**: A yearly test or a planned stop happens once, but it is not a problem.
+- **A normal cluster is a problem**: A fault that went on for weeks looks normal to the model.
+
+<Steps>
+1. Select the cluster in the table. Check its windows on the chart.
+2. Click **Mark normal** or **Mark anomalous**. You can mark more than one cluster.
+3. Click **Apply labels**.
+4. Confirm the change.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/clusters-label-1-mark.webp',
+    alt: 'Card of a selected rare cluster with the Mark normal button highlighted',
+    caption: 'Step 2: Mark normal.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/clusters-label-2-apply.webp',
+    alt: 'Selected cluster with the status Marked normal, and the Apply labels button highlighted above the clusters table',
+    caption: 'Step 3: Apply labels.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/clusters-label-3-confirm.webp',
+    alt: 'Apply cluster labels dialog that asks to confirm the change',
+    caption: 'Step 4: the confirmation.',
+  },
+]} />
+
+The model keeps its clusters and does not train again. It calculates a new threshold, deletes the old anomalies, and
+scans the whole history with your labels. Scheduled scans wait until it is ready.
+
+### Group clusters
+
+A group is a name for several clusters, like "Working days" or "Cleaning". Groups help you find clusters. They do not
+change the anomalies.
+
+<Steps>
+1. Select the clusters in the table.
+2. Click **Add to group** and choose **New group** or an existing one.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/clusters-group-1-add.webp',
+    alt: 'Card of two selected clusters with the Add to group button highlighted',
+    caption: 'Steps 1 and 2: two clusters and Add to group.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/clusters-group-2-group.webp',
+    alt: 'Clusters table with the new group highlighted above it, and the map with the Groups view',
+    caption: 'The new group above the table.',
+  },
+]} />
+
+Click the group to select all its clusters. The menu of the group renames or deletes it, marks all its clusters as
+normal or anomalous, and removes the selected clusters from it.
+
+## Explore other tabs
+
+<InstallationCardGrid product={props.product} items={[
+  {
+    path: 'anomaly/interface/anomaly-review-tab',
+    title: 'Anomaly Review Tab',
+    description: 'One anomaly on the telemetry chart, with its score and its reason.',
+    icon: '/src/assets/images/trendz/vibration/icon-alarm.svg',
+    accent: '#E21C46',
+    hero: true,
+  },
+  {
+    path: 'anomaly/interface/training-report-tab',
+    title: 'Training Report Tab',
+    description: 'How the model was trained, which faults it finds, and how often it is wrong.',
+    icon: '/src/assets/images/trendz/vibration/icon-book.svg',
+    accent: '#7c3aed',
+    hero: true,
+  },
+  {
+    path: 'anomaly/interface/properties-tab',
+    title: 'Properties Tab',
+    description: 'Every setting of the model, and what happens when you change it.',
+    icon: '/src/assets/images/trendz/vibration/icon-wrench.svg',
+    accent: '#10b981',
+    hero: true,
+  },
+]} />

@@ -1,118 +1,101 @@
+import DocLink from '@components/DocLink.astro';
 import ImageGallery from '@components/ImageGallery.astro';
+import InstallationCardGrid from '@components/InstallationCardGrid.astro';
+import RuleNodeCardGrid from '@components/RuleNodeCardGrid.astro';
+import YouTubeVideo from '@components/YouTubeVideo.astro';
 import { Aside } from '@astrojs/starlight/components';
-import YouTubeVideo from '~/components/YouTubeVideo.astro';
-import RuleNodeCardGrid from '~/components/RuleNodeCardGrid.astro';
 
-**Anomaly detection** identifies unexpected behavior in telemetry data — patterns that differ significantly from what is
-considered normal. These anomalies can indicate system malfunctions, equipment degradation, security breaches, or
-operational inefficiencies.
+**Anomaly detection** finds unusual behavior in telemetry: a building that uses energy at night, a pump that slowly
+loses pressure, a sensor stuck at one value. The model learns what is normal from the history of your devices, so you do
+not set a limit for each of them.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/create-result.png',
-    alt: 'Result tab of an anomaly model with the key metrics, the analysis scope, the cluster analysis, the activity heatmap, the ranked items, and the top anomalies',
-    caption: 'An anomaly model: every anomaly it found, per item and over time.',
+    src: '/src/assets/images/trendz/anomaly/overview-result.webp',
+    alt: 'Result tab of an anomaly model for eight buildings: 10 anomalies in 5 buildings, 95% health, the activity heatmap of the last 90 days, the ranked items, and the top anomalies',
+    caption: 'An anomaly model of eight buildings: when they behaved unusually, and which of them need attention.',
   },
 ]} />
 
-## How It Works
-
-Trendz anomaly detection is **unsupervised** — it requires no manual thresholds or labeled training data. Instead, it
-learns what "normal" looks like from historical telemetry and then scores deviations in new data automatically.
-
-The typical workflow:
-
-1. **Build Anomaly Detection Model** — configure input scope, choose a detection strategy, and train the model on
-   historical telemetry.
-2. **Explore results** — review detected anomalies per device using the activity heatmap, ranked item table, and
-   cluster analysis.
-3. **Set up continuous monitoring** — enable periodic scanning so the model keeps detecting anomalies as new data
-   arrives.
-4. **Enable alarms** — automatically trigger ThingsBoard alarms when anomaly scores exceed defined thresholds.
-
-The default setup takes under 2 minutes and requires no ML expertise. Advanced users can also fine-tune clustering
-algorithms, segmentation, distance functions, and scoring thresholds directly.
-
-<YouTubeVideo videoId="pbjXGDJ-SI0" title="Trendz anomaly detection overview" />
-
-<Aside type="caution">
-  The UI shown in this video may differ from the current version. The core explanations of the anomaly model build
-  process and detection concepts remain accurate and are still highly relevant.
-</Aside>
-
-## Key Metrics
-
-Trendz anomaly detection is based on two core metrics:
-
-| Metric | Description |
-|--------|-------------|
-| **Anomaly Score** | A numeric value representing how far a data segment deviates from expected (normal) behavior. Measures the **intensity** of the anomaly. |
-| **Anomaly Score Index** | A composite metric that combines **anomaly score** with the **duration** of the anomaly. Helps prioritize anomalies that have a **greater cumulative impact** over time. |
-
-**Example — pump vibration analysis:**
-
-<ImageGallery images={[
-  {
-    src: '/src/assets/images/trendz/anomaly/without-preview/score_vs_index.png',
-    alt: 'Comparison of anomaly score vs anomaly score index for pump vibration',
-    caption: 'Anomaly A has a higher score but lower index; Anomaly B has a lower score but higher index due to duration.',
-  },
-]} />
-
-- **Anomaly A** — a sharp vibration spike lasting ~5 seconds. High anomaly score, but short duration keeps the score
-  index low.
-- **Anomaly B** — a longer-lasting deviation without large spikes. Lower anomaly score, but the score index is higher
-  due to extended duration — suggesting greater long-term impact on pump health.
-
-Use **Anomaly Score** to detect sharp, short-term deviations. Use **Anomaly Score Index** to surface sustained anomalies
-that may cause greater damage over time.
-
-## Trendz Anomaly Detection
-
-Trendz covers the full anomaly detection lifecycle — from building and training a model to analyzing results,
-setting up continuous monitoring, and embedding insights into ThingsBoard dashboards. Explore the capabilities below.
+## What you can do
 
 <RuleNodeCardGrid items={[
   {
-    href: '/docs/trendz/anomaly/create/',
-    title: 'Create Anomaly Model',
-    description: 'Choose a detection intent, configure input scope and sensitivity, then build your first model in minutes.',
-    image: '/src/assets/images/trendz/anomaly/card-create-model.png',
-    alt: 'Create New Model wizard showing detection strategy options',
+    href: '/docs/trendz/anomaly/getting-started/',
+    title: 'Create a model',
+    description: 'Choose a goal, your devices, and their telemetry. The model finds the best settings for your data.',
+    image: '/src/assets/images/trendz/anomaly/start-2-intent.webp',
+    alt: 'First step of the wizard with the four detection intents',
   },
   {
-    href: '/docs/trendz/anomaly/manage/',
-    title: 'Analyze Anomalies',
-    description: 'Review detected anomalies per device using the activity heatmap, ranked item table, and cluster analysis to assess model quality and prioritize issues.',
-    image: '/src/assets/images/trendz/anomaly/card-analyze-results.png',
-    alt: 'Anomaly model result tab with activity heatmap and ranked items',
+    href: '/docs/trendz/anomaly/interface/result-tab/',
+    title: 'See what is wrong',
+    description: 'Find the days with anomalies on the heatmap, and the devices that have the most of them.',
+    image: '/src/assets/images/trendz/anomaly/result-heatmap-day.webp',
+    alt: 'Activity heatmap of an anomaly model with the details of one day',
   },
   {
-    href: '/docs/trendz/anomaly/interface/',
-    title: 'Anomaly Detection Interface',
-    description: 'Explore the Summary, Models, and Anomalies tabs — fleet-wide KPIs, full model list, and a unified view of all detected anomaly events.',
-    image: '/src/assets/images/trendz/anomaly/card-model-interface.png',
-    alt: 'Anomaly Detection main page showing profile coverage and fleet stats',
+    href: '/docs/trendz/anomaly/interface/anomaly-review-tab/',
+    title: 'Learn why it happened',
+    description: 'Open one anomaly on the telemetry chart and see which field caused it: a spike, a drift, or a stuck value.',
+    image: '/src/assets/images/trendz/anomaly/review-anomaly.webp',
+    alt: 'Anomaly Review tab with one anomaly shaded on the chart and the reason next to it',
+  },
+  {
+    href: '/docs/trendz/anomaly/interface/clusters-tab/',
+    title: 'Correct the model',
+    description: 'Look at the behavior the model learned, and tell it which one is normal for you.',
+    image: '/src/assets/images/trendz/anomaly/clusters-compare.webp',
+    alt: 'Clusters tab with three clusters selected and marked on the telemetry chart',
   },
   {
     href: '/docs/trendz/anomaly/monitoring/',
-    title: 'Set Up Monitoring',
-    description: 'Enable periodic scanning, configure anomaly score saving, and automatically generate ThingsBoard alarms when anomaly scores exceed defined thresholds.',
-    image: '/src/assets/images/trendz/anomaly/card-monitoring.png',
-    alt: 'Monitoring configuration dialog with periodic scanning and alert settings',
+    title: 'Get alarms',
+    description: 'Scan new data on a schedule and raise a ThingsBoard alarm when an anomaly is strong enough.',
+    image: '/src/assets/images/trendz/anomaly/monitoring-alarm-list.webp',
+    alt: 'ThingsBoard alarm list with alarms raised by an anomaly model',
   },
   {
     href: '/docs/trendz/anomaly/visualization/',
-    title: 'Visualize Anomalies',
-    description: 'Embed anomaly data in ThingsBoard dashboards using Anomaly View Reports, Anomaly Fields in custom views, or Business Entity Fields for saved telemetry.',
-    image: '/src/assets/images/trendz/anomaly/card-visualizations.png',
-    alt: 'ThingsBoard dashboard showing anomaly score chart and anomaly score table',
+    title: 'Show it on a dashboard',
+    description: 'Add anomalies to ThingsBoard dashboards and to your Trendz views.',
+    image: '/src/assets/images/trendz/widgets/anomaly/welcome.webp',
+    alt: 'ThingsBoard dashboard with the key metrics, heatmap, top anomalies, and chart of an anomaly model',
+  },
+]} />
+
+## How it works
+
+The model cuts the history into windows, like days, and groups the windows that look alike. Then it gives every window a
+score: the farther it is from normal behavior, the higher the score. A window with a score over the threshold becomes an
+anomaly. For a full explanation with an example, see <DocLink product={props.product} path='anomaly/how-it-works'>How It
+Works</DocLink>.
+
+<YouTubeVideo videoId="pbjXGDJ-SI0" title="Trendz anomaly detection overview" />
+
+<Aside type="note">
+The video shows an earlier version of the interface. The ideas are the same.
+</Aside>
+
+## Where to start
+
+<InstallationCardGrid product={props.product} items={[
+  {
+    path: 'anomaly/getting-started',
+    title: 'Getting Started',
+    description: 'Create your first model step by step and read its first results.',
+    icon: '/src/assets/images/trendz/vibration/icon-flag.svg',
+    accent: '#2A7DEC',
+    hero: true,
+    badge: 'Start here',
+    badgeVariant: 'tip',
   },
   {
-    href: '/docs/trendz/anomaly/build/#advanced-properties',
-    title: 'Advanced Properties',
-    description: 'Fine-tune clustering algorithms, segmentation window settings, score thresholds, and anomaly detection parameters for full control over model behavior.',
-    image: '/src/assets/images/trendz/anomaly/card-advanced-properties.png',
-    alt: 'Advanced Properties panel with clustering and segmentation settings',
+    path: 'anomaly/interface/workspace',
+    title: 'Interface Overview',
+    description: 'All models and anomalies in one place, and every tab of a model.',
+    icon: '/src/assets/images/trendz/vibration/icon-dashboard.svg',
+    accent: '#d97706',
+    hero: true,
   },
 ]} />

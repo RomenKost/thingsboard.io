@@ -1,12 +1,15 @@
 import ImageGallery from '@components/ImageGallery.astro';
 import DocLink from '@components/DocLink.astro';
+import { Products } from '@models/site.models';
 import { Steps, Aside } from '@astrojs/starlight/components';
 import Tabs from '@components/Tabs.astro';
 import TabItem from '@components/TabItem.astro';
 
-The **Anomaly detection** widget shows the results of a Trendz
-<DocLink product={props.product} path='anomaly/overview'>anomaly model</DocLink> on a ThingsBoard dashboard. You get
-the same key metrics, activity heatmap, top anomalies, and anomaly chart as on the **Result** tab of the model.
+The **Anomaly detection** widget shows the results of a Trendz anomaly model on a ThingsBoard dashboard. You get the same
+key metrics, activity heatmap, top anomalies, and anomaly chart as on the **Result** tab of the model.
+
+To see how Trendz finds anomalies, go to
+<DocLink product={props.product} path='anomaly/overview'>Anomaly detection overview</DocLink>.
 
 <ImageGallery images={[
   {
@@ -119,67 +122,83 @@ From Trendz, you can share an anomaly model to a new dashboard or to a dashboard
 </Tabs>
 
 <div id="sharing-options">
-<Aside type="note" title="Sharing options">
-- **Key metrics**, **Activity heatmap**, **Top anomalies**, and **Anomaly chart** add the
-  [parts of the widget](#widget-parts).
-- **Entities table** adds a table of items. Click a row to show that item in the other widgets. You cannot add the
-  table alone.
-- **Use dashboard time window** makes the widgets follow the time window of the dashboard. When it is off, they show
-  the last 90 days.
-- **Open dashboard in separate window** opens the dashboard in a new browser tab.
-</Aside>
+
+**Sharing options**
+
 </div>
+
+The options are the same for a new and an existing dashboard:
+
+1. **Key metrics**, **Activity heatmap**, **Top anomalies**, and **Anomaly chart**: Add one widget for each
+   selected [kind](#widget-kinds).
+2. **Entities table**: Adds a table of items. Click a row to show that item in the other widgets. You cannot add the
+   table alone.
+3. **Use dashboard time window**: The widgets follow the time window of the dashboard. When it is off, they show the last
+   90 days.
+4. **Open dashboard in separate window**: Opens the dashboard in a new browser tab.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/share-options-numbered.webp',
+    alt: 'Share to dashboard dialog of an anomaly model with four numbered areas: Key metrics, Activity heatmap, Top anomalies, and Anomaly chart (1), Entities table (2), Use dashboard time window (3), and Open dashboard in separate window (4)',
+    caption: 'The options in the dialog.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/share-options-dashboard.webp',
+    alt: 'Dashboard created from an anomaly model with three numbered areas: the Key Metrics, Activity Heatmap, Top Anomalies, and Anomaly chart widgets (1), the Entities table (2), and the dashboard time window (3)',
+    caption: 'What the options 1–3 add to the dashboard.',
+  },
+]} />
 
 ### From the widgets library
 
-You can also add the widget to a dashboard yourself. One widget shows one part of the model, so add a widget for each
-part you need.
+You can also add the widget to a dashboard yourself.
+
+<Aside type="note">
+The library has one widget for anomalies, and it can take four forms. **Widget kind** in its settings turns it into
+**Key Metrics**, **Activity Heatmap**, **Top Anomalies**, or **Anomaly chart**. Add the widget once for each
+[kind](#widget-kinds) you need.
+</Aside>
 
 <Steps>
-1. Open the dashboard in ThingsBoard and click **Edit mode**.
-2. Click **Add widget**.
-3. Select **Advanced analytics bundle**.
-4. Select **Anomaly detection**.
-5. On the **Appearance** tab, select the model in **Anomaly model** and the part in **Widget kind**.
-6. Click **Add**.
-7. Click **Save**. The dashboard shows the part.
+1. Open the dashboard in edit mode and click **Add widget**.
+2. Select **Advanced analytics bundle**.
+3. Select **Anomaly detection**.
+4. On the **Appearance** tab, select the model in **Anomaly model** and the form of the widget in **Widget kind**.
+5. Click **Add**.
+6. Click **Save**. The dashboard shows the widget.
 </Steps>
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/anomaly/library-1-edit-mode.webp',
-    alt: 'Empty dashboard in ThingsBoard with the Edit mode button highlighted',
-    caption: 'Step 1: Edit mode.',
-  },
-  {
     src: '/src/assets/images/trendz/widgets/anomaly/library-2-add-widget.webp',
     alt: 'Empty dashboard in edit mode with the Add widget button in the toolbar highlighted',
-    caption: 'Step 2: Add widget.',
+    caption: 'Step 1: Add widget.',
   },
   {
     src: '/src/assets/images/trendz/widgets/anomaly/library-3-bundle.webp',
     alt: 'List of widget bundles with the Advanced analytics bundle card highlighted',
-    caption: 'Step 3: Advanced analytics bundle.',
+    caption: 'Step 2: Advanced analytics bundle.',
   },
   {
     src: '/src/assets/images/trendz/widgets/anomaly/library-4-anomaly-detection.webp',
     alt: 'Widgets of the Advanced analytics bundle with the Anomaly detection card highlighted',
-    caption: 'Step 4: Anomaly detection.',
+    caption: 'Step 3: Anomaly detection.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/anomaly/library-5-settings.webp',
+    src: '/src/assets/images/trendz/widgets/anomaly/library-5-appearance.webp',
     alt: 'Add widget dialog on the Appearance tab with Anomaly model and Widget kind highlighted',
-    caption: 'Step 5: Anomaly model and Widget kind.',
+    caption: 'Step 4: Anomaly model and Widget kind.',
   },
   {
-    src: '/src/assets/images/trendz/widgets/anomaly/library-6-add.webp',
+    src: '/src/assets/images/trendz/widgets/anomaly/library-6-add-dialog.webp',
     alt: 'Add widget dialog with the Add button highlighted',
-    caption: 'Step 6: Add.',
+    caption: 'Step 5: Add.',
   },
   {
     src: '/src/assets/images/trendz/widgets/anomaly/library-7-result.webp',
     alt: 'Dashboard with the Activity Heatmap of an anomaly model: a calendar of the last 90 days in green, yellow, and red',
-    caption: 'Step 7: the part on the dashboard.',
+    caption: 'Step 6: the widget on the dashboard.',
   },
 ]} />
 
@@ -189,228 +208,487 @@ new tab. **Edit** opens the **Properties** tab of the model.
 A widget added this way shows all items of the model. To make it follow a dashboard selection, see
 [Filter by dashboard alias](#filter-by-dashboard-alias).
 
-## Widget parts
+## Widget kinds
 
-The widget has four parts: **Key metrics**, **Activity heatmap**, **Top anomalies**, and **Anomaly chart**. Each part
-is a separate widget of the **Anomaly detection** type. The **Widget kind** setting chooses the part.
-
-Every part shows the same date range and the same items. The date range is the last 90 days, or the dashboard time
-window when [Use dashboard time window](#use-the-dashboard-time-window) is on. The items come from the widget
-datasource, as described in [Filter by dashboard alias](#filter-by-dashboard-alias).
-
-### How the parts connect
-
-The parts on one dashboard work together. Click a day on the **Activity heatmap**, and the other parts show that day
-only. Click an anomaly in **Top anomalies**, and the **Anomaly chart** shows it.
+**Anomaly detection** is one widget that can take four different forms. You choose the form in the
+[**Widget kind**](#display-settings) setting.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/anomaly/anomaly-parts-flow.svg',
-    alt: 'Flow on a ThingsBoard dashboard: the Activity heatmap sends the selected day to Key metrics, Top anomalies, and the Anomaly chart, and Top anomalies sends the selected anomaly to the Anomaly chart',
-    caption: 'The heatmap sends a day to the other parts. Top anomalies sends an anomaly to the chart.',
+    src: '/src/assets/images/trendz/widgets/anomaly/kinds-overview.webp',
+    alt: 'Dashboard with four numbered widgets: 1 Key Metrics with four cards at the top, 2 Activity Heatmap below it, 3 Top Anomalies at the bottom left, 4 Anomaly chart at the bottom right',
+    caption: 'The same widget four times on one dashboard, each time with another kind.',
   },
 ]} />
 
-The parts pass the day and the anomaly through named channels. Parts that you add with **Share to dashboard** or
-from the widgets library are linked by default. To change the links, see
-[Link the parts together](#link-the-parts-together).
+1. [**Key Metrics**](#key-metrics): The totals in four cards.
+2. [**Activity Heatmap**](#activity-heatmap): The days with anomalies.
+3. [**Top Anomalies**](#top-anomalies): The list of anomalies, the strongest first.
+4. [**Anomaly chart**](#anomaly-chart): One anomaly and the telemetry around it.
+
+One widget shows one kind at a time. To show several kinds, add the widget several times, as on this dashboard.
+All kinds show the last 90 days, or the [dashboard time window](#data-settings).
+
+### How the widgets work together
+
+A click in one widget changes the others, so users get from the whole period to one anomaly in two clicks.
+
+**1. Click a day on the heatmap**
+
+The other widgets show only this day, and the chart opens the strongest anomaly of the day. To go back to the whole
+period, click the day again.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/parts-day-1.webp',
+    alt: 'Dashboard with the four kinds of the anomaly widget and no day selected. The period labels are highlighted: Last 90 days in Key Metrics and Top Anomalies, and Nov 13 – Nov 16 in the Anomaly chart',
+    caption: 'Before a click, the widgets show the last 90 days.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/parts-day-2.webp',
+    alt: 'Oct 28 clicked on the Activity Heatmap. Key Metrics shows 3 anomalies of Oct 28, Top Anomalies lists them, and the Anomaly chart shows the strongest one. The clicked day and the period labels are highlighted',
+    caption: 'A click on October 28: the widgets show the three anomalies of this day.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/parts-day-3.webp',
+    alt: 'Dec 17 clicked on the Activity Heatmap. Key Metrics and Top Anomalies show the one anomaly of Dec 17, and the Anomaly chart shows it. The clicked day and the period labels are highlighted',
+    caption: 'A click on December 17: the widgets show the only anomaly of this day.',
+  },
+]} />
+
+**2. Click an anomaly in Top Anomalies**
+
+The chart opens this anomaly.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/parts-anomaly-1.webp',
+    alt: 'Dashboard with the first card of Top Anomalies selected, and the Anomaly chart with the same item, East Classroom Hall, and its dates, all highlighted',
+    caption: 'Before a click, the chart shows the strongest anomaly.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/parts-anomaly-2.webp',
+    alt: 'The second card of Top Anomalies clicked, and the Anomaly chart with the same item, West Classroom Hall, and its dates, all highlighted',
+    caption: 'A click on the second anomaly opens it in the chart.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/parts-anomaly-3.webp',
+    alt: 'The sixth card of Top Anomalies clicked, and the Anomaly chart with the same item, South Classroom Hall, and its dates, all highlighted',
+    caption: 'A click on another anomaly opens that one.',
+  },
+]} />
+
+You do not have to set this up: widgets with the same model are linked as soon as they are on one dashboard. To learn how
+it works or to change it, see [Click actions](#click-actions).
 
 ### Key metrics
 
-**Key metrics** shows four cards for the date range and the items:
+Four cards with the totals for the date range.
 
-| Card | What it shows |
-|---|---|
-| **Anomalies** | The number of anomalies. The value is red when it is more than 0. |
-| **Affected** | The number of items with at least one anomaly, out of the scanned items, for example **5/8**. |
-| **Peak Score** | The highest anomaly score. |
-| **Health** | The share of time with no anomalous behavior, in percent. |
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/kind-metrics.webp',
+    alt: 'Dashboard with the four cards of the Key Metrics widget numbered: 1 Anomalies 10, 2 Affected 5/8, 3 Peak Score 733, 4 Health 95%',
+    caption: 'The four cards of Key Metrics.',
+  },
+]} />
 
-When a day is selected on the heatmap, the cards count that day only.
+1. **Anomalies**: The number of anomalies.
+2. **Affected**: The number of items with at least one anomaly, out of the scanned items, for example **5/8**.
+3. **Peak Score**: The highest anomaly score.
+4. **Health**: The share of time without anomalies, in percent.
+
+To learn more, see <DocLink product={props.product} path='anomaly/interface/result-tab#key-metrics'>Key Metrics</DocLink>.
 
 ### Activity heatmap
 
-The **Activity heatmap** has one cell for each day. The color of a cell shows the highest anomaly score of that day:
-green when the day is clean, then yellow, orange, and red for low, medium, and high scores. Gray cells are days that
-the model has not scanned. The levels split the score range of the visible days into thirds. Hover over a cell to see
-the date, the number of anomalies, and the highest score.
-
-For a date range of 30 days or less, the heatmap is one row of days with a zoom slider. For a longer range, it is a
-calendar with a row for each day of the week.
-
-Click a day to select it. The heatmap shows a **Selected** label with the day, and the linked parts show that day
-only. To clear the selection, click the same day again or click **×** on the label.
+One cell for each day. A range of 30 days or less is one row of days. A longer range is a calendar.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/anomaly/heatmap-day.webp',
-    alt: 'Campus anomalies dashboard with Dec 17 selected on the Activity Heatmap: the cell and the Selected: Dec 17 label are highlighted, Key Metrics and Top Anomalies show Dec 17 with one anomaly of West Classroom Hall, and the Anomaly chart shows that anomaly',
-    caption: 'Dec 17 selected: the other parts show the anomaly of West Classroom Hall on that day.',
+    src: '/src/assets/images/trendz/widgets/anomaly/kind-heatmap-calendar.webp',
+    alt: 'Dashboard with the Activity Heatmap widget highlighted: a calendar of the last 90 days with green, orange, and red days',
+    caption: 'A longer range: a calendar with one column for each week.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/kind-heatmap-row.webp',
+    alt: 'Dashboard with the Activity Heatmap widget highlighted: one row with the days of the last 30 days',
+    caption: '30 days or less: one row of days.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/kind-heatmap-hover.webp',
+    alt: 'Activity Heatmap with the mouse over a red day and its tooltip highlighted: the date, 1 anomaly, and a maximum score of 733',
+    caption: 'Hover over a day: the date, the number of anomalies, and the highest score.',
   },
 ]} />
+
+The color shows the highest anomaly score of the day: green for a clean day, then yellow, orange, and red for low,
+medium, and high scores. Gray days are not scanned yet. The colors compare the days on the heatmap with each other, so a
+day can change its color when the date range changes.
+
+Click a day to select it. To clear the selection, click the same day again or click **×** next to the date.
+
+To learn more, see <DocLink product={props.product} path='anomaly/interface/result-tab#activity-heatmap'>Activity Heatmap</DocLink>.
 
 ### Top anomalies
 
-**Top anomalies** lists the anomalies of the date range, with the highest score first. Each card shows the rank, the
-item, the score, the start and end time, and the duration. The list shows 10 anomalies on a page, with arrows to the
-next pages. With no anomalies, the part shows **All monitored entities are operating normally.**
-
-Click a card to show that anomaly in the linked **Anomaly chart**. Until you click a card, the chart shows the first
-anomaly of the list. A new page of the list does not change the chart.
+The list of anomalies, with the highest score first. Each card shows the item, the score, the start and end time, and
+the duration. The list shows 10 anomalies at a time. Use the arrows below it to see the rest.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/anomaly/top-anomalies-click.webp',
-    alt: 'Campus anomalies dashboard with the second card of Top Anomalies highlighted, West Classroom Hall from Oct 25 to Oct 31 with score 367, and the Anomaly chart showing that anomaly',
-    caption: 'A click on a card opens that anomaly in the chart.',
+    src: '/src/assets/images/trendz/widgets/anomaly/kind-top-list.webp',
+    alt: 'Dashboard with the Top Anomalies widget highlighted: ten cards, each with the item, the score, the dates, and the duration',
+    caption: 'The anomalies with the highest scores come first.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/kind-top-pages.webp',
+    alt: 'Second page of the Top Anomalies list with the arrows and the page number 2 / 5 highlighted',
+    caption: 'More than 10 anomalies: the arrows below the list.',
   },
 ]} />
+
+Click a card to open the anomaly in the **Anomaly chart**.
+
+To learn more, see <DocLink product={props.product} path='anomaly/interface/result-tab#top-anomalies'>Top Anomalies</DocLink>.
 
 ### Anomaly chart
 
-The **Anomaly chart** shows one anomaly in the context of its telemetry:
+One anomaly and the telemetry around it. Until a user clicks an anomaly, the chart shows the one with the highest score.
 
-- The lines are the telemetry fields of the model, for example **energy**.
-- The shaded area is the anomaly. Other anomalies of the same item within 30 days are shaded too.
-- The strip under the lines is the anomaly score, with a dashed line for the threshold of the model.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/kind-chart-parts.webp',
+    alt: 'Dashboard with the Anomaly chart widget and four numbers on it: 1 the telemetry line, 2 the shaded area of the anomaly, 3 the strip with the anomaly score, 4 the slider',
+    caption: 'What you see on the chart.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/kind-chart-hover.webp',
+    alt: 'Anomaly chart with the mouse over the anomaly and its tooltip highlighted: the time, the energy, and the anomaly score',
+    caption: 'Hover over the chart: the values and the score at this time.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/kind-chart-zoom.webp',
+    alt: 'Anomaly chart zoomed in on the anomaly, with the shorter range on the slider highlighted',
+    caption: 'Zoom in with the mouse wheel to see the details.',
+  },
+]} />
 
-The chart shows the anomaly selected in **Top anomalies**. Without a linked **Top anomalies** part, it shows the
-anomaly with the highest score in the date range. The head of the chart shows the dates of the anomaly, for example
-**Dec 17 → Dec 20**.
+1. **Telemetry**: The values of the item.
+2. **Anomaly**: The time when the anomaly happened.
+3. **Anomaly score**: The score over time. The dashed line is the threshold of the model.
+4. **Slider**: Moves the chart in time.
+
+To see why it is an anomaly, open it on the
+<DocLink product={props.product} path='anomaly/interface/anomaly-review-tab'>Anomaly Review tab</DocLink> in Trendz.
 
 ## Filter by dashboard alias
 
-The widget shows the items of its datasource. With an alias of the **Entity from dashboard state** type, the widget
-follows the item selected on the dashboard, for example a row clicked in an entities table. An alias that resolves
-to several items shows the results of all of them together. With no alias, or with no item selected, the widget shows
-every item of the model.
+Let users choose whose anomalies they see. They click an item in a table on the dashboard, and every widget shows
+only that item.
 
-**Share to dashboard** sets this up for you. The dashboard opens with the first item by name.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/alias-result.webp',
+    alt: 'Building energy anomalies dashboard: West Classroom Hall is selected in the Buildings table, and Key Metrics, Activity Heatmap, Top Anomalies, and Anomaly chart show the anomalies of that building',
+    caption: 'A click in the table changes the building in all widgets.',
+  },
+]} />
 
-To set up the alias by hand, follow
-<DocLink product={props.product} path='widgets/view#set-up-the-alias'>Set up the alias</DocLink> on the Analytics view
-page. The anomaly widget does not need a **Filter name**.
+### How it works
+
+An alias remembers which entity is selected on the dashboard. The widget finds this entity among the items of the model
+and shows only its anomalies. Without an alias, the widget shows all items of the model.
+
+<Aside type="note">
+If you shared the model from Trendz with **Entities table** selected, all of this already works. Trendz created the
+table and the alias for you, so you can skip the steps below.
+</Aside>
+
+### Set up the alias
+
+Set up the alias yourself when you add the widget from the widgets library.
+
+**Create the alias**
+
+<Steps>
+1. Open the dashboard in ThingsBoard, click **Edit mode**, and click **Aliases**.
+2. Click **Add alias**.
+3. Enter the alias name and set **Filter type** to **Entity from dashboard state**. In **Default state entity**,
+   select the entity to show when the dashboard opens. Click **Add**.
+4. Click **Save**.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/alias-1-aliases.webp',
+    alt: 'Dashboard in edit mode with a Buildings table, the four anomaly widgets, and the Aliases button in the toolbar highlighted',
+    caption: 'Step 1: Aliases.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/alias-2-add-alias.webp',
+    alt: 'Entity aliases dialog with the Add alias button highlighted',
+    caption: 'Step 2: Add alias.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/alias-3-alias-dialog.webp',
+    alt: 'Add alias dialog with the alias name, the Entity from dashboard state filter type, the default state entity, and the Add button highlighted',
+    caption: 'Step 3: name, filter type, and default entity.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/alias-4-save.webp',
+    alt: 'Entity aliases dialog with the new alias in the list and the Save button highlighted',
+    caption: 'Step 4: Save.',
+  },
+]} />
+
+<Aside type="tip">
+The alias can also have several entities, for example all devices of the building that a user selects. The anomaly
+widgets then show the anomalies of these devices together. To set this up, use the **Device search query** filter type
+and turn on **Use dashboard state entity as root**.
+</Aside>
+
+**Use the alias in the widget**
+
+<Steps>
+1. Stay in edit mode and click **Edit widget** on the anomaly widget.
+2. On the **Data** tab, select your alias in **Entity alias**. Leave **Data keys** empty.
+3. Click **Apply** and close the editor. Repeat this for every widget that must follow the selection.
+4. Click **Save**. The widgets show the default entity.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/alias-5-edit-widget.webp',
+    alt: 'Dashboard in edit mode with the Edit widget button of the Activity Heatmap highlighted',
+    caption: 'Step 1: Edit widget.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/alias-6-data.webp',
+    alt: 'Data tab of the widget editor with the alias selected in Entity alias and highlighted',
+    caption: 'Step 2: Entity alias.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/alias-7-apply.webp',
+    alt: 'Data tab of the widget editor with the Apply button highlighted',
+    caption: 'Step 3: Apply.',
+  },
+]} />
+
+Now users need a way to select an entity. Use one of these:
+
+- **A ThingsBoard entities table**: Add an **On row click** action of the type
+  <DocLink product={Products.PE} path='user-guide/actions/#update-current-dashboard-state'>Update current dashboard state</DocLink>
+  to the table and turn on **Set entity from widget**.
+- **A Trendz table**: See
+  <DocLink product={props.product} path='widgets/view#click-a-table-row-to-select-an-entity'>Click a table row to select an entity</DocLink>.
 
 ## Widget settings
 
-The widget settings are on the **Appearance** tab of the widget editor. To open them, click **Edit mode** on the
-dashboard and click **Edit widget** on the part.
+To open the settings, click **Edit mode** on the dashboard and click **Edit widget** on the anomaly widget. The widget
+editor has five tabs. Most of the time you need only **Appearance**.
+
+- **Data**: Needs only the entity alias, and only if you
+  [filter the widget by a dashboard alias](#filter-by-dashboard-alias). Otherwise, leave it empty.
+- **Appearance**: Holds the settings of the widget in four blocks:
+  - [Data settings](#data-settings): model and dates.
+  - [Display settings](#display-settings): widget kind and item name.
+  - [Real-time update](#real-time-update): automatic refresh.
+  - [Click actions](#click-actions): links between widgets.
+- **Widget card**, **Actions**, and **Layout**: Work the same as in any ThingsBoard widget. On **Actions**, you can
+  add only buttons in the widget header.
+
+### Data settings
+
+Choose the model and the date range it shows.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/anomaly/settings-1-form.webp',
-    alt: 'Appearance tab of the widget editor for the Top Anomalies part with Anomaly model, Widget kind, Filter by day from, Send selected anomaly to, the Use dashboard time window and Show item name switches, and the Real-time update configuration group',
-    caption: 'Settings of a Top anomalies part.',
+    src: '/src/assets/images/trendz/widgets/anomaly/settings-data.webp',
+    alt: 'Appearance tab with the Data settings block highlighted: Anomaly model and Use dashboard time window',
+    caption: 'Data settings.',
   },
 ]} />
 
-The table lists every setting on the tab, in the order of the form.
+- **Anomaly model**: The model to show. Empty by default.
+- **Use dashboard time window**: The widget takes its date range from the dashboard. When it is off, the widget shows the
+  last 90 days. Off by default.
 
-| Setting | Default | What it does |
-|---|---|---|
-| **Units by default**, **Decimals by default**, **"No data to display" alternative message** | Empty | The standard ThingsBoard **Data settings** group. The anomaly widget does not use these fields. |
-| **Anomaly model** | Empty | The Trendz anomaly model to show. |
-| **Widget kind** | **Key Metrics** | The part to show: **Activity Heatmap**, **Top Anomalies**, **Anomaly chart**, or **Key Metrics**. For details, see [Widget parts](#widget-parts). |
-| **Send selected day to** | `anomaly-day-<model ID>` | Shown for the heatmap. The channel that receives the day clicked on the heatmap. For details, see [Link the parts together](#link-the-parts-together). |
-| **Filter by day from** | `anomaly-day-<model ID>` | Shown for the other parts. The channel that the part takes the selected day from. For details, see [Link the parts together](#link-the-parts-together). |
-| **Send selected anomaly to** | `anomaly-selected-<model ID>` | Shown for **Top Anomalies**. The channel that receives the clicked anomaly. For details, see [Link the parts together](#link-the-parts-together). |
-| **Show anomaly from** | `anomaly-selected-<model ID>` | Shown for **Anomaly chart**. The channel that the chart takes the anomaly from. For details, see [Link the parts together](#link-the-parts-together). |
-| **Use dashboard time window** | Off | The part shows the dashboard time window instead of the last 90 days. For details, see [Use the dashboard time window](#use-the-dashboard-time-window). |
-| **Show item name** | Off | Shows which items the part covers next to its title. For details, see [Show the item name](#show-the-item-name). |
-| **Update data in real-time** | Off | Loads the results again at a fixed interval. For details, see [Refresh data automatically](#refresh-data-automatically). |
-| **Interval for updating data in real-time** | 1 minute | How often the results load again. You can change it when **Update data in real-time** is on. |
+  <ImageGallery images={[
+    {
+      src: '/src/assets/images/trendz/widgets/anomaly/time-window-on.webp',
+      alt: 'Appearance tab with Use dashboard time window turned on and highlighted',
+      caption: 'Turn on Use dashboard time window.',
+    },
+    {
+      src: '/src/assets/images/trendz/widgets/anomaly/time-window-month.webp',
+      alt: 'Dashboard with the time window set to Current month so far and the anomaly widgets showing Dec 1 to Dec 22, all highlighted',
+      caption: 'The dashboard shows the current month, and so do the widgets.',
+    },
+    {
+      src: '/src/assets/images/trendz/widgets/anomaly/time-window-7-days.webp',
+      alt: 'Dashboard with the time window set to Realtime - last 7 days and the anomaly widgets showing Dec 15 to Dec 22, all highlighted',
+      caption: 'The dashboard shows the last 7 days, and the widgets follow.',
+    },
+  ]} />
 
-The other tabs of the widget editor work as in any ThingsBoard widget. The **Data** tab holds the datasource for
-the alias.
+### Display settings
 
-### Use the dashboard time window
+Choose what the widget shows.
 
-By default, each part shows the last 90 days and the head of the part shows **Last 90 days**. Turn on
-**Use dashboard time window** to let the dashboard choose the date range instead. When a user changes the dashboard
-time window, the part loads the new range.
+- **Widget kind**: The form of the widget: **Activity Heatmap**, **Top Anomalies**, **Anomaly chart**, or
+  **Key Metrics**. For details, see [Widget kinds](#widget-kinds). The default is **Key Metrics**.
+- **Show item name**: Adds a label next to the title: **All items**, the number of items, or the name of one item. On the
+  **Anomaly chart**, the label is the item of the open anomaly. Off by default.
 
-<Steps>
-1. Open the widget settings and turn on **Use dashboard time window**. Click **Apply**, then click **Save** on the
-   dashboard.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/settings-display.webp',
+    alt: 'Appearance tab with the Display settings block highlighted: Widget kind and Show item name',
+    caption: 'Display settings.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/item-name-all.webp',
+    alt: 'Dashboard with the All items label next to the titles of Key Metrics, Activity Heatmap, and Top Anomalies highlighted',
+    caption: 'Show item name is on: the widgets show all items of the model.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/item-name-one.webp',
+    alt: 'Dashboard with an entities table and the East Classroom Hall label next to the title of each anomaly widget highlighted',
+    caption: 'With a dashboard alias, the label is the name of the selected item.',
+  },
+]} />
 
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/anomaly/time-window-1-toggle.webp',
-       alt: 'Appearance tab of the widget editor for an Activity Heatmap with the Use dashboard time window switch turned on, and the switch and the Apply button highlighted',
-     },
-   ]} />
+### Real-time update
 
-2. Set the dashboard time window, for example **Last 30 days**. The heatmap shows the same range, **Nov 21 – Dec 21**.
+Load the anomalies again at a fixed interval. Use it for dashboards that stay open, for example on a wall screen.
 
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/anomaly/time-window-2-result.webp',
-       alt: 'Energy review dashboard with the time window Realtime - last 30 days and the Activity Heatmap showing one row of days from Nov 21 to Dec 21, with the time window and the period label highlighted',
-     },
-   ]} />
-</Steps>
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/settings-real-time.webp',
+    alt: 'Appearance tab with the Real-time update block highlighted: Update data in real-time and Interval for updating data in real-time',
+    caption: 'Real-time update.',
+  },
+]} />
 
-### Refresh data automatically
+- **Update data in real-time**: Turns the updates on. Off by default.
+- **Interval for updating data in real-time**: How often the widget loads the anomalies, in minutes. You can change it
+  when the updates are on. The default is 1 minute.
 
-Turn on real-time updates to load the results again at a fixed interval. New scan results of the model then appear
-without a page reload.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/refresh-on.webp',
+    alt: 'Appearance tab with Update data in real-time turned on and the interval set to 1 minute, both highlighted',
+    caption: 'Turn on Update data in real-time and set the interval.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/refresh-before.webp',
+    alt: 'Dashboard with one anomaly and gray days from Dec 17 to Dec 22 on the Activity Heatmap, highlighted',
+    caption: 'The model has not scanned the last days yet.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/refresh-after.webp',
+    alt: 'The same dashboard after a scan: the last days on the Activity Heatmap have colors and Top Anomalies has a second anomaly, both highlighted',
+    caption: 'After a scan, the widgets refresh themselves and show a new anomaly.',
+  },
+]} />
 
-<Steps>
-1. Open the widget settings. In **Real-time update configuration**, turn on **Update data in real-time**.
-2. Set **Interval for updating data in real-time** in minutes, for example **5**, and click **Apply**. Click **Save**
-   on the dashboard. The part now loads the results again every five minutes.
-
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/anomaly/refresh-1-settings.webp',
-       alt: 'Appearance tab of the widget editor for the Top Anomalies part with Update data in real-time turned on and the interval set to 5 minutes, and the switch, the interval, and the Apply button highlighted',
-     },
-   ]} />
-</Steps>
-
-<Aside type="caution">
-Each update loads the same date range. The range is set when the dashboard opens, so anomalies that start later
-appear only after you reload the dashboard.
+<Aside type="note">
+The widget loads new results, but it does not scan the data. To scan it on a schedule, turn on **Periodic Scanning** in
+the <DocLink product={props.product} path='anomaly/monitoring'>monitoring</DocLink> of the model. The date range does not
+move while the dashboard is open, so reload the page to see a new day.
 </Aside>
 
-### Show the item name
+### Click actions
 
-Turn on **Show item name** to show which items a part covers. The label is next to the title of the part:
-
-- **All items** when the part shows every item of the model.
-- The number of items, for example **3 items**, when the alias resolves to several items.
-- The item name when the alias resolves to one item.
-
-On the **Anomaly chart**, the label is the item of the shown anomaly, for example **West Classroom Hall**.
-
-### Link the parts together
-
-Parts are linked through channels. A channel is a name. A part that sends a value and a part that listens to the
-same channel name on one dashboard are linked. There are two kinds of channel:
-
-| Channel | Sender and setting | Listeners and setting | Default name |
-|---|---|---|---|
-| Day | **Activity Heatmap**, **Send selected day to** | **Key Metrics**, **Top Anomalies**, and **Anomaly chart**, **Filter by day from** | `anomaly-day-<model ID>` |
-| Anomaly | **Top Anomalies**, **Send selected anomaly to** | **Anomaly chart**, **Show anomaly from** | `anomaly-selected-<model ID>` |
-
-The default names contain the ID of the model. So the parts of one model link to each other, and parts of different
-models stay apart. When you change **Anomaly model**, a channel with the default name moves to the default name of
-the new model. A channel with a custom name keeps it.
-
-To keep two groups of parts apart on one dashboard, give each group its own names. For example, a dashboard has two
-heatmaps of the same model, one for classrooms and one for offices. Set **Send selected day to** of the first heatmap
-to `classrooms-day`. Then set **Filter by day from** to `classrooms-day` on the parts that follow it.
+Choose which widgets react to clicks in other widgets. The switches depend on **Widget kind**.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/anomaly/channel-1-rename.webp',
-    alt: 'Appearance tab of the widget editor for an Activity Heatmap with Send selected day to set to classrooms-day and highlighted',
-    caption: 'A custom day channel for one group of parts.',
+    src: '/src/assets/images/trendz/widgets/anomaly/settings-click-actions.webp',
+    alt: 'Appearance tab of a Top Anomalies widget with the Click actions block highlighted: Filter by day clicked on heatmap and Show clicked anomaly on chart, each with a channel name',
+    caption: 'Click actions of a Top anomalies widget.',
   },
 ]} />
 
-To unlink a part, clear its channel field. A heatmap with an empty **Send selected day to** still selects days, but
-no other part reacts. A part with an empty **Filter by day from** ignores the selected day.
+- **Filter other widgets by clicked day**: Sends the day that a user clicks to the other widgets. Only for
+  **Activity Heatmap**. On by default.
+- **Filter by day clicked on heatmap**: Shows only the day clicked on the heatmap. For **Key Metrics**,
+  **Top Anomalies**, and **Anomaly chart**. On by default.
+- **Show clicked anomaly on chart**: Sends the anomaly that a user clicks to the chart. Only for **Top Anomalies**. On by
+  default.
+- **Show anomaly clicked in Top Anomalies**: Opens the anomaly clicked in the list. Only for **Anomaly chart**. On by
+  default.
+- **Channel name**: The field next to each switch. The default is `anomaly-day-<model ID>` for days and
+  `anomaly-selected-<model ID>` for anomalies. You can change the name when the switch is on.
 
-Channels work across the whole dashboard, including its other states. When a sending part closes, for example when
-the user leaves its state, the linked parts lose the selection.
+**How it works**
+
+The widgets pass clicks to each other through **channels**. One widget sends the click to a channel, and every widget on
+the dashboard with the same channel name gets it:
+
+- **Day channel**: **Activity Heatmap** sends the day. **Key Metrics**, **Top Anomalies**, and **Anomaly chart** get it.
+- **Anomaly channel**: **Top Anomalies** sends the anomaly. **Anomaly chart** gets it.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/parts-channels.svg',
+    alt: 'Two channels between the widgets: a click on a day in Activity heatmap goes to the day channel and changes Key metrics, Top anomalies, and Anomaly chart. A click on an anomaly in Top anomalies goes to the anomaly channel and changes Anomaly chart',
+    caption: 'One channel carries the clicked day, the other one carries the clicked anomaly.',
+  },
+]} />
+
+The default channel names contain the ID of the model. This is why widgets with the same model are linked from the
+start, and widgets with different models are not.
+
+**Link two widgets**
+
+Use these steps if someone turned the link off or changed a channel name. The steps link the heatmap to another widget.
+To link **Top Anomalies** to **Anomaly chart**, do the same with **Show clicked anomaly on chart** and **Show anomaly
+clicked in Top Anomalies**.
+
+<Steps>
+1. Make sure both widgets use the same **Anomaly model**.
+2. In the settings of the heatmap, turn on **Filter other widgets by clicked day** and click **Apply**.
+3. In the settings of the other widget, turn on **Filter by day clicked on heatmap** and click **Apply**.
+4. Make sure the channel name is the same in both widgets.
+5. Save the dashboard and click a day on the heatmap. The other widget shows the same day.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/link-1-model.webp',
+    alt: 'Dashboard in edit mode with an Activity Heatmap and a Top Anomalies widget, and the same model name above both widgets highlighted',
+    caption: 'Step 1: the same model in both widgets.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/link-2-sender.webp',
+    alt: 'Settings of the Activity Heatmap with Filter other widgets by clicked day turned on, and the Apply button, both highlighted',
+    caption: 'Step 2: Filter other widgets by clicked day in the heatmap.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/link-3-listener.webp',
+    alt: 'Settings of the Top Anomalies widget with Filter by day clicked on heatmap turned on, and the Apply button, both highlighted',
+    caption: 'Step 3: Filter by day clicked on heatmap in the other widget.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/link-4-name-sender.webp',
+    alt: 'Settings of the Activity Heatmap with the channel name of the clicked day highlighted',
+    caption: 'Step 4: the channel name in the heatmap.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/link-5-name-listener.webp',
+    alt: 'Settings of the Top Anomalies widget with the same channel name highlighted',
+    caption: 'Step 4: the same channel name in the other widget.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/anomaly/link-6-result.webp',
+    alt: 'Dashboard with Dec 17 selected on the Activity Heatmap and Top Anomalies showing only the anomaly of Dec 17, both highlighted',
+    caption: 'Step 5: one day in both widgets.',
+  },
+]} />
+
+<Aside type="note">
+To keep two groups of widgets separate on one dashboard, give each group its own channel name, for example `classrooms-day`
+and `offices-day`.
+</Aside>

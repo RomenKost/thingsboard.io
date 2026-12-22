@@ -1,202 +1,151 @@
-import { Aside } from '@astrojs/starlight/components';
-import ImageGallery from '~/components/ImageGallery.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
 import DocLink from '@components/DocLink.astro';
+import ImageGallery from '@components/ImageGallery.astro';
 
-Trendz provides three approaches for visualizing anomaly data, suited to different use cases:
+You can show anomalies outside of the model: on a ThingsBoard dashboard, or in your own Trendz views next to other data.
 
-| Approach | When to use |
-|----------|-------------|
-| **Anomaly View** | Plug-and-play visualization — no configuration required. |
-| **Anomaly Fields** | Flexible custom views; anomaly data queried directly from the model. |
-| **Business Entity Fields** | Fine-grained control when anomaly scores are saved to ThingsBoard. |
+| What you need | What to use |
+|---------------|-------------|
+| A ready dashboard for one model | [Anomaly widget](#anomaly-widget) |
+| Your own chart or table with anomalies | [Anomaly fields](#anomaly-fields) |
+| Saved scores together with other telemetry | [Business entity fields](#business-entity-fields) |
 
-## Anomaly View
+## Anomaly widget
 
-The Anomaly View is a pre-built view type dedicated to anomaly visualization. It provides the same
-functionality as the Result tab in the anomaly model, but as a standalone view that can be embedded in
-a ThingsBoard dashboard widget like any other Trendz view.
-
-To create an Anomaly View, click **Create View** and select **Anomalies** from the dropdown. The
-Anomaly View dialog opens — select an existing anomaly model from the list.
+The widget shows the main parts of the model on a ThingsBoard dashboard: the key metrics, the heatmap, the top
+anomalies, and the chart. You do not have to build anything, so start with it.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/visualization-create-view-anomalies.png',
-    alt: 'Create View dropdown menu with the Anomalies option highlighted',
-    caption: 'Select Anomalies from the Create View menu.',
-  },
-  {
-    src: '/src/assets/images/trendz/anomaly/visualization-anomaly-view-dialog-model.png',
-    alt: 'Anomaly View dialog with the Anomaly Models selector highlighted and a model selected',
-    caption: 'Select the anomaly model in the Anomaly View dialog.',
+    src: '/src/assets/images/trendz/widgets/anomaly/welcome.webp',
+    alt: 'ThingsBoard dashboard with the anomaly widgets: the key metrics, the activity heatmap, the top anomalies, and the anomaly chart',
+    caption: 'The anomaly widgets on a ThingsBoard dashboard.',
   },
 ]} />
 
-Click **OK** to confirm.
+To add it, open the model and click **Share to dashboard**. The steps and all settings are on the
+<DocLink product={props.product} path='widgets/anomaly'>Anomaly widget</DocLink> page.
+
+## Anomaly fields
+
+An anomaly field adds the results of a model to any Trendz view. Use it to compare devices by their anomalies, or to
+count anomalies by month. The field reads the results from the model, so you do not have to save the scores to
+ThingsBoard.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/visualization-anomaly-view-dialog-ok.png',
-    alt: 'Anomaly View dialog with the OK button highlighted',
-    caption: 'Click OK to create the Anomaly View.',
+    src: '/src/assets/images/trendz/anomaly/visualize-5-result.webp',
+    alt: 'Line view with the anomaly score of eight buildings for the last 90 days, with the highest peak in November, and the Build report button highlighted',
+    caption: 'The anomaly score of every building for the last 90 days.',
   },
 ]} />
 
-The view opens with the selected model pre-loaded. Click **Build report** in the top-right corner to
-load anomaly data for the configured time range.
+**How to set up**
+
+<Steps>
+1. On the Trendz home page, click **Create View** and select **Line**.
+2. Drag the **ANOMALY** field to **Y Axis**.
+3. Select **SCORE** and the model. Keep the aggregation **MAX**, and enter a label.
+4. Drag the name of the device or asset to **Series**, to get one line for each item.
+5. Select the date range and click **Build report**.
+</Steps>
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/visualization-anomaly-view-build-report.png',
-    alt: 'Anomaly View open in the editor with the Build report button highlighted in the top-right corner',
-    caption: 'Click Build report to load anomaly data.',
+    src: '/src/assets/images/trendz/anomaly/visualize-1-line.webp',
+    alt: 'Create View menu of Trendz with the Line view highlighted',
+    caption: 'Step 1: Line.',
   },
   {
-    src: '/src/assets/images/trendz/anomaly/visualization-anomaly-view-result.png',
-    alt: 'Anomaly View showing anomaly score chart with telemetry overlay and the anomaly score table below',
-    caption: 'Anomaly View result — anomaly score chart and score table.',
+    src: '/src/assets/images/trendz/anomaly/visualize-2-field.webp',
+    alt: 'Line view with the ANOMALY field highlighted in the list of fields and on Y Axis',
+    caption: 'Step 2: the ANOMALY field on Y Axis.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/visualize-3-settings.webp',
+    alt: 'Settings of the anomaly field with SCORE, the model, the aggregation MAX, and the label highlighted',
+    caption: 'Step 3: the settings of the field.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/visualize-4-series.webp',
+    alt: 'Line view with the name field of the business entity highlighted in the list of fields and in Series',
+    caption: 'Step 4: one line for each item.',
   },
 ]} />
 
-**Available settings:**
+**Field settings**
 
-| Setting | Description |
-|---------|-------------|
-| **Default Anomaly Selection** | Which anomaly is highlighted when the view opens: `last` or `max score index`. |
-| **Hide Anomalies List** | Removes the anomaly list table from the view. |
-| **Hide Anomalies Chart** | Removes the anomaly chart from the view. |
-| **Time Range** | Time range used for the view. |
-| **Filters** | Which items are shown in the view. |
+- **Anomaly**: The value to show. **SCORE** is how strong the anomaly is, and **SCORE_INDEX** is its impact: the score
+  and the duration together. The default is **SCORE**.
+- **Model**: The anomaly model. To compare models, add one field for each of them.
+- **Aggregation**: How to combine several values into one. The default is **MAX**.
+- **Label**: The name on the chart. The default is **Anomaly**.
+- **Chart type**: **line**, **bar**, or **area**. Only in views with a line chart.
+- **Round to higher units (K/M/B)**: Shows large numbers in a short form, like 12K. It is off by default.
+- **Enable Local Date**: Gives the field its own date range, different from the date range of the view. It is off by
+  default.
+- **Color**: The color of the field on the chart.
 
-To add the Anomaly View to a ThingsBoard dashboard, use the **Share** button in the top-right
-corner of the view. See <DocLink product={props.product} path="widgets/view">Add View on Dashboard</DocLink>
-for step-by-step instructions.
+**What to choose for your question**
 
-## Anomaly Fields
-
-Anomaly Fields are building blocks for constructing custom anomaly visualizations inside any Trendz
-view — line chart, bar chart, card, and others. They query anomaly data directly from the model
-without requiring scores to be saved to ThingsBoard. Multiple Anomaly Fields from different models can
-be added to the same view.
-
-In any Trendz view, locate the **ANOMALY** field category in the left panel and drag a field onto
-the target axis. The following examples use a Line chart, but the same steps apply to any view type.
-
-<ImageGallery images={[
-  {
-    src: '/src/assets/images/trendz/anomaly/visualization-create-view-line.png',
-    alt: 'Create View dropdown menu with the Line option highlighted',
-    caption: 'Example: creating a Line chart to visualize anomaly scores.',
-  },
-  {
-    src: '/src/assets/images/trendz/anomaly/visualization-line-anomaly-field.png',
-    alt: 'Line chart editor with the ANOMALY field category highlighted in the left panel',
-    caption: 'The ANOMALY field category in the left panel — drag a field onto the axis.',
-  },
-]} />
-
-After dropping the field, a configuration popup opens. Set the **Anomaly** type, select the
-**Model**, choose an **Aggregation**, and enter a **Label**. Use **MAX** to capture peak anomaly
-intensity at each time point.
-
-<ImageGallery images={[
-  {
-    src: '/src/assets/images/trendz/anomaly/visualization-line-anomaly-score-config.png',
-    alt: 'Y Axis field configuration popup showing ANOMALY(SCORE) with Score type, model, MAX aggregation, and label fields',
-    caption: 'Configure the anomaly field — type, model, aggregation, and label.',
-  },
-  {
-    src: '/src/assets/images/trendz/anomaly/visualization-line-anomaly-score-result.png',
-    alt: 'Line chart showing anomaly score over the last 30 days with spikes at anomaly periods',
-    caption: 'Example result: anomaly score (MAX) plotted over time.',
-  },
-]} />
-
-To count anomaly occurrences within each time bucket, change **Aggregation** to **COUNT**.
-
-<ImageGallery images={[
-  {
-    src: '/src/assets/images/trendz/anomaly/visualization-line-anomaly-count-config.png',
-    alt: 'Aggregation dropdown open showing MIN, MAX, COUNT options with COUNT highlighted',
-    caption: 'Changing aggregation to COUNT.',
-  },
-  {
-    src: '/src/assets/images/trendz/anomaly/visualization-line-anomaly-count-result.png',
-    alt: 'Line chart showing anomaly count over the last 30 days with a tooltip showing Anomaly: 2',
-    caption: 'Example result: anomaly count per hour over 30 days.',
-  },
-]} />
-
-**Field properties:**
-
-| Property | Options | Description |
-|----------|---------|-------------|
-| **Anomaly** | `SCORE`, `SCORE_INDEX` | Which metric to visualize. |
-| **Model** | (list of READY models) | The anomaly model to source data from. |
-| **Aggregation** | AVG, MIN, MAX, SUM, COUNT, LATEST, UNIQ | How values are combined across time or entities. |
-| **Label** | text | Field name shown in the chart legend. |
-| **Chart Type** | `bar`, `line`, `area` | Visual representation style. |
-
-**Aggregation guidance:**
-
-`SCORE` measures anomaly intensity at a point in time:
-
-| Aggregation | Suitability |
-|-------------|-------------|
-| `MAX` | Recommended — captures peak intensity |
-| `LATEST` | Recommended — shows the most recent value |
-| `COUNT` | Recommended — counts anomaly occurrences |
-| `SUM`, `AVG`, `MIN`, `UNIQ` | Not recommended — lose meaningful signal |
-
-`SCORE_INDEX` measures cumulative anomaly impact over time:
-
-| Aggregation | Suitability |
-|-------------|-------------|
-| `SUM` | Recommended — shows total anomaly footprint |
-| `COUNT` | Recommended — counts anomaly occurrences |
-| `UNIQ` | Recommended |
-| `LATEST` | Recommended |
-| `AVG`, `MIN` | Acceptable but less sensitive |
-
-## Business Entity Fields
-
-When <DocLink product={props.product} path="anomaly/monitoring#save-scores-as-telemetry">anomaly score saving</DocLink>
-is enabled for the model, ThingsBoard stores anomaly scores as regular device telemetry. These can then
-be added to any Trendz view as **Business Entity Fields** — the same as any other telemetry key.
-
-The saved anomaly fields appear in the left panel under their business entity, named after the model.
-They can be added to any view type the same way as any other telemetry field. The example below uses
-a Pie chart to compare score index totals across devices.
-
-<ImageGallery images={[
-  {
-    src: '/src/assets/images/trendz/anomaly/visualization-create-view-pie.png',
-    alt: 'Create View dropdown menu with the Pie option highlighted',
-    caption: 'Example: creating a Pie chart to compare anomaly score index across devices.',
-  },
-  {
-    src: '/src/assets/images/trendz/anomaly/visualization-pie-score-index-config.png',
-    alt: 'Pie chart editor with the anomaly score index field tooltip visible in the left panel',
-    caption: 'Drag the anomaly score index field onto the target axis.',
-  },
-  {
-    src: '/src/assets/images/trendz/anomaly/visualization-pie-score-index-result.png',
-    alt: 'Pie chart showing anomaly score index distribution across devices with a device slice tooltip',
-    caption: 'Example result: total anomaly score index per device.',
-  },
-]} />
+| Question | Anomaly | Aggregation | Date field in the view |
+|----------|---------|-------------|------------------------|
+| How strong were the anomalies over time? | **SCORE** | **MAX** | Yes |
+| Which item had the strongest anomaly? | **SCORE** | **MAX** | No |
+| How many anomalies did each item have? | **SCORE** | **COUNT** | No |
+| Which item had the most problems in total? | **SCORE_INDEX** | **SUM** | No |
 
 <Aside type="note">
-  Business Entity Fields are only available when anomaly score saving is enabled in the model's
-  monitoring configuration. See <DocLink product={props.product} path="anomaly/monitoring#save-scores-as-telemetry">Save Scores as Telemetry</DocLink>
-  for setup instructions.
+With a date field in the view, a long anomaly counts in every day or month when it was active. For the exact number of
+anomalies, remove the date field.
 </Aside>
 
-## Choosing the right approach
+## Business entity fields
 
-| Goal | Use |
-|------|-----|
-| Quick visualization with no configuration | Anomaly View |
-| Build a flexible custom view across devices | Anomaly Fields |
-| Count anomaly occurrences per time period | Anomaly Fields with `COUNT` aggregation |
-| Visualize saved scores with precise control | Business Entity Fields |
+When the model <DocLink product={props.product} path='anomaly/monitoring#save-scores-as-telemetry'>saves its scores as
+telemetry</DocLink>, Trendz adds two fields to the business entity: the name of the model with **Score** and with
+**Score Index**. You use them like any other telemetry field.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/visualize-saved-2-result.webp',
+    alt: 'Bar view with the highest saved anomaly score of each building for the last 90 days',
+    caption: 'The highest saved score of every building.',
+  },
+]} />
+
+**How to set up**
+
+<Steps>
+1. Turn on **Anomaly Score Saving** in the monitoring settings of the model.
+2. Create a **Bar** view and drag the name of the device or asset to **X Axis**.
+3. Drag the **Score** field of the model to **Y Axis**.
+4. Click **Build report**.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/visualize-saved-1-field.webp',
+    alt: 'Bar view with the saved score field of the model highlighted in the list of fields and on Y Axis',
+    caption: 'Steps 2 and 3: the item name and the saved score.',
+  },
+]} />
+
+Use the aggregation **MAX** for both fields. **Score Index** grows while an anomaly lasts, so the sum of its values is
+too high.
+
+The model saves scores only for the data it scans after you turn on the saving. For older anomalies, use [Anomaly
+fields](#anomaly-fields).
+
+## Anomaly view
+
+This is the older way to show a model on a dashboard. New dashboards use the [Anomaly widget](#anomaly-widget), but you
+can still create this view: on the Trendz home page, click **Create View**, select **Anomalies**, and choose the model.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/visualize-anomaly-view.webp',
+    alt: 'Create View menu of Trendz with the Anomalies view highlighted',
+    caption: 'The Anomalies view in the Create View menu.',
+  },
+]} />

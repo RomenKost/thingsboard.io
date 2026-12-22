@@ -4,7 +4,7 @@ import InstallationCardGrid from '@components/InstallationCardGrid.astro';
 
 **Vibration Models** in the left menu is where you create, open, and manage vibration models. One model reads the
 vibration samples of the machines in one device or asset profile, and turns every sample it scans into results:
-metrics, spectra, an ISO zone, and the most likely shaft and bearing problems.
+metrics, spectra, an ISO zone, and a health index.
 
 ## Layout
 
@@ -31,7 +31,7 @@ The **model page** shows one model. Its tabs show the results, and its actions s
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-model-layout.webp',
+    src: '/src/assets/images/trendz/vibration/model-page-layout.webp',
     alt: 'Conveyor drives vibration model page with the tabs Overview, Monitoring, Analyzer, Properties, and Tasks marked 1, and the buttons Scan latest data and More actions marked 2',
     caption: 'The model page: tabs (1), actions (2).',
   },
@@ -130,15 +130,15 @@ Click any model row to describe it beside the table, without opening it:
 | **Alarms raised** | How many alarms the model has raised |
 | **Last scan** | How long ago the model last scanned new samples |
 | **Items with alarms** | How many machines have at least one alarm |
-| **Items** | Machines the model covers, out of all machines in the profile, for example **5 / 5** |
+| **Items** | Machines the model covers, out of all machines in the profile, like **5 / 5** |
 | **Monitoring** | **On** when the model scans new samples on a schedule, **Off** when it scans only when you start a scan |
 | **Saved as telemetry** | **On** when the model writes its metrics back to ThingsBoard as telemetry, **Off** when it does not |
 | **Profile** | The device or asset profile the model reads |
-| **Vibration telemetry** | The telemetry key that holds the waveform, and its unit, for example **vibration (g)** |
-| **Points/s** | The sample rate of the sensor: how many points it records per second, for example **25.6 kHz** is 25 600 points per second. Set on the model, or read per machine from an attribute |
+| **Vibration telemetry** | The telemetry key that holds the waveform, and its unit, like **vibration (g)** |
+| **Points/s** | The sample rate of the sensor: how many points it records per second. **25.6 kHz** is 25 600 points per second. Set on the model, or read per machine from an attribute |
 | **Items scanned** | The period the stored results cover, from the earliest scanned sample to the latest |
 | **Avg samples / item** | How many samples the model has stored per machine, on average |
-| **Axes** | How many axes each sample holds, for example 1 for a single-axis sensor |
+| **Axes** | How many axes each sample holds. A single-axis sensor has 1 |
 
 The panel has two actions.
 
@@ -151,13 +151,13 @@ The panel has two actions.
     caption: 'Click Open model.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/interface-list-opened.webp',
-    alt: 'Model page of Conveyor drives vibration opened on the Overview tab',
+    src: '/src/assets/images/trendz/vibration/overview-tab-health.webp',
+    alt: 'Model page of a vibration model opened on the Overview tab',
     caption: 'The model page opens on the Overview tab.',
   },
 ]} />
 
-**Scan more data** opens a dialog to scan a period you choose, for example to fill history or add machines. It is
+**Scan more data** opens a dialog to scan a period you choose, like when you fill history or add machines. It is
 the same scan as [Scan more data](#scan-more-data) in the model's actions.
 
 <ImageGallery images={[
@@ -213,8 +213,8 @@ type the new name and press **Enter** to save, or **Escape** to cancel.
 
 The model page has five tabs. Click a tab name to switch to it.
 
-- **Overview**, **Monitoring**, and **Analyzer** show the results of the model's scans: the verdict for each
-  machine, how it changes over time, and one sample in detail.
+- **Overview**, **Monitoring**, and **Analyzer** show the results of the model's scans: the health of each
+  machine, how its readings change over time, and one sample in detail.
 - **Properties** shows how the model is set up, and lets you change it.
 - **Tasks** shows the scans the model has run.
 
@@ -222,12 +222,12 @@ Each tab is described in detail on its own page, linked below.
 
 ### Overview tab
 
-The verdict for each machine: its ISO zone, the shaft problem, and the bearing defect that fits best.
+The health of each machine: its health index and how it changed over time, its ISO zone, and its latest readings.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-overview.webp',
-    alt: 'Overview tab of the Conveyor drives vibration model with the machine verdict, metric trend, Monitoring card, and items table',
+    src: '/src/assets/images/trendz/vibration/overview-tab-machine.webp',
+    alt: 'Overview tab of a vibration model with the health index of Conveyor 4E, its chart, the Monitoring card, the spectrum preview, and the items table',
     caption: 'The Overview tab.',
   },
 ]} />
@@ -240,8 +240,8 @@ The model over time: the alarm state of each machine, its metric trends, and the
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-monitoring-tab.webp',
-    alt: 'Monitoring tab of the Conveyor drives vibration model with the alarm state, metric tiles, trend chart, alarms card, and items table',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-main.webp',
+    alt: 'Monitoring tab of a vibration model with the alarm state, metric tiles, trend chart, alarms card, and items table',
     caption: 'The Monitoring tab.',
   },
 ]} />
@@ -254,8 +254,8 @@ One stored sample in detail: its waveform, spectrum, and envelope spectrum.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-analyzer-tab.webp',
-    alt: 'Analyzer tab of the Conveyor drives vibration model with the time waveform of Conveyor 4E, the overlays card, and the sample navigator',
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-main.webp',
+    alt: 'Analyzer tab of a vibration model with the time waveform of Conveyor 4E, the overlays card, and the sample navigator',
     caption: 'The Analyzer tab.',
   },
 ]} />
@@ -268,8 +268,8 @@ Everything the model is configured with: what it reads, how it scans, and the ma
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-properties.webp',
-    alt: 'Properties tab of the Conveyor drives vibration model with the entity selection, vibration telemetry, scan settings, machine details, envelope band, and display units cards',
+    src: '/src/assets/images/trendz/vibration/properties-tab-main.webp',
+    alt: 'Properties tab of a vibration model with the entity selection, vibration telemetry, scan settings, machine details, envelope band, and display units cards',
     caption: 'The Properties tab.',
   },
 ]} />
@@ -344,70 +344,70 @@ Click a finished or failed row to open its result. A failed run shows the error 
 
 ## Optional details
 
-A model runs without ISO class, shaft speed, and bearings, but each one adds results. While one is missing, the
-status card on the Overview tab shows a button for it. The button opens a short dialog, and **Save** applies it to the
-model. The same settings are on the <DocLink product={props.product} path='vibration/interface/properties-tab'>Properties tab</DocLink>.
+A model runs without ISO class, shaft speed, and bearings, but each one adds results. While one is missing, the tab
+that needs it shows a button to set it. The button opens a short dialog, and **Save** applies it to the model. The same settings are on the <DocLink product={props.product} path='vibration/interface/properties-tab'>Properties tab</DocLink>.
 
-**ISO class** grades each machine into the ISO zones A to D. Click **+ Set ISO class**, pick the class, and click
-**Save**. More options are described in <DocLink product={props.product} path='vibration/interface/properties-tab#machine-details'>Machine details</DocLink>.
+**ISO class** grades each machine into the ISO zones A to D. On the **Overview** tab, click **+ Set ISO class** on the
+ISO zone tile, pick the class, and click **Save**. More options are described in <DocLink product={props.product} path='vibration/interface/properties-tab#machine-details'>Machine details</DocLink>.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-workspace-setup-iso-btn.webp',
-    alt: 'Overview tab of a new model with the Set ISO class button highlighted in the status card',
+    src: '/src/assets/images/trendz/vibration/setup-iso-button.webp',
+    alt: 'Overview tab of a model without an ISO class, with the Set ISO class button on the ISO zone tile highlighted',
     caption: 'Click Set ISO class.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/interface-workspace-setup-iso-dialog.webp',
+    src: '/src/assets/images/trendz/vibration/setup-iso-dialog.webp',
     alt: 'Set ISO class dialog with the source Manual and the class select',
     caption: 'The Set ISO class dialog.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/interface-workspace-setup-iso-save.webp',
-    alt: 'Set ISO class dialog with Class I selected and the Save button highlighted',
+    src: '/src/assets/images/trendz/vibration/setup-iso-save.webp',
+    alt: 'Set ISO class dialog with Class IV selected and the Save button highlighted',
     caption: 'Pick the class and click Save.',
   },
 ]} />
 
-**Shaft speed** enables the frequency bands, the shaft fault scores, and the bearing fault frequencies in hertz.
-Click **+ Specify speed**, enter the speed in RPM or read it from an attribute or a telemetry key, and click **Save**.
+**Shaft speed** enables the frequency bands and the bearing fault frequencies in hertz. On the **Monitoring** tab,
+open **Bands** (1) and click **+ Specify speed** (2). Enter the speed in RPM or read it from an attribute or a telemetry key, and click **Save**.
 More options are described in <DocLink product={props.product} path='vibration/interface/properties-tab#machine-details'>Machine details</DocLink>.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-workspace-setup-speed-btn.webp',
-    alt: 'Overview tab with the Specify speed button highlighted in the status card',
-    caption: 'Click Specify speed.',
+    src: '/src/assets/images/trendz/vibration/setup-speed-button.webp',
+    alt: 'Monitoring tab of a model without a shaft speed, with Bands marked 1 and the Specify speed button marked 2',
+    caption: 'Open Bands (1), then click Specify speed (2).',
   },
   {
-    src: '/src/assets/images/trendz/vibration/interface-workspace-setup-speed-dialog.webp',
+    src: '/src/assets/images/trendz/vibration/setup-speed-dialog.webp',
     alt: 'Specify speed dialog with the source Manual and the RPM field',
     caption: 'The Specify speed dialog.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/interface-workspace-setup-speed-save.webp',
-    alt: 'Specify speed dialog reading the speed from the telemetry key rpm, and the Save button highlighted',
+    src: '/src/assets/images/trendz/vibration/setup-speed-save.webp',
+    alt: 'Specify speed dialog with 2100 RPM entered and the Save button highlighted',
     caption: 'Choose the speed and click Save.',
   },
 ]} />
 
-**Bearings** mark the bearing fault frequencies on the spectra and name the bearing defect. The **+ Add bearing** button
-appears once the shaft speed is set. Click it, enter the bearing, and click **Save**. More options are described in
+**Bearings** mark the bearing fault frequencies on the envelope spectrum and let alarm rules watch for bearing defects.
+On the **Analyzer** tab, open **Envelope** (1), expand **Bearing faults** (2), and click **+ Add bearing** (3). Enter
+the bearing, and click **Save**. More options are described in
 <DocLink product={props.product} path='vibration/interface/properties-tab#bearings'>Bearings</DocLink>.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-workspace-setup-bearing-btn.webp',
-    alt: 'Overview tab with the Add bearing button highlighted in the status card, after the shaft speed was set',
-    caption: 'Click Add bearing.',
+    src: '/src/assets/images/trendz/vibration/setup-bearing-button.webp',
+    alt: 'Analyzer tab with the Envelope view marked 1, the Bearing faults overlay marked 2, and the Add bearing button marked 3',
+    caption: 'Open Envelope (1), expand Bearing faults (2), then click Add bearing (3).',
   },
   {
-    src: '/src/assets/images/trendz/vibration/interface-workspace-setup-bearing-dialog.webp',
+    src: '/src/assets/images/trendz/vibration/setup-bearing-dialog.webp',
     alt: 'Add bearing dialog with a new bearing, its source, the Fault frequencies and Geometry choice, and the resolved fault frequencies',
     caption: 'The Add bearing dialog.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/interface-workspace-setup-bearing-save.webp',
+    src: '/src/assets/images/trendz/vibration/setup-bearing-save.webp',
     alt: 'Add bearing dialog with the bearing Drive end — SKF 6205 and its four fault frequencies entered, and the Save button highlighted',
     caption: 'Enter the bearing and click Save.',
   },
@@ -420,7 +420,7 @@ others are under **More actions** (2–4).
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-actions-header.webp',
+    src: '/src/assets/images/trendz/vibration/model-page-actions.webp',
     alt: 'Model page header with Scan latest data marked 1, and the More actions menu open with Duplicate marked 2, Scan more data marked 3, and Monitoring marked 4',
     caption: 'Scan latest data (1), and More actions: Duplicate (2), Scan more data (3), Monitoring (4).',
   },
@@ -442,7 +442,7 @@ Click **Scan latest data** to bring the model up to date by hand. It is the same
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-scan-latest.webp',
+    src: '/src/assets/images/trendz/vibration/model-page-scan-latest.webp',
     alt: 'Scan latest data button highlighted in the model page header',
     caption: 'Click Scan latest data.',
   },
@@ -450,7 +450,7 @@ Click **Scan latest data** to bring the model up to date by hand. It is the same
 
 ### Duplicate
 
-Create a copy of the model, for example to try another setting without touching the model that is running.
+Create a copy of the model to try another setting without touching the model that is running.
 
 1. Click **More actions** (1) and choose **Duplicate** (2).
 2. The copy opens in a new browser tab.
@@ -460,12 +460,12 @@ monitoring is off.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-actions-duplicate.webp',
+    src: '/src/assets/images/trendz/vibration/model-page-menu-duplicate.webp',
     alt: 'More actions (1) open with Duplicate (2) highlighted',
     caption: 'More actions (1), then Duplicate (2).',
   },
   {
-    src: '/src/assets/images/trendz/vibration/interface-actions-duplicated.webp',
+    src: '/src/assets/images/trendz/vibration/model-page-duplicated.webp',
     alt: 'Model page of the new model Conveyor drives vibration (copy) with its name highlighted in the breadcrumb',
     caption: 'The copy opens, named with (copy) at the end.',
   },
@@ -473,7 +473,7 @@ monitoring is off.
 
 ### Scan more data
 
-Scan a period of history, for example to fill a gap, to rescan after the data was fixed, or to add machines.
+Scan a period of history to fill a gap, to rescan after the data was fixed, or to add machines.
 
 1. Click **More actions** (1) and choose **Scan more data** (2).
 2. Pick the period: **All history**, **Last 180 days**, **Last 90 days**, **Last 30 days**, or a custom range.
@@ -489,22 +489,22 @@ Scan a period of history, for example to fill a gap, to rescan after the data wa
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-actions-scan-more.webp',
+    src: '/src/assets/images/trendz/vibration/model-page-menu-scan-more.webp',
     alt: 'More actions (1) open with Scan more data (2) highlighted',
     caption: 'More actions (1), then Scan more data (2).',
   },
   {
-    src: '/src/assets/images/trendz/vibration/interface-scan-more.webp',
+    src: '/src/assets/images/trendz/vibration/model-page-scan-period.webp',
     alt: 'Scan more data dialog with the period chips and the selected period highlighted',
     caption: 'Pick the period.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/interface-scan-more-scope.webp',
+    src: '/src/assets/images/trendz/vibration/model-page-scan-scope.webp',
     alt: 'Scope tabs of the Scan more data dialog highlighted: All in profile, Scanned items, and Specific',
     caption: 'Pick the machines.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/interface-scan-more-scan.webp',
+    src: '/src/assets/images/trendz/vibration/model-page-scan-confirm.webp',
     alt: 'Scan more data dialog with the Scan button highlighted',
     caption: 'Click Scan.',
   },
@@ -524,12 +524,12 @@ Each switch is described in <DocLink product={props.product} path='vibration/mon
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-actions-monitoring.webp',
+    src: '/src/assets/images/trendz/vibration/model-page-menu-monitoring.webp',
     alt: 'More actions (1) open with Monitoring (2) highlighted',
     caption: 'More actions (1), then Monitoring (2).',
   },
   {
-    src: '/src/assets/images/trendz/vibration/interface-monitoring-configure.webp',
+    src: '/src/assets/images/trendz/vibration/model-page-monitoring-dialog.webp',
     alt: 'Monitoring configuration dialog with switches for scheduled scanning, save metrics as telemetry, and raise alarms',
     caption: 'The monitoring configuration.',
   },
@@ -541,7 +541,7 @@ Each switch is described in <DocLink product={props.product} path='vibration/mon
   {
     path: 'vibration/interface/overview-tab',
     title: 'Overview tab',
-    description: 'Read the verdict for each machine: its ISO zone, the shaft problem, and the bearing defect that fits best.',
+    description: 'See the health of each machine: its health index, its ISO zone, and its latest readings.',
     icon: '/src/assets/images/trendz/vibration/icon-gauge.svg',
     accent: '#d97706',
     hero: true,

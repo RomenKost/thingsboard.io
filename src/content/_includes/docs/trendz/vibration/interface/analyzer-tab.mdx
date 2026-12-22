@@ -2,27 +2,28 @@ import DocLink from '@components/DocLink.astro';
 import ImageGallery from '@components/ImageGallery.astro';
 import InstallationCardGrid from '@components/InstallationCardGrid.astro';
 
-The **Analyzer** tab shows one sample of one machine in full. Where the
-<DocLink product={props.product} path='vibration/interface/overview-tab'>Overview tab</DocLink> trends a number across samples, the Analyzer draws the recording that produced it: the time waveform, its spectrum, and its envelope
-spectrum, with overlays that name the frequencies.
+The **Analyzer** tab shows one sample of one machine in full. The
+<DocLink product={props.product} path='vibration/interface/overview-tab'>Overview tab</DocLink> shows that a machine
+changed, and the Analyzer helps you find out why. It draws the time waveform of the sample, its spectrum, and its
+envelope spectrum, with overlays that name the frequencies.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-analyzer-tab.webp',
-    alt: 'Analyzer tab of the Conveyor drives vibration model with the time waveform of the latest Conveyor 4E sample, the metric tiles, the items list, the overlays panel, and the sample navigator',
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-main.webp',
+    alt: 'Analyzer tab of a vibration model with the time waveform of the latest Conveyor 4E sample, the metric tiles, the items list, the overlays panel, and the sample navigator',
     caption: 'Analyzer tab: the latest waveform of Conveyor 4E, with the sample navigator below it.',
   },
 ]} />
 
-Use it when a number alone is not enough: to confirm a verdict before you send a technician, to find which
-frequency drives a rising level, or to compare a good and a bad sample of the same machine. The path is always the
+Use it when a number alone is not enough: to find the cause of a high health index before you send a technician, to
+see which frequency drives a rising level, or to compare a good and a bad sample of the same machine. The path is always the
 same. Pick the machine and the sample, choose a view, then read the chart together with the cards beside it.
 
 ## Layout
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/analyzer-layout.webp',
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-layout.webp',
     alt: 'Analyzer tab with four numbered areas: the item rail, the chart area, the context cards, and the sample navigator',
     caption: 'The Analyzer tab: item rail (1), chart area (2), context cards (3), sample navigator (4).',
   },
@@ -30,10 +31,10 @@ same. Pick the machine and the sample, choose a view, then read the chart togeth
 
 | # | Area | Contents |
 |---|------|----------|
-| **1** | **Item rail** | The selected machine, four metric tiles, and a table of all machines in the model |
+| **1** | **Item rail** | The selected machine and sample, four metric tiles, and a table of all machines in the model |
 | **2** | **Chart area** | The view switch, the panel strip, the toolbar, and the chart |
 | **3** | **Context cards** | Cards that change with the view: the selected point or frequency, and the overlays |
-| **4** | **Sample navigator** | Every sample of the machine in the window, one cell each, with stepping buttons |
+| **4** | **Sample navigator** | Every sample of the machine, one cell each, with coloring, grouping, and search |
 
 On multi-axis models the **Axis** picker in the page header selects the axis for the whole tab: the tiles, the
 table, the navigator, and the charts all follow it.
@@ -48,51 +49,133 @@ table, the navigator, and the charts all follow it.
 
 ## Select a machine and a sample
 
-Three clicks decide what the charts show.
+Three choices decide what the charts show:
 
-1. **Metric.** The four tiles above the item table, **Acceleration RMS**, **RMS**, **Crest factor**, and
-   **Peak-to-peak**, show the latest values of the selected machine. The highlighted tile is the metric the
-   table's second column lists and the sample navigator colors, so pick the one you want to judge machines by.
-2. **Machine.** Click a row of the item table. The tiles, the navigator, and the chart switch to that machine.
-3. **Sample.** Click a cell of the sample navigator. The chart area loads that sample.
+1. **Machine.** Click a row of the item table. The tiles, the navigator, and the chart switch to that machine.
+2. **Sample.** Click a cell of the sample navigator. The chart and the tiles show that sample.
+3. **Metric.** Click a tile above the item table: **Acceleration RMS**, **RMS**, **Crest factor**, or
+   **Peak-to-peak**. The table lists the latest value of this metric for every machine, and the navigator is colored
+   by it.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/analyzer-select-metric.webp',
-    alt: 'Analyzer with the RMS tile highlighted, the item table listing latest RMS, and the navigator colored by RMS',
-    caption: 'Metric: the highlighted tile sets the table column and the navigator colors.',
-  },
-  {
-    src: '/src/assets/images/trendz/vibration/analyzer-select-item.webp',
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-machine.webp',
     alt: 'Analyzer with the item table highlighted and one machine selected',
     caption: 'Machine: click a row of the item table.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/analyzer-select-sample.webp',
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-pick.webp',
     alt: 'Analyzer with one cell of the sample navigator highlighted and that sample loaded in the chart',
     caption: 'Sample: click a cell of the navigator.',
   },
+  {
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-metric.webp',
+    alt: 'Analyzer with the RMS tile highlighted, the item table listing the latest RMS, and the navigator colored by RMS',
+    caption: 'Metric: the highlighted tile sets the table column and the navigator colors.',
+  },
 ]} />
 
-The navigator holds every sample of the selected machine in the current window, oldest to newest, colored from
-green at the window's lowest value of the metric to red at its highest. The strip shows 45 cells at a time. A
-longer history scrolls behind them and re-centers on the sample you select. Step with **Earliest sample**,
-**Previous sample**, **Next sample**, and **Latest sample**. The readout line under the strip shows the timestamp
-and the metric value of the loaded sample.
-
-**Group by** buckets a dense history by hour, day, or another unit. Each cell then stands for the bucket's peak of
-the selected metric, and clicking it loads that peak sample, the most critical one of the bucket.
+The **Selected sample** card above the tiles shows which sample is open. Its arrows go to the previous and the next
+sample, and the pencil adds a label, like the load of the machine at that moment. The star marks a sample you want to
+find again.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/analyzer-nav-stepping.webp',
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-card.webp',
+    alt: 'Analyzer with the Selected sample card highlighted, showing the label, the time, the arrows, the star, and the exclude icon',
+    caption: 'The Selected sample card: step between samples, label, star, or exclude one.',
+  },
+]} />
+
+### Sample navigator
+
+The navigator holds the samples of the selected machine, one cell each, oldest to newest. A long history scrolls
+behind the strip. Step through it with **Earliest sample**, **Previous sample**, **Next sample**, and **Latest
+sample**. The line under the strip shows the time and the value of the open sample.
+
+**Color by** decides what the colors mean:
+
+- **Health index:** Green, amber, and red for **Normal**, **Watch**, and **Alarm**. Use it to find where the machine
+  started to change.
+- **Acceleration RMS**, **RMS**, **Peak-to-peak**, or **Crest factor:** From green at the lowest value to red at the
+  highest value of this machine.
+
+**Group by** joins the samples by hour, day, or another unit. Each cell then stands for the highest value in its
+period, and a click opens that sample.
+
+**Search labels or dates** finds a sample by its label or its time. The two icons in the search field show the excluded
+samples and only the starred ones.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-color-health.webp',
+    alt: 'Sample navigator with the color by control set to Health index, and the cells turning from green to amber to red',
+    caption: 'Color by Health index: green is normal, amber is watch, red is alarm.',
+  },
+  {
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-stepping.webp',
     alt: 'Sample navigator with the Earliest, Previous, Next, and Latest sample buttons highlighted',
     caption: 'Stepping: one sample back or forward, or straight to either end of the history.',
   },
   {
     src: '/src/assets/images/trendz/vibration/analyzer-nav-grouping.webp',
     alt: 'Sample navigator grouped by hour with the Group by control highlighted',
-    caption: 'Grouping by hour. Each cell is the hour\'s peak, and a click opens that peak sample.',
+    caption: 'Grouping by hour: each cell is the highest value of the hour, and a click opens that sample.',
+  },
+]} />
+
+### Exclude a sample
+
+Exclude a sample that should not count, like one recorded while the sensor was loose or the machine was being repaired.
+Trendz leaves it out of the medians, the health baseline, the alarm checks, and the charts.
+
+**How to exclude a sample**
+
+1. Open the sample.
+2. Click the exclude icon on the **Selected sample** card.
+
+The sample disappears from the navigator. To see it again, click **Show excluded samples** in the search field:
+excluded samples are gray. Open one and click the icon again to include it.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-exclude.webp',
+    alt: 'Selected sample card with the exclude icon highlighted',
+    caption: 'Click the exclude icon.',
+  },
+  {
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-show-excluded.webp',
+    alt: 'Sample navigator with the Show excluded samples icon highlighted and the excluded sample shown as a gray cell',
+    caption: 'Show excluded samples: the excluded one is gray.',
+  },
+]} />
+
+### Sensor error warnings
+
+Trendz checks every sample for signs of a bad recording. When it finds one, a triangle appears on the cell in the
+navigator and on the **Selected sample** card. Hover it to read the reason.
+
+| Triangle | Meaning |
+|----------|---------|
+| **Red** | The recording looks like a sensor error |
+| **Orange** | The recording may be a sensor error |
+
+The reasons Trendz reports:
+
+- **No signal:** The sensor was probably not on the machine.
+- **Signal hit the sensor's limit:** The vibration was stronger than the sensor can measure.
+- **Sensor or cable moved:** Something shifted during the recording.
+- **Signal stronger on one side:** The signal is much stronger in one direction than in the other.
+- **Much quieter than usual:** The sensor was off, or the machine was stopped.
+
+A warning changes nothing by itself: the sample stays in the charts, the medians, the health index, and the alarm
+checks. Look at the waveform, and if the recording is wrong, [exclude the sample](#exclude-a-sample).
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-sensor-warning.webp',
+    alt: 'Analyzer with an orange triangle on the Selected sample card and on its navigator cell, and the tooltip Possible sensor error, sample kept in analysis: signal jumps',
+    caption: 'A possible sensor error: the signal jumps during the recording.',
   },
 ]} />
 
@@ -104,22 +187,22 @@ the chart's top edge.
 | View | Shows | Panels |
 |------|-------|--------|
 | **Waveform** | The signal in time | **Time waveform**, **Polar plot** |
-| **Spectrum** | Energy by frequency | **Spectrum**, **Frequency history** |
+| **Spectrum** | Energy by frequency | **Spectrum**, **Cepstrum**, **Frequency history** |
 | **Envelope** | Repeating impacts | **Spectrum**, **Top frequencies**, **Frequency history** |
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/analyzer-view-waveform.webp',
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-view-time.webp',
     alt: 'Analyzer in the Waveform view with the Waveform button of the view switch highlighted and the Time waveform and Polar plot panels in the strip',
     caption: 'Waveform view. Its panels, Time waveform and Polar plot, sit in the strip under the switch.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/analyzer-view-spectrum.webp',
-    alt: 'Analyzer in the Spectrum view with the Spectrum button of the view switch highlighted and the Spectrum and Frequency history panels in the strip',
-    caption: 'Spectrum view with the Spectrum and Frequency history panels.',
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-view-fft.webp',
+    alt: 'Analyzer in the Spectrum view with the Spectrum button of the view switch highlighted and the Spectrum, Cepstrum, and Frequency history panels in the strip',
+    caption: 'Spectrum view with the Spectrum, Cepstrum, and Frequency history panels.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/analyzer-view-envelope.webp',
+    src: '/src/assets/images/trendz/vibration/analyzer-sample-view-envelope.webp',
     alt: 'Analyzer in the Envelope view with the Envelope button of the view switch highlighted and the Spectrum, Top frequencies, and Frequency history panels in the strip',
     caption: 'Envelope view with the Spectrum, Top frequencies, and Frequency history panels.',
   },
@@ -445,7 +528,7 @@ which lines dominate and how each one develops without picking a frequency first
 
 Read a line from the chart or from the table.
 
-- Click a point on the chart. The **Selected frequency** card shows what that line is (**Label**, for example
+- Click a point on the chart. The **Selected frequency** card shows what that line is (**Label**, like
   BPFO), its **Frequency** and **Magnitude**, how many times it has grown against its median (**Change**), and
   when the sample was taken (**Sampled at**).
 - The **Top lines** table lists the strongest lines of the selected sample: what each one is (**Source**), its
@@ -496,9 +579,9 @@ the **Display units** card on the model's **Properties** tab. See
 
 The **Overlays** card draws lines where known frequencies should be. A peak on a line matches that frequency.
 
-- **Turn on:** the switch on the overlay's row.
-- **Settings:** click the row to expand them.
-- **Combine:** several overlays can be on at once.
+- **Turn on:** The switch on the overlay's row.
+- **Settings:** Click the row to expand them.
+- **Combine:** Several overlays can be on at once.
 
 ### Shaft speed
 
@@ -603,7 +686,7 @@ confirms that fault.
   {
     path: 'vibration/interface/overview-tab',
     title: 'Overview Tab',
-    description: 'The verdict for each machine: ISO zone, shaft problem, and bearing defect.',
+    description: 'The health of each machine: its health index, ISO zone, and latest readings.',
     icon: '/src/assets/images/trendz/vibration/icon-gauge.svg',
     accent: '#d97706',
     hero: true,

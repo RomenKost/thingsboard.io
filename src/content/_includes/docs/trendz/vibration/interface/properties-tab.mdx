@@ -4,11 +4,11 @@ import ImageGallery from '@components/ImageGallery.astro';
 import InstallationCardGrid from '@components/InstallationCardGrid.astro';
 
 The **Properties** tab shows how the model is set up. Here you can check its settings, change them when needed,
-and add details the model does not have yet, such as the shaft speed, the ISO class, or the bearings.
+and add details the model does not have yet, like the shaft speed, the ISO class, or the bearings.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-properties.webp',
+    src: '/src/assets/images/trendz/vibration/properties-tab-main.webp',
     alt: 'Properties tab of a vibration model with the cards Name, Entity selection, Vibration telemetry, Scan settings, Machine details, Envelope band, and Display units',
     caption: 'The Properties tab. Required cards first, optional context after them.',
   },
@@ -18,9 +18,14 @@ and add details the model does not have yet, such as the shaft speed, the ISO cl
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/properties-tab-layout.webp',
-    alt: 'Properties tab of the Conveyor drives vibration model with nine numbered areas: Name, Entity selection, Vibration telemetry, Scan settings, Machine details, Envelope band, Display units, Bearings, and the Reset and Save buttons',
-    caption: 'The Properties tab: eight cards (1–8), and Reset and Save (9).',
+    src: '/src/assets/images/trendz/vibration/properties-tab-areas.webp',
+    alt: 'Properties tab with numbered areas: Name, Entity selection, Vibration telemetry, Scan settings, Machine details, Envelope band, Display units, and the Reset and Save buttons',
+    caption: 'The Properties tab: cards 1–7, and Reset and Save (9).',
+  },
+  {
+    src: '/src/assets/images/trendz/vibration/properties-tab-areas-bearings.webp',
+    alt: 'Properties tab scrolled down to the Bearings card, marked 8',
+    caption: 'Scroll down for the Bearings card (8).',
   },
 ]} />
 
@@ -28,7 +33,7 @@ and add details the model does not have yet, such as the shaft speed, the ISO cl
 |---|------|----------|
 | **1** | **[Name](#name)** | The model name |
 | **2** | **[Entity selection](#entity-selection)** | The profile, and which of its items to analyze |
-| **3** | **[Vibration telemetry](#vibration-telemetry)** | The waveform key, its unit, and the axes |
+| **3** | **[Vibration telemetry](#vibration-telemetry)** | The waveform key, its unit, the axes, and the optional metadata key |
 | **4** | **[Scan settings](#scan-settings)** | Points per second, and how far back scans reach |
 | **5** | **[Machine details](#machine-details)** | ISO class and shaft speed |
 | **6** | **[Envelope band](#envelope-band)** | The band-pass range of the envelope spectrum |
@@ -38,9 +43,9 @@ and add details the model does not have yet, such as the shaft speed, the ISO cl
 
 The label in the corner of each card tells you how much it matters:
 
-- **Required:** the model needs these settings to scan.
-- **Optional:** extra details that make the results richer, such as bearing faults or ISO zones.
-- **1 of 2 set**, **2 of 2 set:** how many of the card's settings are filled in.
+- **Required:** The model needs these settings to scan.
+- **Optional:** Extra details that add results, like bearing faults or ISO zones.
+- **1 of 2 set**, **2 of 2 set:** How many of the card's settings are filled in.
 
 After you change something, click **Save** to apply it, or **Reset** to go back to the saved settings.
 
@@ -139,12 +144,13 @@ type.
 
 ### Vibration telemetry
 
-The signal the model reads: the key that stores the waveform, the unit it is recorded in, and its axes.
+The signal the model reads: the key that stores the waveform, the unit it is recorded in, its axes, and an optional
+key with details of each sample.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/interface-properties-telemetry.webp',
-    alt: 'Vibration telemetry card with the signal unit g, the telemetry key vibration, and one axis labeled Axial',
+    src: '/src/assets/images/trendz/vibration/properties-tab-telemetry.webp',
+    alt: 'Vibration telemetry card with the signal unit g, the telemetry key vibration, one axis labeled Horizontal, and Metadata telemetry set to None',
     caption: 'The Vibration telemetry card.',
   },
 ]} />
@@ -154,6 +160,7 @@ The signal the model reads: the key that stores the waveform, the unit it is rec
 | **Signal unit** | The unit the sensor records in: **g**, **mm/s²**, or **in/s²** |
 | **Telemetry key** | The key that holds the waveform. The format the values must arrive in is described in <DocLink product={props.product} path='vibration/getting-started'>Getting Started</DocLink> |
 | **Axes** | One row per axis the value holds. You can rename the labels; how many axes there are, and their order, comes from the data |
+| **Metadata telemetry** | A second key with details of each sample. **None** by default |
 
 <ImageGallery images={[
   {
@@ -171,7 +178,31 @@ The signal the model reads: the key that stores the waveform, the unit it is rec
     alt: 'Axes row with the label Axial highlighted',
     caption: 'Rename an axis label.',
   },
+  {
+    src: '/src/assets/images/trendz/vibration/properties-tab-metadata.webp',
+    alt: 'Vibration telemetry card with the Metadata telemetry select highlighted, set to None',
+    caption: 'Metadata telemetry: pick the key, or leave None.',
+  },
 ]} />
+
+**Metadata telemetry.** Use it when the sample rate, the shaft speed, or the labels differ from sample to sample.
+Send a JSON object to a second telemetry key, with the same timestamp as the sample:
+
+```json
+{"sampleRate": 25600, "speed": 2100, "label": "After repair", "starred": true, "excluded": false}
+```
+
+Every field is optional:
+
+- **sampleRate:** Points per second of this sample. Read when **Points per second** is **From metadata telemetry**.
+- **speed:** Shaft speed in RPM. Read when **Shaft speed** is **From metadata telemetry**.
+- **label:** The label of the sample in the Analyzer, up to 255 characters.
+- **starred:** Marks the sample with a star in the Analyzer.
+- **excluded:** Leaves the sample out of the analysis, like
+  <DocLink product={props.product} path='vibration/interface/analyzer-tab#exclude-a-sample'>Exclude a sample</DocLink>.
+
+With a metadata key set, every sample needs a metadata value with the same timestamp. A sample without one is not
+analyzed.
 
 ### Scan settings
 
@@ -187,8 +218,16 @@ How fast the sensor records, and how far back scans reach.
 
 | Field | Description |
 |-------|-------------|
-| **Points per second** | The sample rate of the recording. **Manual** sets one value for the whole model; **From attribute** reads it per machine, for a fleet whose sensors differ |
+| **Points per second** | The sample rate of the recording |
 | **Scan period** | How far back future scans cover |
+
+**Points per second** has three sources:
+
+| Source | Description |
+|--------|-------------|
+| **Manual** | One value for the whole model |
+| **From attribute** | A value read from an attribute of each machine, for a fleet whose sensors differ |
+| **From metadata telemetry** | A value read from the **sampleRate** field of each sample. Listed when [Metadata telemetry](#vibration-telemetry) is set |
 
 <ImageGallery images={[
   {
@@ -210,7 +249,7 @@ How fast the sensor records, and how far back scans reach.
 
 ### Machine details
 
-The two settings that turn readings into verdicts: the ISO class and the shaft speed.
+The two settings that describe the machine: the ISO class and the shaft speed. The health index works without them.
 
 <ImageGallery images={[
   {
@@ -249,15 +288,15 @@ The two settings that turn readings into verdicts: the ISO class and the shaft s
   },
 ]} />
 
-**Shaft speed.** Bands, orders, and bearing fault frequencies are all measured against it, so most of the Overview
-tab depends on it. See <DocLink product={props.product} path='vibration/basics#rotation-speed-and-orders'>Rotation speed and orders</DocLink>.
+**Shaft speed.** Bands, orders, and bearing fault frequencies are all measured against it. See <DocLink product={props.product} path='vibration/basics#rotation-speed-and-orders'>Rotation speed and orders</DocLink>.
 
 | Source | Description |
 |--------|-------------|
-| **Not set** | No shaft speed. Bands, shaft faults, and bearing faults are not computed |
+| **Not set** | No shaft speed. Bands and bearing faults are not computed |
 | **Manual** | One speed for every machine of the model |
 | **From attribute** | A speed read from an attribute of each machine |
 | **From telemetry** | A speed read from a telemetry key, for a machine whose speed changes |
+| **From metadata telemetry** | A speed read from the **speed** field of each sample. Listed when [Metadata telemetry](#vibration-telemetry) is set |
 
 <ImageGallery images={[
   {
@@ -367,7 +406,7 @@ with a [shaft speed](#machine-details), so set the speed as well.
 **Add a bearing.**
 
 1. Click **Add bearing** under the list.
-2. A new row, such as **Bearing 2**, appears in the list and opens on the right. A warning icon stays on it until
+2. A new row, like **Bearing 2**, appears in the list and opens on the right. A warning icon stays on it until
    the bearing is complete: hover it to read **Complete this bearing or remove it**.
 3. Specify the bearing frequencies manually, or take them from an attribute, as described below.
 
@@ -391,7 +430,7 @@ with a [shaft speed](#machine-details), so set the speed as well.
 
 **Manual.** Enter one bearing for every machine of the model:
 
-1. Type a name, for example **Drive end — SKF 6205**.
+1. Type a name, like **Drive end — SKF 6205**.
 2. Under **Defined by**, choose **Fault frequencies** or **Geometry**, and fill in the fields. Both are described
    in the table below.
 3. Check **Resolved at … RPM** below the fields: it shows each fault frequency in hertz at the current shaft speed.
@@ -469,7 +508,7 @@ bearings:
    watch this bearing stop working. Click **Save changes** to confirm, or **Cancel** to go back.
 
 To keep the bearing, click **Reset** before you save: it comes back with its settings. A new bearing that was never
-saved is simply gone when you remove it.
+saved is gone when you remove it.
 
 <ImageGallery images={[
   {
@@ -486,10 +525,10 @@ Click **Save** to apply the changes. Adding or changing a bearing grades the sto
 When you click **Save**, Trendz checks whether the change requires recomputing the model. If it does, a dialog
 opens first and lists what will happen, and nothing is applied until you confirm:
 
-- **No dialog:** changes that are **Saved right away**, such as the name or the display units, are applied at once.
-- **Save changes:** changes that are **Updated from stored data**, such as the shaft speed or the bearings. Stored
+- **No dialog:** Changes that are **Saved right away**, like the name or the display units, are applied at once.
+- **Save changes:** Changes that are **Updated from stored data**, like the shaft speed or the bearings. Stored
   samples are graded again, and no waveform is read again.
-- **Wipe & rescan:** changes where **Stored results are deleted**, such as the telemetry key or the points per
+- **Wipe & rescan:** Changes where **Stored results are deleted**, like the telemetry key or the points per
   second. Stored results are deleted and the model is scanned again.
 
 The dialog also names the alarm rules that stop watching because their measurement is removed.
@@ -527,13 +566,13 @@ The original model keeps its settings and results.
     caption: 'Check the box (1), then click Create copy (2).',
   },
   {
-    src: '/src/assets/images/trendz/vibration/interface-properties-copied.webp',
+    src: '/src/assets/images/trendz/vibration/model-page-duplicated.webp',
     alt: 'Model page of Conveyor drives vibration (copy) with the name in the breadcrumb highlighted',
     caption: 'The new model opens with (copy) in its name.',
   },
 ]} />
 
-<Aside type="caution">
+<Aside type="note">
 **Wipe & rescan** cannot be undone. To keep the current results, check **I want to create a copy of this model**
 and try the change on the copy.
 </Aside>
@@ -544,7 +583,7 @@ and try the change on the copy.
   {
     path: 'vibration/interface/overview-tab',
     title: 'Overview Tab',
-    description: 'The verdict for each machine: ISO zone, shaft problem, and bearing defect.',
+    description: 'The health of each machine: its health index, ISO zone, and latest readings.',
     icon: '/src/assets/images/trendz/vibration/icon-gauge.svg',
     accent: '#d97706',
     hero: true,

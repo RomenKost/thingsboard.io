@@ -4,15 +4,15 @@ import ImageGallery from '@components/ImageGallery.astro';
 import InstallationCardGrid from '@components/InstallationCardGrid.astro';
 
 The **Monitoring** tab answers whether a machine is getting worse, and since when. The
-<DocLink product={props.product} path='vibration/interface/overview-tab'>Overview tab</DocLink> grades the latest sample; this tab follows each machine over time against its own median and against the alarm rules of the
-model, and lists every alarm the rules have raised.
+<DocLink product={props.product} path='vibration/interface/overview-tab'>Overview tab</DocLink> shows the health index and the latest readings; this tab follows every reading of a machine
+over time, checks it against the alarm rules of the model, and lists every alarm the rules have raised.
 
 Open it when an alarm arrives in ThingsBoard, to see which series broke which rule and how long it has been open,
 or to check that the schedule, the telemetry, and the alarms are running for the whole fleet.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-tab.webp',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-main.webp',
     alt: 'Monitoring tab with the alarm state card, the series tiles, the trend chart, the monitoring and alarms cards, and the items table',
     caption: 'Monitoring tab: alarm state, the series behind it, and the fleet below.',
   },
@@ -24,8 +24,8 @@ Pick a machine in the items table, and every card above it switches to that mach
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-tab-layout.webp',
-    alt: 'Monitoring tab of the Conveyor drives vibration model with six numbered areas: alarm state, series tiles, trend chart, Monitoring card, Alarms card, and items table',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-layout.webp',
+    alt: 'Monitoring tab of a vibration model with six numbered areas: alarm state, series tiles, trend chart, Monitoring card, Alarms card, and items table',
     caption: 'Monitoring tab of Conveyor 4E: its alarm state, its series, and the fleet below.',
   },
 ]} />
@@ -33,8 +33,8 @@ Pick a machine in the items table, and every card above it switches to that mach
 | # | Area | Contents |
 |---|------|---------------|
 | **1** | **[Alarm state](#alarm-state)** | The worst alarm open on the selected machine |
-| **2** | **[Series tiles](#series-tiles)** | The latest value of each metric or band, against the machine's median |
-| **3** | **[Trend chart](#trend-chart)** | The selected series over time, with its median |
+| **2** | **[Series tiles](#series-tiles)** | The latest value of the health index and of each metric or band |
+| **3** | **[Trend chart](#trend-chart)** | The selected series over time |
 | **4** | **[Monitoring card](#monitoring-card)** | The state of continuous monitoring for the model |
 | **5** | **[Alarms card](#alarms-card)** | The alarm episodes of the selected machine |
 | **6** | **[Items table](#items-table)** | Every machine with its ISO zone and alarms |
@@ -56,14 +56,14 @@ The card at the top left names the selected machine and its alarm state:
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-alarm-state.webp',
-    alt: 'Alarm state card of Conveyor 4E reading Velocity RMS over limit, Critical, four of four alarms were triggered',
-    caption: 'With an alarm: Conveyor 4E is Critical, and all four rules are firing.',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-alarm-state.webp',
+    alt: 'Alarm state card of Conveyor 4E reading Health index, Critical, five of five alarms were triggered',
+    caption: 'With an alarm: Conveyor 4E is Critical, and all five rules are firing.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-alarm-state-clear.webp',
-    alt: 'Alarm state card of Mixer Drive 5A reading No alarms raised, CLEAR, zero of one alarms were triggered, and the alarms card reading Everything OK',
-    caption: 'Without an alarm: Mixer Drive 5A is in zone B, and the ISO zone rule fires only at C and D.',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-clear.webp',
+    alt: 'Alarm state card of Conveyor 4D reading No alarms raised, CLEAR, zero of one alarms were triggered, and the alarms card reading Everything OK',
+    caption: 'Without an alarm: Conveyor 4D is in zone B, and the only rule of this model fires at zones C and D.',
   },
 ]} />
 
@@ -73,50 +73,53 @@ A model with no alarm rules has no alarm state to report. The card (1) and the A
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-tab-no-rules.webp',
-    alt: 'Monitoring tab of the Mixers vibration model with no alarm rules: the alarm state card and the Alarms card each read that an alarm rule is required and offer Add alarm rule',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-no-rules.webp',
+    alt: 'Monitoring tab of a model with no alarm rules: the Add alarm rule button of the alarm state card marked 1, and the one of the Alarms card marked 2',
     caption: 'No rules yet: both cards offer <b>+ Add alarm rule</b>.',
   },
 ]} />
 
 ### Series tiles
 
-The tiles list the latest value of each series, its alarm rule, and how far it sits above the machine's own
-median. A tile whose rule is firing takes the severity color.
+The tiles list the latest value of each series, and how many times it is above or below the machine's own median.
+The health index has no median: it already measures the distance from the
+<DocLink product={props.product} path='vibration/basics#health-index'>baseline</DocLink>.
 
-The tiles and the chart show one of two groups. **Metrics** shows RMS, acceleration RMS, peak-to-peak, and crest
-factor. **Bands** shows the five frequency bands around the shaft speed. Use the switch at the top of the tiles to
-switch between them.
+The tiles and the chart show one of two groups. Use the switch at the top of the tiles to change the group:
+
+- **Metrics:** The health index, RMS, acceleration RMS, peak-to-peak, and crest factor.
+- **Bands:** The five frequency bands around the shaft speed. They need a shaft speed. Without one, the tiles show
+  **+ Specify speed**.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-tiles-switch.webp',
-    alt: 'Series tile block highlighted: the Metrics and Bands switch with Metrics selected and the four metric tiles',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-tiles.webp',
+    alt: 'Series tile block highlighted: the Metrics and Bands switch with Metrics selected, the health index tile, and the four metric tiles',
     caption: 'Series tiles.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-bands.webp',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-bands.webp',
     alt: 'Bands highlighted in the Metrics and Bands switch, with the five band tiles and one trend panel per band',
     caption: 'Use the switch to show the other group, here <b>Bands</b>.',
   },
 ]} />
 
-With no tile selected, the chart shows every series of the category, one panel each. Click a tile to chart that
+With no tile selected, the chart shows every series of the group, one panel each. Click a tile to chart that
 series alone, and click it again to go back to all of them.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-tile-pick.webp',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-tile-pick.webp',
     alt: 'All metrics charted in stacked panels, with the RMS tile highlighted',
     caption: 'All series charted: click a tile, here RMS, to select it.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-tile-on.webp',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-tile-on.webp',
     alt: 'RMS tile selected and the chart showing only velocity RMS with its median',
     caption: 'One series selected: click the tile again to see all series.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-tile-off.webp',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-tile-off.webp',
     alt: 'No tile selected and all metrics charted again in stacked panels',
     caption: 'All series again, one panel each.',
   },
@@ -129,9 +132,9 @@ has. Writing rules is described in
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-tab-manage-rules.webp',
-    alt: 'Manage alarm rules button highlighted under the series tiles, with the rule count 4',
-    caption: '<b>Manage alarm rules</b>: four rules on this model.',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-manage-rules.webp',
+    alt: 'Manage alarm rules button highlighted under the series tiles, with the rule count 5',
+    caption: '<b>Manage alarm rules</b>: five rules on this model.',
   },
 ]} />
 
@@ -141,7 +144,7 @@ The chart draws the selected series on every sample in the time range, with the 
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-tab-chart.webp',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-chart.webp',
     alt: 'Trend chart of the Monitoring tab highlighted, showing velocity RMS of Conveyor 4E over time with its median dashed',
     caption: 'Trend chart: velocity RMS of Conveyor 4E, with its median dashed.',
   },
@@ -152,12 +155,12 @@ month, quarter, or year instead of every sample. Each point shows the highest va
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-tab-daterange.webp',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-daterange.webp',
     alt: 'Date picker of the trend chart open, with quick ranges and a two-month calendar',
     caption: 'The date picker sets the time range.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-tab-grouping.webp',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-grouping.webp',
     alt: 'Group by picker open with no grouping, minute, hour, day, week, month, quarter, and year',
     caption: '<b>Group by</b>: one point per period, from a minute to a year.',
   },
@@ -168,13 +171,13 @@ the median; with all series charted, it shows every series at that moment.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-chart-hover.webp',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-hover.webp',
     alt: 'Hover readout on the velocity RMS chart showing one sample, its value, and its factor against the median',
     caption: 'One series: the value and its factor against the median.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-hover-all.webp',
-    alt: 'Hover readout across the stacked panels showing RMS, acceleration RMS, peak-to-peak, and crest factor at one sample with their factors against the median',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-hover-all.webp',
+    alt: 'Hover readout across the stacked panels showing the health index, RMS, acceleration RMS, peak-to-peak, and crest factor at one sample with their factors against the median',
     caption: 'All series: every metric at the same sample.',
   },
 ]} />
@@ -184,6 +187,18 @@ Click a point to open that sample in the
 the point opens the sample with the highest value in its bucket. Drag the slider under the chart to zoom in on
 part of the window.
 
+**Change the baseline.** With the **Health index** tile selected, **Edit baseline** appears above the chart. It opens
+the same dialog as on the Overview tab, described in
+<DocLink product={props.product} path='vibration/interface/overview-tab#baseline'>Baseline</DocLink>.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/vibration/monitoring-view-edit-baseline.webp',
+    alt: 'Monitoring tab with the Health index tile and the Edit baseline button above the chart highlighted',
+    caption: 'Select the Health index tile, then click Edit baseline.',
+  },
+]} />
+
 ### Monitoring card
 
 The card on the right shows the state of continuous monitoring for the model. How continuous monitoring works is
@@ -191,8 +206,8 @@ described in <DocLink product={props.product} path='vibration/monitoring'>Monito
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-tab-card.webp',
-    alt: 'Monitoring card of the Conveyor drives model with scheduled scanning every 6 hours, 3 metrics saved as telemetry, 4 rules raising alarms, and the Configure button',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-card.webp',
+    alt: 'Monitoring card with scheduled scanning every 6 hours, metrics saved as telemetry, 5 rules raising alarms, and the Configure button',
     caption: 'Monitoring card: the state of continuous monitoring for the model.',
   },
 ]} />
@@ -205,38 +220,44 @@ Sort by any column, and page through with the arrows at the bottom. With nothing
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-alarms-card.webp',
-    alt: 'Alarms card of Conveyor 4E listing four open alarms: ISO zone, Bearing defect on outer race, and Velocity RMS over limit at Critical, and Acceleration RMS above median at Major',
-    caption: 'The Alarms card: four episodes open on Conveyor 4E.',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-alarms-card.webp',
+    alt: 'Alarms card of Conveyor 4E listing five open alarms: Health index, Velocity RMS over limit, Bearing defect on outer race, and ISO zone at Critical, and Acceleration RMS above median at Major',
+    caption: 'The Alarms card: five episodes open on Conveyor 4E.',
   },
 ]} />
 
-Click an alarm to see it on the chart. The chart shades the time the alarm has been open, in its severity color,
-and switches to what the rule watches:
+Click an alarm to see it on the chart. The chart marks when the alarm was raised, and switches to what the rule
+watches:
 
 | Rule | The chart shows |
 |------|-----------------|
+| **Reading over a limit** on the **Health index** | The health index, with a line for each severity level |
 | **Reading over a limit** on a metric or a band | That metric or band, with a line for each severity level it crossed |
-| **Reading over a limit** on **Any metric** or **Any band** | Every series of the category, each with its own levels |
+| **Reading over a limit** on **Any metric** or **Any band** | Every series of the group, each with its own levels |
 | **ISO zone** | Velocity RMS, the reading the ISO zones are graded on, with the zone borders |
 
-Shaft fault and bearing defect alarms are not drawn on the chart; open the sample in the
+Bearing defect alarms are not drawn on the chart; open the sample in the
 <DocLink product={props.product} path='vibration/interface/analyzer-tab'>Analyzer tab</DocLink> to see the fault
 frequencies. Click the alarm again to clear the chart.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-alarm-click-level.webp',
-    alt: 'Velocity RMS over limit alarm highlighted in the alarms card, and the chart showing velocity RMS with Warning, Major, and Critical lines at 7, 12, and 18 mm/s and the open alarm shaded',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-alarm-health.webp',
+    alt: 'Health index alarm highlighted in the alarms card, and the chart showing the health index with the Warning line at 2 and the Critical line at 3.5',
+    caption: 'Health index: the levels at 2 and 3.5.',
+  },
+  {
+    src: '/src/assets/images/trendz/vibration/monitoring-view-alarm-level.webp',
+    alt: 'Velocity RMS over limit alarm highlighted in the alarms card, and the chart showing velocity RMS with Warning, Major, and Critical lines at 7, 12, and 18 mm/s',
     caption: 'Velocity RMS over limit: the fixed limits at 7, 12, and 18 mm/s.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-alarm-click-median.webp',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-alarm-median.webp',
     alt: 'Acceleration RMS above median alarm highlighted in the alarms card, and the chart showing acceleration RMS with Warning and Major lines at 3 and 6 times its median',
     caption: 'Acceleration RMS above median: the limits follow the median of the machine.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-alarm-click-iso.webp',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-alarm-iso.webp',
     alt: 'ISO zone alarm highlighted in the alarms card, and the chart showing velocity RMS with the B/C and C/D zone borders',
     caption: 'ISO zone: velocity RMS with the B/C and C/D zone borders.',
   },
@@ -248,7 +269,7 @@ Every machine of the model. Click a row to switch the cards above to that machin
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-items.webp',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-items.webp',
     alt: 'Monitoring tab with the items table highlighted: five conveyors with their ISO zone, open alarms, severity, alarm rule, coverage, last scan, and scan status',
     caption: 'The fleet at a glance: Conveyor 4E is in zone D with a Critical alarm.',
   },
@@ -267,14 +288,14 @@ Every machine of the model. Click a row to switch the cards above to that machin
 
 The **...** menu at the end of a row works on that one machine:
 
-- **Scan latest data** and **Scan more data** scan only this machine. How both scans work is described in
+- **Scan latest data** and **Scan more data:** Scan only this machine. How both scans work is described in
   <DocLink product={props.product} path='vibration/interface/workspace#actions'>Actions</DocLink>.
-- **Delete** removes the machine from the model, with its samples, spectra, and alarms. You can add it back on the
+- **Delete:** Remove the machine from the model, with its samples, spectra, and alarms. You can add it back on the
   <DocLink product={props.product} path='vibration/interface/properties-tab#entity-selection'>Properties tab</DocLink>.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/monitoring-tab-item-menu.webp',
+    src: '/src/assets/images/trendz/vibration/monitoring-view-item-menu.webp',
     alt: 'Row menu of Conveyor 4E open in the items table with Scan latest data, Scan more data, and Delete',
     caption: 'The row menu: scan or delete one machine.',
   },
@@ -286,7 +307,7 @@ The **...** menu at the end of a row works on that one machine:
   {
     path: 'vibration/interface/overview-tab',
     title: 'Overview Tab',
-    description: 'The verdict for each machine: ISO zone, shaft problem, and bearing defect.',
+    description: 'The health of each machine: its health index, ISO zone, and latest readings.',
     icon: '/src/assets/images/trendz/vibration/icon-gauge.svg',
     accent: '#d97706',
     hero: true,

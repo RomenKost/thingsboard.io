@@ -1,0 +1,249 @@
+import DocLink from '@components/DocLink.astro';
+import ImageGallery from '@components/ImageGallery.astro';
+import InstallationCardGrid from '@components/InstallationCardGrid.astro';
+
+The **Training report** tab explains how the model was trained: what data it read, which settings it tried, and which
+faults it can find. You do not need this tab for daily work. Open it when you want to know how much you can trust the
+model, or why it does not find something.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/training-auto-search.webp',
+    alt: 'Training report tab with the AUTO search block: a chart and a table of the settings the model tried, with false alarms and test faults caught for each',
+    caption: 'The settings that the model tried, and how good each of them was.',
+  },
+]} />
+
+## Layout
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/training-layout.webp',
+    alt: 'Training report tab with three numbered areas: the summary, the list How it was trained, and the report blocks',
+    caption: 'The Training report tab: the summary (1), the list of steps (2), and the blocks (3).',
+  },
+]} />
+
+| # | Area | Contents |
+|---|------|----------|
+| **1** | **Summary** | The final settings, and how the model performed in the test |
+| **2** | **How it was trained** | The 14 steps of the training. Click a step to go to its block |
+| **3** | **[Blocks](#blocks)** | One block for each step |
+
+This tab says **mode** where the other tabs say **cluster**. Both words mean the same.
+
+## Check the model quickly
+
+Three blocks answer the most important questions:
+
+- **Did the model see enough data?** Look at [The data](#the-data). The number of days must cover the usual rhythm of
+  your equipment, like several weeks for a weekly rhythm.
+- **Can it find my faults?** Look at [What it catches](#what-it-catches). A low percentage means that the model often
+  misses this kind of fault.
+- **Is it still up to date?** Look at [After training](#after-training). **Drift suspected** means that it is time to
+  train the model on newer data.
+
+## Blocks
+
+With **Manual** <DocLink product={props.product} path='anomaly/interface/properties-tab#detection'>tuning</DocLink>, the
+model does not search for settings, so the report has no results of a search and no test.
+
+### The data
+
+What the model learned from: the number of items, days, and points, and a row for each telemetry field. **Cycle** shows
+the rhythm that the model found, like 7 days, and **Explained by the cycle** shows how strictly the field follows it.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/training-data.webp',
+    alt: 'Blocks The data and Starting settings: eight items, 358 days, and the field energy with a cycle of 7 days that explains 88 percent of the values',
+    caption: 'One year of data with a clear weekly rhythm.',
+  },
+]} />
+
+**What to do:** The report tells you if some items did not fit into the
+<DocLink product={props.product} path='anomaly/interface/properties-tab#anomaly-detection-settings'>point
+limit</DocLink>. In this case, choose a shorter date range or fewer items. If a field has many pauses, check the device.
+
+### Starting settings
+
+The settings that the model started with, and **What the search changed**. They depend on how often your data arrives
+and on the granularity you chose.
+
+### Test data and alarm budget
+
+To compare settings, the model hides the last quarter of the history and learns from the rest. Then it adds artificial
+faults to the hidden part and counts how many of them each setting finds.
+
+The alarm budget is the number of false alarms that is acceptable for your sensitivity: about one per item per month for
+**Strict**, two for **Balanced**, and four for **Don't miss anything**.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/training-alarm-budget.webp',
+    alt: 'Block Test data and alarm budget with 268.5 days for the training and 89.5 days for the test, and the start of the AUTO search block',
+    caption: 'The history, divided into a training part and a test part.',
+  },
+]} />
+
+### AUTO search
+
+Every row is a setting that the model tried. Better settings are higher on the chart, because they find more faults, and
+farther to the left, because they raise fewer false alarms. The chosen setting has the largest point, and **Why this
+one** explains the choice.
+
+**What to do:** Usually nothing. If you prefer another setting from the table, like one with fewer false alarms, click
+**Build** in its row. The model trains again with this setting, and its tuning changes to **Manual**.
+
+### Windows
+
+How many <DocLink product={props.product} path='anomaly/how-it-works#windows'>windows</DocLink> each item gave, and how
+many the model dropped because of missing data.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/training-windows.webp',
+    alt: 'Block Windows with a table of eight items: possible windows, the reasons why some were dropped, and the windows kept',
+    caption: 'Almost all windows are complete.',
+  },
+]} />
+
+**What to do:** If an item kept only a small part of its windows, its data has gaps. The model knows less about this
+item. Check the connection of the device.
+
+### Number of modes
+
+How many kinds of behavior the model found, and whether some of them still mix two behaviors.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/training-number-of-modes.webp',
+    alt: 'Blocks Number of modes, Merging modes, and Normal and rare modes: 38 modes, only 0.7% of the windows are far from their mode, and no modes were merged',
+    caption: 'The model found 38 modes and did not have to merge any of them.',
+  },
+]} />
+
+### Merging modes
+
+Two modes that describe the same behavior become one. The block shows which modes were merged.
+
+### Normal and rare modes
+
+A list of all modes, with the number of days when each of them happened. A mode that happened on only a few days is
+**Rare**, and the model does not treat it as normal.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/training-normal-and-rare.webp',
+    alt: 'Block Normal and rare modes with a chart and a table of modes: the number of days, the frequency, the status, and the number of windows',
+    caption: 'The most frequent mode happened on 348 of 358 days.',
+  },
+]} />
+
+**What to do:** If a rare mode is normal for you, mark it on the
+<DocLink product={props.product} path='anomaly/interface/clusters-tab#mark-a-cluster-as-normal-or-anomalous'>Clusters
+tab</DocLink>.
+
+### Threshold
+
+The scores of all windows and the red line of the threshold. In a good model, most windows are far to the left of the
+line, and only a few are to the right of it.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/training-threshold.webp',
+    alt: 'Block Threshold with a histogram of the window scores and the red threshold line at 201',
+    caption: 'Most windows are far below the threshold.',
+  },
+]} />
+
+### Check on the history
+
+The final model learns from the whole history and is checked on it one more time. If it raises too many alarms, the
+model increases the threshold or takes the next best setting.
+
+### Alarms in training
+
+How the windows over the threshold became anomalies: neighbor windows are joined, and short ones are dropped. In this
+block, an alarm is an anomaly that the model found in the history. It does not create alarms in ThingsBoard.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/training-history-check.webp',
+    alt: 'Blocks Check on the history and Alarms in training: 5,702 windows, 322 of them over the threshold, and 49 final alarms',
+    caption: 'From 5,702 windows to 49 anomalies.',
+  },
+]} />
+
+### What it catches
+
+The share of the artificial faults that the model found, by kind and size. The size is relative to the usual spread of
+the field: ×1.5 is a small change, and ×6 is a large one. The second table shows how often the model named the right
+reason.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/training-what-it-catches.webp',
+    alt: 'Block What it catches with the percentage for slow drift, spike, stuck sensor, level shift, noise burst, and other faults by size, and the table How often the explanation is right',
+    caption: 'This model finds every level shift, but only half of the spikes.',
+  },
+]} />
+
+**What to do:** If the model misses a kind of fault that is important to you, try these changes:
+
+- **Spikes and other short faults**: Choose a shorter **Detection Granularity**.
+- **Slow drift**: Choose a longer **Detection Granularity**, or the **Health Monitoring** intent for a new model.
+- **Small changes of any kind**: Choose a higher **Sensitivity**. You will also get more false alarms.
+
+### After training
+
+Every scheduled scan compares new data with the training data. **Drift suspected** appears when many more windows are
+over the threshold than during the training, or when the usual score grows. It means that the normal behavior may have
+changed.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/training-after.webp',
+    alt: 'Blocks After training with the status No drift, and Model cost with the estimated and actual items, points, windows, time, and memory',
+    caption: 'No drift: the model still fits the data.',
+  },
+]} />
+
+**What to do:** First check the latest anomalies, because a real fault can cause drift too. If the new behavior is
+correct, change the date range to newer data on the
+<DocLink product={props.product} path='anomaly/interface/properties-tab'>Properties tab</DocLink> and train the model
+again.
+
+### Model cost
+
+How much data, time, and memory the training needed, next to the estimate. Check it before you add many more items or a
+longer date range.
+
+## Explore other tabs
+
+<InstallationCardGrid product={props.product} items={[
+  {
+    path: 'anomaly/interface/clusters-tab',
+    title: 'Clusters Tab',
+    description: 'The normal and rare behavior the model learned, and how to correct it.',
+    icon: '/src/assets/images/trendz/vibration/icon-spectrum.svg',
+    accent: '#2A7DEC',
+    hero: true,
+  },
+  {
+    path: 'anomaly/interface/properties-tab',
+    title: 'Properties Tab',
+    description: 'Every setting of the model, and what happens when you change it.',
+    icon: '/src/assets/images/trendz/vibration/icon-wrench.svg',
+    accent: '#10b981',
+    hero: true,
+  },
+  {
+    path: 'anomaly/how-it-works',
+    title: 'How It Works',
+    description: 'Windows, clusters, scores, and thresholds, explained on one example.',
+    icon: '/src/assets/images/trendz/vibration/icon-book.svg',
+    accent: '#7c3aed',
+    hero: true,
+  },
+]} />

@@ -1,264 +1,185 @@
-import { Aside } from '@astrojs/starlight/components';
-import ImageGallery from '~/components/ImageGallery.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
 import DocLink from '@components/DocLink.astro';
+import ImageGallery from '@components/ImageGallery.astro';
 
-Once an anomaly model is built and marked **READY**, you can set up monitoring to keep detection
-running continuously. Monitoring automatically checks whether ongoing anomalies are continuing and
-whether new anomalies have started — without any manual intervention.
-
-## How It Works
-
-A READY model supports two operations that keep anomaly detection running over time:
-
-```plaintext
-  ┌──────────────────────────────────────────────────┐
-  │  Anomaly Model (READY)                           │
-  └─────────────────┬────────────────────────────────┘
-                    │
-          ┌─────────┴──────────┐
-          ▼                    ▼
-  ┌───────────────┐    ┌──────────────────┐
-  │    Refresh    │    │    Reprocess     │
-  │  (scheduled)  │    │  (on demand)     │
-  │               │    │                  │
-  │ New / ongoing │    │ Historical data  │
-  │ telemetry     │    │ Any date range   │
-  └───────────────┘    └──────────────────┘
-```
-
-**Refresh** is a recurring scheduled job. It runs automatically at a configured interval, scans new
-incoming telemetry, and detects ongoing anomalies. Each run looks back at least one segment length —
-and further if an active anomaly is in progress — to correctly determine whether it is continuing
-or has ended.
-
-**Reprocess** is a one-time on-demand task. It applies the trained model to any historical date range
-you choose, backfilling or updating anomaly data without waiting for scheduled runs.
-
-## Set Up Monitoring (Refresh)
-
-The monitoring configuration dialog has three independent sections — **Periodic Scanning**,
-**Anomaly Score Saving**, and **Generate Alerts** — each enabled separately.
-
-Open the dialog in one of two ways:
-
-- From the **Result** tab — locate the **Continuous Monitoring** panel on the right and click
-  **Configure**.
-- From the **More Actions** menu in the top-right corner — select **Monitoring**.
+A trained model can watch new data without you. It scans the data on a schedule, saves the anomaly scores to
+ThingsBoard, and raises alarms when an anomaly is strong enough.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-configure-btn.png',
-    alt: 'Result tab with the Configure button highlighted in the Continuous Monitoring panel',
-    caption: 'Configure button in the Continuous Monitoring panel on the Result tab.',
-  },
-  {
-    src: '/src/assets/images/trendz/anomaly/monitoring-more-actions-menu.png',
-    alt: 'More Actions menu open with Monitoring option highlighted',
-    caption: 'Monitoring option in the More Actions menu.',
+    src: '/src/assets/images/trendz/anomaly/monitoring-alarm-list.webp',
+    alt: 'Alarms page of ThingsBoard with eight alarms of the type Anomaly for two buildings, with the severities Warning and Major',
+    caption: 'Alarms from an anomaly model in ThingsBoard.',
   },
 ]} />
 
-When first opened, all three sections are disabled by default.
+## Open the monitoring settings
 
-### Periodic Scanning
+Use one of these ways:
 
-<ImageGallery images={[
-]} />
-
-Periodic Scanning runs anomaly detection automatically on a recurring schedule over incoming
-telemetry. Enable the toggle and configure the following settings:
-
-| Setting | Description |
-|---------|-------------|
-| **Periodic Scanning** | Master toggle — turns automatic scheduled detection on or off. |
-| **Timerange** | How often the job runs — set a number and unit (e.g. 1 Day). |
-| **Align to time unit start** | When on, the job fires at the start of each unit — e.g. *1 hour* fires at :00 minutes. |
-| **Scope** | Which devices or assets to scan — **Trained items**, **All in profile**, or a **Specific** selection. |
+- **Configure** in **Continuous Monitoring** on the
+  <DocLink product={props.product} path='anomaly/interface/result-tab#continuous-monitoring'>Result tab</DocLink>.
+- **More actions** > **Monitoring** in the top right corner of the model.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-config-dialog.png',
-    alt: 'Master toggle — turns automatic scheduled detection on or off',
-    caption: 'Master toggle — turns automatic scheduled detection on or off.',
-  },
-  {
-    src: '/src/assets/images/trendz/anomaly/monitoring-periodic-timerange.png',
-    alt: 'Monitoring configuration dialog with Periodic Scanning enabled and timerange setting highlighted',
-    caption: 'Periodic Scanning enabled — set the timerange and alignment.',
-  },
-  {
-    src: '/src/assets/images/trendz/anomaly/monitoring-periodic-scope.png',
-    alt: 'Monitoring configuration dialog with the scope selection highlighted',
-    caption: 'Scope selection — choose which devices or assets to scan.',
+    src: '/src/assets/images/trendz/anomaly/monitoring-1-configure.webp',
+    alt: 'Result tab of a model without monitoring, with the Configure button highlighted in Continuous Monitoring',
+    caption: 'Configure on the Result tab.',
   },
 ]} />
 
-After configuring, click **Save Changes**. The model status changes to **Enabled** and the
-Continuous Monitoring panel updates to show the active scan configuration.
+The window has three parts. **Periodic Scanning** is the main one: scores and alarms come from scheduled scans, so you
+cannot turn them on without it. After you change something, click **Save Changes**.
+
+If you created the model with the **Operational Monitoring** intent, the scanning and the saving of scores are already
+on. Only the alarms are off.
+
+## Periodic scanning
+
+The model scans the data that arrived after the last scan. It finds new anomalies and continues the ones that still
+last.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-save-changes.png',
-    alt: 'Monitoring configuration dialog with Save Changes button highlighted',
-    caption: 'Click Save Changes to activate monitoring.',
-  },
-  {
-    src: '/src/assets/images/trendz/anomaly/monitoring-active.png',
-    alt: 'Result tab showing the model status as Enabled and Periodic Scanning active in the Continuous Monitoring panel',
-    caption: 'Model enabled — Periodic Scanning is now active.',
+    src: '/src/assets/images/trendz/anomaly/monitoring-2-scanning.webp',
+    alt: 'Monitoring configuration dialog with the Periodic Scanning toggle, the time range of 1 day, Align to time unit start, and the scope Trained items highlighted',
+    caption: 'A scan every day for the items the model was trained on.',
   },
 ]} />
 
-<Aside type="caution">
-  Refresh is automatically disabled whenever the anomaly model is rebuilt. Re-enable it manually
-  after the rebuild completes.
-</Aside>
+- **Timerange**: How often the model scans, in minutes, hours, or days. The default is 1 day.
+- **Align to time unit start**: Starts the scans at the beginning of the hour or the day. If it is off, the time depends
+  on when you saved the settings. It is off by default.
+- **Scope**: Which items the model scans. The default is **Trained items**.
+  - **Trained items**: The items the model learned from.
+  - **All in profile**: All items of the profile, including the ones that the model never saw. Use it for similar
+    devices, and when you add new devices often.
+  - **Specific**: Only the items you choose.
 
-### Save Scores as Telemetry
-
-Anomaly Score Saving writes the anomaly score and anomaly score index back to ThingsBoard as device
-telemetry. This makes anomaly data available for dashboards, rule chains, and custom alert logic —
-exactly like any other device measurement.
-
-Enable **Anomaly Score Saving** in the monitoring configuration dialog and set the following parameters:
-
-| Setting | Description |
-|---------|-------------|
-| **Telemetry Key** | Base name for the keys written to ThingsBoard. Two keys are created automatically: `_EAD_<key>` for the anomaly score and `_EID_<key>` for the anomaly score index. |
-| **Write Frequency** | How often scores are aggregated and saved. Must be lower than the segment time range. |
-
-<ImageGallery images={[
-  {
-    src: '/src/assets/images/trendz/anomaly/monitoring-score-saving.png',
-    alt: 'Monitoring configuration dialog with Anomaly Score Saving toggle highlighted',
-    caption: 'Enable Anomaly Score Saving in the monitoring configuration dialog.',
-  },
-  {
-    src: '/src/assets/images/trendz/anomaly/monitoring-score-saving-settings.png',
-    alt: 'Monitoring configuration dialog with Anomaly Score Saving enabled showing telemetry key and write frequency fields',
-    caption: 'Anomaly Score Saving enabled — set the telemetry key and write frequency.',
-  },
-]} />
-
-<Aside type="tip">
-  Set write frequency to **1 hour or higher** to avoid excessive write pressure on ThingsBoard.
-  Finalize both the key name and frequency before enabling saving — changing them after the first
-  run produces inconsistent data or orphaned keys.
-</Aside>
-
-Once writing is active, the `_EAD_<key>` and `_EID_<key>` telemetry keys appear on each monitored
-device in ThingsBoard. Use the saved telemetry in dashboards, rule chains, or custom alarm rules.
+Choose a time range that fits the reaction time you need. A shorter one finds anomalies earlier, but it sends more
+requests to ThingsBoard. The model compares complete
+<DocLink product={props.product} path='anomaly/how-it-works#windows'>windows</DocLink> only, so if the window is one
+day, it does not help to scan every minute.
 
 <Aside type="note">
-  Telemetry data persists in ThingsBoard even if the anomaly model is later deleted.
+The first scan covers everything after the last scanned moment. If this was months ago, the model can find many old
+anomalies at once, and raise alarms for them too.
 </Aside>
 
-### Generate Alarms
+## Save scores as telemetry
 
-Generate Alerts automatically creates ThingsBoard alarms when anomalies are detected and clears them
-when the anomaly ends.
-
-Enable **Generate Alerts** in the monitoring configuration dialog and configure:
-
-| Setting | Description |
-|---------|-------------|
-| **Alarm Type** | The alarm type created in ThingsBoard — used for filtering and routing in rule chains. |
-| **On deletion** | What happens to the linked alarm when the anomaly is deleted (during reprocess or rebuild): **Clear alarm** or **Delete alarm**. |
-| **Severity thresholds** | Score boundaries for Warning, Minor, Major, and Critical severities. Becomes configurable after the first model build — Trendz auto-generates default values from the score distribution. Each threshold can be disabled independently. |
+The model saves its scores to the devices as usual telemetry. Then you can use them in ThingsBoard dashboards and rule
+chains, and as <DocLink product={props.product} path='anomaly/visualization#business-entity-fields'>fields in Trendz
+views</DocLink>. To turn it on, enable **Anomaly Score Saving**.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-alerts-toggle.png',
-    alt: 'Monitoring configuration dialog with Generate Alerts toggle highlighted',
-    caption: 'Enable Generate Alerts in the monitoring configuration dialog.',
+    src: '/src/assets/images/trendz/anomaly/monitoring-3-scores.webp',
+    alt: 'Monitoring configuration dialog with the Anomaly Score Saving toggle, the telemetry key, and the write frequency highlighted',
+    caption: 'The telemetry key and the write frequency.',
   },
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-alerts-settings.png',
-    alt: 'Monitoring configuration dialog with Generate Alerts enabled showing alarm type, on deletion, and severity threshold fields',
-    caption: 'Generate Alerts enabled — configure alarm type, deletion behavior, and severity thresholds.',
+    src: '/src/assets/images/trendz/anomaly/monitoring-saved-scores.webp',
+    alt: 'Latest telemetry of a device in ThingsBoard with the saved score and score index highlighted',
+    caption: 'The saved values in the latest telemetry of a device.',
   },
 ]} />
 
-```plaintext
-  Anomaly detected during Refresh or Reprocess
-         │
-         ▼
-  Score ≥ lowest severity threshold?
-         │
-         ├── No  →  No alarm created (anomaly recorded, not escalated)
-         │
-         └── Yes →  Alarm created (ACTIVE)
-                    Severity = highest matching threshold
-                         │
-                    ┌────┴──────────────────┐
-                    │ Anomaly ends          │ Anomaly deleted
-                    ▼                       ▼  (reprocess / rebuild)
-                 CLEARED               Cleared or Deleted
-                                       (per "On deletion" setting)
-```
+- **Telemetry key**: The name of the saved values. The default comes from the name of the model.
+- **Write frequency**: One value is saved for every minute, hour, or day. It cannot be longer than the window of the
+  model. The default is **Every day**.
 
-Each detected anomaly maps to exactly one alarm. The alarm remains active while the anomaly
-persists and is cleared automatically when the anomaly ends.
+Each item gets two keys:
+
+- **`_EAD_<key>`**: The highest score in the interval. It is 0 when there is no anomaly.
+- **`_EID_<key>`**: The impact of the anomaly from its start until this moment. It grows while the anomaly lasts, so use
+  the latest or the highest value, not the sum.
 
 <Aside type="note">
-  ThingsBoard rule chains receive these alarms like any other ThingsBoard alarm — use them to trigger
-  notifications, API calls, or custom automation beyond the built-in severity levels.
+If you change the key later, the old values stay under the old key. The saved values also stay in ThingsBoard after you
+delete the model.
 </Aside>
 
-## Scan Historical Data (Reprocess)
+## Generate alarms
 
-Use a manual scan to apply the model to a specific historical date range — for example, to validate
-results on a new period or to backfill anomaly data.
+The model raises a ThingsBoard alarm for every anomaly with a high enough score. Each anomaly has one alarm. When the
+anomaly ends, the model clears the alarm.
 
-There are two ways to trigger a manual scan:
-
-- **From the Models tab** — select a model row to open the detail panel, then click **Run Scan**.
-- **From the Result tab** — click **Scan Recent Data** in the top-right corner.
+<Steps>
+1. Turn on **Periodic Scanning**.
+2. Turn on **Generate Alerts**.
+3. Enter the **Alarm type** and choose what happens **On deletion**.
+4. Set the **Severity thresholds**.
+5. Click **Save Changes**.
+</Steps>
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-run-scan-btn.png',
-    alt: 'Models tab with a model row selected and Run Scan button highlighted in the detail panel',
-    caption: 'Run Scan button in the Models tab detail panel.',
-  },
-  {
-    src: '/src/assets/images/trendz/anomaly/monitoring-scan-recent-data.png',
-    alt: 'Model Result tab with Scan Recent Data button highlighted in the top-right corner',
-    caption: 'Scan Recent Data button in the model Result tab.',
+    src: '/src/assets/images/trendz/anomaly/monitoring-4-alerts.webp',
+    alt: 'Monitoring configuration dialog with the Generate Alerts toggle, the alarm type, the action on deletion, the severity thresholds, and the Save Changes button highlighted',
+    caption: 'Steps 2–5: the alarm settings and Save Changes.',
   },
 ]} />
 
-Both options open the **Run Reprocess Task** dialog. Set the date range and scope, then click **Run**.
+- **Alarm type**: The name of the alarm in ThingsBoard. Use your own name for each model, so you can tell their alarms
+  apart. The default is **Anomaly**.
+- **On deletion**: What happens to the alarm when its anomaly is deleted, like after a new training. **Clear alarm**
+  keeps it in the history, and **Delete alarm** removes it. The default is **Clear alarm**.
+- **Severity thresholds**: The lowest score for **Warning**, **Minor**, **Major**, and **Critical**. The defaults come
+  from the threshold of the model: **Warning** starts at the threshold, **Minor** at 1.6 times the threshold, **Major**
+  at 3 times, and **Critical** at 4 times. Turn off the levels you do not need.
 
-| Setting | Description |
-|---------|-------------|
-| **Date Range** | The historical period to process. No maximum limit — can span years. |
-| **Scope** | **Trained items**, **All in profile**, or a **Specific** selection of devices or assets. |
+**How to choose the thresholds**
+
+Open the <DocLink product={props.product} path='anomaly/interface/anomaly-review-tab#anomaly-score-table'>Anomaly Score
+Table</DocLink> and look at the anomalies you know about. Find the lowest score of a real problem and use it for the
+first level. If **Warning** gives you too many alarms, turn it off and start with **Minor**.
+
+### See the alarms in ThingsBoard
+
+The alarms are on the **Alarms** page of ThingsBoard and on the device. By default, the page shows only active alarms.
+To see the anomalies that already ended, change the status in **Alarm filter**.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-reprocess-dialog.png',
-    alt: 'Run Reprocess Task dialog showing date range picker and scope selection',
-    caption: 'Run Reprocess Task dialog — set the date range and scope.',
-  },
-  {
-    src: '/src/assets/images/trendz/anomaly/monitoring-reprocess-run.png',
-    alt: 'Run Reprocess Task dialog with the Run button highlighted',
-    caption: 'Click Run to start the reprocess task in the background.',
+    src: '/src/assets/images/trendz/anomaly/monitoring-alarm-details.webp',
+    alt: 'Alarm details in ThingsBoard with the severity Major and the additional info that contains the reason, the peak value, and the expected range',
+    caption: 'The details of an alarm.',
   },
 ]} />
 
-<Aside type="caution">
-  Reprocess **overwrites** all previously detected anomalies for the selected time range and items.
-  Use a narrow date range if you want to preserve existing results outside it.
-</Aside>
+The details contain the reason: the field, its peak value, and the expected range. Rule chains receive them together
+with the alarm, so you can add the reason to a notification.
 
-## Best Practices
+## Scan historical data (reprocess)
 
-| Area | Recommendation |
-|------|----------------|
-| **Validate before enabling alarms** | Enable alarm creation only after validating the model on historical data. A poorly tuned model generates alarm storms that erode trust in alerting. |
-| **Reprocess before going live** | Run reprocess on several historical periods first to confirm the model produces sensible results across different seasons and operating conditions. |
-| **Write frequency** | Match write frequency to how you intend to use the telemetry. For hourly dashboards, 1 hour is sufficient. For rule chains reacting to short spikes, use a shorter interval — but be aware of increased write volume. |
-| **Severity tiers** | Disable unused severity tiers to reduce noise. If your workflow only cares about Critical and Major, disable Warning and Minor. |
-| **After rebuilds** | Rebuilding a model resets all monitoring settings. After any rebuild, re-enable Periodic Scanning, Score Saving, and Generate Alerts with the correct configuration. |
+You can scan any period with a trained model, without a schedule. Use it to check a period before the training, to scan
+new devices, or to see the latest hours now.
+
+<Steps>
+1. Open the model and click **Scan Recent Data**. On the **Models** tab, select the model and click **Run Scan**.
+2. Choose the date range. The default is the last 7 days.
+3. Choose the items. The options are the same as in [Periodic scanning](#periodic-scanning).
+4. Click **Run**.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/scan-recent-data.webp',
+    alt: 'Run Reprocess Task dialog with the date range, the scope, and the Run button highlighted',
+    caption: 'Steps 2–4: the date range, the items, and Run.',
+  },
+]} />
+
+The new anomalies replace the old ones in this period. This scan does not save scores to ThingsBoard and does not raise
+alarms. Only scheduled scans do.
+
+## After a new training
+
+When a model trains again, its monitoring is turned off: the scanning, the saved scores, and the alarms. The new model
+has another threshold, so the old alarm levels do not fit it. Check the first results, open the monitoring settings, and
+turn on what you need.
+
+To see that the scans work, open the <DocLink product={props.product} path='anomaly/interface/workspace#tasks-tab'>Tasks
+tab</DocLink>.

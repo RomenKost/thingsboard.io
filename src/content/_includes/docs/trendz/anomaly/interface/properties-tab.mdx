@@ -1,0 +1,229 @@
+import { Aside, Steps } from '@astrojs/starlight/components';
+import DocLink from '@components/DocLink.astro';
+import ImageGallery from '@components/ImageGallery.astro';
+import InstallationCardGrid from '@components/InstallationCardGrid.astro';
+
+The **Properties** tab holds the settings of the model: which data it learns from, and how it finds anomalies. The same
+form opens when you create a model in
+<DocLink product={props.product} path='anomaly/getting-started#advanced-mode'>Advanced mode</DocLink>.
+
+Most models need only the first four cards. The other three hold the details of the algorithm, and with **Automatic**
+tuning the model fills them in for you.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/properties-lower-cards.webp',
+    alt: 'Properties tab with Automatic tuning: the clustering, segmentation, and anomaly detection settings are gray and have the text Chosen by the last build',
+    caption: 'With Automatic tuning, the gray settings show what the last training chose.',
+  },
+]} />
+
+## Layout
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/properties-layout.webp',
+    alt: 'Properties tab with eight numbered areas: Model Name, Entity Selection, Telemetry Selection, Detection, Clustering Settings, Segmentation Settings, Anomaly Detection Settings, and Apply changes',
+    caption: 'The Properties tab: seven cards (1–7) and Apply changes (8).',
+  },
+]} />
+
+| # | Area | Contents |
+|---|------|----------|
+| **1** | **[Model Name](#model-name)** | The name in the list of models |
+| **2** | **[Entity Selection](#entity-selection)** | The devices or assets |
+| **3** | **[Telemetry Selection](#telemetry-selection)** | The telemetry fields and the date range |
+| **4** | **[Detection](#detection)** | Automatic or manual tuning, and the sensitivity |
+| **5** | **[Clustering Settings](#clustering-settings)** | How the model groups similar windows |
+| **6** | **[Segmentation Settings](#segmentation-settings)** | How the model cuts the history into windows |
+| **7** | **[Anomaly Detection Settings](#anomaly-detection-settings)** | How the model compares windows, and when a window is anomalous |
+| **8** | **[Apply changes](#apply-changes)** | Saves the settings and trains the model |
+
+<span id="general-settings"></span>
+
+## Components
+
+### Model Name
+
+The name of the model on all pages. You can change it at any time, and the model does not train again.
+
+### Entity Selection
+
+The devices or assets that the model learns from and scans.
+
+- **Profile type**: **Device profiles** or **Asset profiles**. The default is **Device profiles**.
+- **Profile**: The profile of the items. A model works with one profile.
+- **Items**: Which items of the profile the model uses. The default is **All entities**.
+  - **All entities**: All items of the profile.
+  - **Manual selection**: Only the items you choose.
+  - **Related to…**: Only the items that belong to other items, like all sensors of one building. Choose the profile of
+    the parent items, and then all of them or only some.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/properties-entity-scope.webp',
+    alt: 'Entity Selection card with the list open: All entities, Manual selection, and Related to',
+    caption: 'Three ways to choose the items.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/properties-related-entities.webp',
+    alt: 'Entity Selection card with Related to and the parent profile highlighted, and All entities selected for the parents',
+    caption: 'Related to…: only the meters that belong to a campus.',
+  },
+]} />
+
+### Telemetry Selection
+
+- **Telemetry fields**: One or more numeric fields of the selected profile. With several fields, the model also learns
+  how they change together, so choose fields that describe the same process.
+- **Date Range Selection**: The history that the model learns from: **Last 30 days**, **Last 90 days**, **Last year**,
+  **Last 3 years**, or your own range. The default starts at the beginning of the previous month and ends now. A year is
+  a good choice if the behavior depends on the season.
+
+### Detection
+
+- **Tuning**: Who chooses the settings of the algorithm.
+  - **Automatic**: The model
+    <DocLink product={props.product} path='anomaly/how-it-works#automatic-tuning-and-sensitivity'>tries different
+    settings</DocLink> on your data and keeps the best one. This is the default for models from the wizard.
+  - **Manual**: The model uses the values you enter in the next three cards. This is the default in **Advanced mode**.
+- **Sensitivity**: How many false alarms are acceptable. **Strict** allows about one per item per month, **Balanced**
+  about two, and **Don't miss anything** about four. Only for **Automatic** tuning. The default is **Balanced**.
+- **Detection Granularity**: The window length that the search starts from, from 30 minutes to one month. Only for
+  **Automatic** tuning. The default in the wizard is the **Advised** value for your data.
+
+If you change **Automatic** to **Manual**, the next three cards keep the values from the last training. You can use them
+as a start and change only one or two.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/properties-manual-tuning.webp',
+    alt: 'Properties tab with Tuning set to Manual and highlighted, and the clustering, segmentation, and anomaly detection settings open for changes',
+    caption: 'Manual tuning opens the other settings for changes.',
+  },
+]} />
+
+### Clustering Settings
+
+How the model groups similar windows. The idea is explained in
+<DocLink product={props.product} path='anomaly/how-it-works#clusters-normal-and-rare-behavior'>Clusters: normal and rare
+behavior</DocLink>.
+
+- **Cluster Algorithm**: The method that groups the windows. The default is **K-Means**.
+  - **K-Means**: Fast, and works well for most data.
+  - **K-Medoids**: Like K-Means, but a single extreme window has less influence on the clusters.
+  - **GMM (Gaussian Mixture Model)**: For kinds of behavior that are close to each other and partly overlap.
+  - **DBSCAN**: Finds the number of clusters itself. Windows that do not belong to any group stay outside the clusters.
+  - **HDBSCAN**: Like DBSCAN, but also works when some kinds of behavior are much more frequent than others.
+- **Cluster Count**: The smallest number of clusters. The model adds more if one cluster mixes different kinds of
+  behavior. **DBSCAN** and **HDBSCAN** do not use it. The default is 8.
+- **Max Iterations**: How many times **K-Means** can improve the clusters. Only for **K-Means**. The default is 20.
+- **Max Epsilon**: The largest distance between two windows of the same group. A smaller value makes smaller groups.
+  Only for **DBSCAN**. The default is 0.05.
+- **Min Points In Cluster**: The smallest number of windows in a group. Only for **DBSCAN**. The default is 100.
+- **Distance Function**: How the model measures the difference between two windows. The default is **Euclidean**.
+  - **Euclidean**: Compares the windows point by point. Good for most data.
+  - **Manhattan**: Like Euclidean, but one large difference has less influence.
+  - **Chebyshev**: Looks only at the largest difference.
+  - **Canberra**: Gives more importance to differences between small values.
+  - **Dynamic time warping**: Finds the same shape even if it starts a little earlier or later. The training takes
+    longer.
+
+### Segmentation Settings
+
+How the model cuts the history into
+<DocLink product={props.product} path='anomaly/how-it-works#windows'>windows</DocLink>.
+
+- **Segment Timerange**: The length of a window. Choose the length of one natural cycle, like a shift or a day. The
+  default is 1 day.
+- **Time Window Type**: How the windows follow each other. The default is **Sliding Window**.
+  - **Fixed Range**: One window starts where the previous one ends.
+  - **Sliding Window**: The windows overlap. The model finds anomalies more precisely, but the training needs more time.
+- **Sliding Step Percent**: The distance between the starts of two windows, in percent of the window length. With 50, a
+  new one-day window starts every 12 hours. Only for **Sliding Window**. The default is 5.
+- **Min Segment Duration**: The model skips a window if its data covers less time than this. The default is 22 hours.
+- **Min Points Interval**: The model skips a window if it has fewer points than this. Decrease the value if your devices
+  send data rarely. The default is 24.
+
+### Anomaly Detection Settings
+
+How the model compares windows, and when a window becomes an anomaly.
+
+- **Comparison Type**: What the model compares. The default is **Behaviour based**.
+  - **Behaviour based**: The shape of the curve. Finds events at an unusual time, like a night peak.
+  - **Feature based**: A few numbers for each window: the trend, the noise, the minimum, the maximum, and the average.
+    Good for slow changes and noisy signals.
+- **Threshold Factor**: How far from normal a window must be to become anomalous, from 0.5 to 20. A higher value gives
+  fewer anomalies. The default is 3.
+- **Aggregation**: The value for each part of the curve: **AVG**, **MIN**, **MAX**, **SUM**, or **COUNT**. Only for
+  **Behaviour based**. The default is **AVG**.
+- **Aggregation Points**: The number of parts that a window is divided into. With 24 points, a one-day window has one
+  value for each hour. Only for **Behaviour based**. The default is 24.
+- **Min Anomaly Duration**: The model drops anomalies that are shorter than this. The default is 1 hour.
+- **Max Point Count**: The largest number of points of one field that the training reads, for all items together. When
+  the limit is reached, the training leaves out the other items. The default is 1,000,000.
+- **Computed threshold**: The score from which a window is anomalous. The model calculates it during the training, and
+  you cannot edit it.
+
+<span id="limits"></span>
+
+## Apply changes
+
+If you change only the name, the model saves it immediately. After any other change, the model trains again.
+
+<Steps>
+1. Change the settings and click **Apply changes**.
+2. To keep the current model and its anomalies, select **I want to create a copy of this model**.
+3. Click **Rebuild**.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/properties-confirm-rebuild.webp',
+    alt: 'Confirmation dialog with the text that all detected anomalies will be lost, the checkbox to create a copy, and the Rebuild button highlighted',
+    caption: 'Steps 2 and 3: the copy and Rebuild.',
+  },
+]} />
+
+**What the model loses when it trains again**
+
+- **Anomalies**: The model deletes the old ones and finds new ones.
+- **Cluster labels and groups**: You must
+  <DocLink product={props.product} path='anomaly/interface/clusters-tab#mark-a-cluster-as-normal-or-anomalous'>mark the
+  clusters</DocLink> again.
+- **Monitoring**: Periodic scanning, saved scores, and alarms are off. Turn them on again in the
+  <DocLink product={props.product} path='anomaly/monitoring'>monitoring settings</DocLink>.
+
+<Aside type="note">
+For a new model, or a model whose training failed, the button is **Build model**. You cannot apply changes while the
+model trains.
+</Aside>
+
+## Explore other tabs
+
+<InstallationCardGrid product={props.product} items={[
+  {
+    path: 'anomaly/interface/training-report-tab',
+    title: 'Training Report Tab',
+    description: 'How the model was trained, which faults it finds, and how often it is wrong.',
+    icon: '/src/assets/images/trendz/vibration/icon-book.svg',
+    accent: '#7c3aed',
+    hero: true,
+  },
+  {
+    path: 'anomaly/interface/result-tab',
+    title: 'Result Tab',
+    description: 'All anomalies of the model at a glance, by day and by item.',
+    icon: '/src/assets/images/trendz/vibration/icon-gauge.svg',
+    accent: '#d97706',
+    hero: true,
+  },
+  {
+    path: 'anomaly/interface/workspace',
+    title: 'Workspace',
+    description: 'The list of models, tasks, and the actions of a model.',
+    icon: '/src/assets/images/trendz/vibration/icon-dashboard.svg',
+    accent: '#2A7DEC',
+    hero: true,
+  },
+]} />

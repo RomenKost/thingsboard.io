@@ -1,266 +1,530 @@
 import ImageGallery from '@components/ImageGallery.astro';
 import DocLink from '@components/DocLink.astro';
+import { Products } from '@models/site.models';
 import { Steps, Aside } from '@astrojs/starlight/components';
+import Tabs from '@components/Tabs.astro';
+import TabItem from '@components/TabItem.astro';
 
 The **Vibration analysis** widget shows the Analyzer of a Trendz vibration model on a ThingsBoard dashboard. This page
 shows how to add the widget, pick the machine it shows, set up its settings, and switch models and recordings from
 other widgets.
 
+To see how Trendz analyzes vibration, go to
+<DocLink product={props.product} path='vibration/overview'>Vibration analysis overview</DocLink>.
+
 <ImageGallery images={[
   {
     src: '/src/assets/images/trendz/widgets/vibration/welcome.webp',
-    alt: 'Conveyor vibration dashboard with a table of five conveyor drives and the Vibration analysis widget showing the envelope spectrum of Conveyor 4A, with the BPFO peak at 108.6 Hz selected and its harmonics marked',
-    caption: 'The envelope spectrum of Conveyor 4A on a dashboard: the outer race fault frequency and its harmonics stand out.',
+    alt: 'Conveyor vibration dashboard with a table of five conveyor drives and the Vibration analysis widget showing the envelope spectrum of Conveyor 4A, with the BPFO peak at 108.6 Hz selected',
+    caption: 'The envelope spectrum of Conveyor 4A on a dashboard. The outer race fault frequency and its harmonics stand out.',
   },
 ]} />
 
 ## Share to a dashboard
 
-The widget is part of the Advanced Analytics Bundle, so import the
-<DocLink product={props.product} path='widgets/advanced-analytics-bundle'>Advanced Analytics Bundle</DocLink> into
-ThingsBoard first. The widget needs ThingsBoard 4.3 or newer.
-
-You can add the widget in two ways. Share the Analyzer from Trendz, and Trendz builds the dashboard widgets for you. Or
-add the widget from the ThingsBoard widgets library and pick the model in its settings.
+You can add a vibration model in two ways. Share it from Trendz, and Trendz builds the widgets for you. Or add the
+widget from the ThingsBoard widgets library and select the model in its settings.
 
 ### From Trendz
 
-Trendz adds two widgets: the **Vibration analysis** widget and an entities table that lists the machines of the model.
-A click on a table row opens that machine in the Analyzer.
+From Trendz, you can share a vibration model to a new dashboard or to a dashboard that already exists.
+
+<Tabs>
+<TabItem label="New dashboard">
 
 <Steps>
-1. Open the vibration model in Trendz, for example **Conveyor drives vibration**, and go to the **Analyzer** tab.
-   Click **Share to dashboard**.
-
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/vibration/share-trendz-1.webp',
-       alt: 'Analyzer tab of the Conveyor drives vibration model in Trendz with the Share to dashboard button highlighted',
-     },
-   ]} />
-
-2. Choose where the widgets go. On the **Existing dashboard** tab, pick a dashboard and a state. On the
-   **New dashboard** tab, enter a **Dashboard name**, for example **Conveyor vibration**. Keep **Entities table**
-   checked to add the machine table. Click **Add**.
-
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/vibration/share-trendz-2.webp',
-       alt: 'Share to dashboard dialog on the New dashboard tab with the Dashboard name Conveyor vibration and the Add button highlighted',
-     },
-   ]} />
-
-3. Open the dashboard in ThingsBoard. It shows the machine table and the Analyzer for the first machine in the
-   table, here **Conveyor 4A**. Click another row to analyze that machine.
-
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/vibration/share-trendz-3.webp',
-       alt: 'Conveyor vibration dashboard created by Trendz with an Entities table of five conveyor drives and the Vibration analysis widget showing the waveform of Conveyor 4A',
-     },
-   ]} />
+1. Open the vibration model and click **Share to dashboard**.
+2. Click **New dashboard**.
+3. Enter the dashboard name and state.
+4. Select what to add. For details, see [Sharing options](#sharing-options).
+5. Click **Add**.
+6. Trendz creates the dashboard with the widgets on it.
 </Steps>
 
-The shared widget opens in the **Waveform** view and shows the whole recorded span of the machine. A new dashboard gets
-the time window **Realtime - last 30 days**, which the widget ignores until you turn on
-[Use the dashboard time window](#use-the-dashboard-time-window).
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-button.webp',
+    alt: 'Analyzer tab of a vibration model in Trendz with the Share to dashboard button highlighted',
+    caption: 'Step 1: Share to dashboard.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-new-1.webp',
+    alt: 'Share to dashboard dialog with the New dashboard tab highlighted',
+    caption: 'Step 2: New dashboard.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-new-2.webp',
+    alt: 'New dashboard tab of the dialog with Dashboard name and Select state highlighted together',
+    caption: 'Step 3: Dashboard name and Select state.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-new-3.webp',
+    alt: 'New dashboard tab of the dialog with the Entities table and Open dashboard in separate window checkboxes selected and highlighted',
+    caption: 'Step 4: Sharing options.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-new-4.webp',
+    alt: 'Share to dashboard dialog with the Add button highlighted',
+    caption: 'Step 5: Add.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-new-5.webp',
+    alt: 'New dashboard with an Entities table of five conveyor drives on the left and the Vibration analysis widget with the waveform of the first drive',
+    caption: 'Step 6: the new dashboard.',
+  },
+]} />
+
+</TabItem>
+<TabItem label="Existing dashboard">
+
+<Steps>
+1. Open the vibration model and click **Share to dashboard**.
+2. Stay on the **Existing dashboard** tab.
+3. Select the dashboard and state.
+4. Select what to add. For details, see [Sharing options](#sharing-options).
+5. Click **Add**.
+6. Trendz adds the widgets to the dashboard, below the widgets it already has.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-button.webp',
+    alt: 'Analyzer tab of a vibration model in Trendz with the Share to dashboard button highlighted',
+    caption: 'Step 1: Share to dashboard.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-existing-1.webp',
+    alt: 'Share to dashboard dialog with the Existing dashboard tab highlighted',
+    caption: 'Step 2: Existing dashboard.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-existing-2.webp',
+    alt: 'Existing dashboard tab of the dialog with Dashboard and Select state highlighted together',
+    caption: 'Step 3: Dashboard and Select state.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-existing-3.webp',
+    alt: 'Existing dashboard tab of the dialog with the Entities table and Open dashboard in separate window checkboxes selected and highlighted',
+    caption: 'Step 4: Sharing options.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-existing-4.webp',
+    alt: 'Share to dashboard dialog for an existing dashboard with the Add button highlighted',
+    caption: 'Step 5: Add.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-existing-5.webp',
+    alt: 'Dashboard with its earlier line chart at the top, and the Entities table and the Vibration analysis widget added below it',
+    caption: 'Step 6: the widgets added to the dashboard.',
+  },
+]} />
+
+</TabItem>
+</Tabs>
+
+<div id="sharing-options">
+
+**Sharing options**
+
+</div>
+
+The options are the same for a new and an existing dashboard:
+
+1. **Entities table**: Adds a table of the machines. Click a row to show that machine in the widget.
+2. **Open dashboard in separate window**: Opens the dashboard in a new browser tab.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-options-numbered.webp',
+    alt: 'Share to dashboard dialog of a vibration model with two numbered areas: Entities table (1) and Open dashboard in separate window (2)',
+    caption: 'The options in the dialog.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/share-options-dashboard.webp',
+    alt: 'Dashboard created from a vibration model with the Entities table numbered 1 next to the Vibration analysis widget',
+    caption: 'What option 1 adds to the dashboard.',
+  },
+]} />
 
 ### From the widgets library
 
+You can also add the widget to a dashboard yourself.
+
 <Steps>
-1. Open a dashboard in ThingsBoard and click **Edit mode**. Click **Add new widget**.
-
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/vibration/library-1-add-widget.webp',
-       alt: 'Empty Line 1 vibration dashboard in edit mode with the Add new widget button highlighted',
-     },
-   ]} />
-
-2. Open the **Advanced analytics bundle**.
-
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/vibration/library-2-bundle.webp',
-       alt: 'Widget bundle picker with the Advanced analytics bundle card highlighted',
-     },
-   ]} />
-
-3. Click **Vibration analysis**.
-
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/vibration/library-3-vibration-analysis.webp',
-       alt: 'Widgets of the Advanced analytics bundle with the Vibration analysis card highlighted',
-     },
-   ]} />
-
-4. On the **Appearance** tab, pick the model in **Vibration model**, for example **Conveyor drives vibration**. Click
-   **Add**, then click **Save** on the dashboard.
-
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/vibration/library-4-model.webp',
-       alt: 'Add widget dialog on the Appearance tab with Vibration model set to Conveyor drives vibration and the Add button highlighted',
-     },
-   ]} />
-
-5. Set the dashboard time window so it covers the recordings, for example **Realtime - last 7 days**. The widget shows
-   the waveform of the first scanned machine of the model.
-
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/vibration/library-5-result.webp',
-       alt: 'Line 1 vibration dashboard with the time window Realtime - last 7 days highlighted and the Vibration analysis widget showing a conveyor drive waveform',
-     },
-   ]} />
+1. Open the dashboard in edit mode and click **Add widget**.
+2. Select **Advanced analytics bundle**.
+3. Select **Vibration analysis**.
+4. On the **Appearance** tab, select the model in **Vibration model**.
+5. Click **Add**.
+6. Click **Save** and set a dashboard time window that covers the recordings. The widget shows the first machine of
+   the model.
 </Steps>
 
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/library-2-add-widget.webp',
+    alt: 'Empty dashboard in edit mode with the Add widget button in the toolbar highlighted',
+    caption: 'Step 1: Add widget.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/library-3-bundle.webp',
+    alt: 'List of widget bundles with the Advanced analytics bundle card highlighted',
+    caption: 'Step 2: Advanced analytics bundle.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/library-4-vibration-analysis.webp',
+    alt: 'Widgets of the Advanced analytics bundle with the Vibration analysis card highlighted',
+    caption: 'Step 3: Vibration analysis.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/library-5-model.webp',
+    alt: 'Add widget dialog with the Appearance tab and the Vibration model field highlighted',
+    caption: 'Step 4: Vibration model.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/library-6-add.webp',
+    alt: 'Add widget dialog with the Add button highlighted',
+    caption: 'Step 5: Add.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/library-7-result.webp',
+    alt: 'Dashboard with the time window set to the last 7 days and highlighted, and the Vibration analysis widget with the waveform of a machine',
+    caption: 'Step 6: the widget with a time window that covers the recordings.',
+  },
+]} />
+
 <Aside type="note">
-A widget from the library has **Use dashboard time window** on. A new dashboard shows the last hour, so the widget is
-empty until the time window covers the recordings.
+A new dashboard shows the last hour, and a widget from the library follows the dashboard time window. If the machine
+has no recordings in the last hour, the widget is empty until you choose a longer range.
 </Aside>
+
+In edit mode, the widget shows a **Model** line with two links. **Open** opens the **Analyzer** tab of the model in a
+new tab, with the same machine and view. **Edit** opens the **Properties** tab of the model.
 
 ## What the widget shows
 
-The widget shows the Analyzer of one machine, with the same views and panels as the Analyzer tab in Trendz:
-
-- **Waveform**, **Spectrum**, and **Envelope** views, with their charts, overlays, and the selected frequency panel.
-- The sample navigator, which colors each recording by its level. Click a recording to open it.
-
-For what each chart and overlay means, see
+The widget shows one machine in three views: **Waveform**, **Spectrum**, and **Envelope**. The sample navigator at the
+bottom has a cell for each recording. Click a cell to open that recording. For details about the charts, see
 <DocLink product={props.product} path='vibration/interface/analyzer-tab'>Analyzer tab</DocLink>.
-
-The widget only reads the model. You cannot scan machines or change the model from the dashboard. In dashboard edit
-mode, the widget header shows the model name with two links that open in a new browser tab:
-
-- **Open** opens the model on the Analyzer tab in Trendz, with the same machine and view.
-- **Edit** opens the model settings in Trendz.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/vibration/open-edit.webp',
-    alt: 'Dashboard in edit mode with the widget header showing Model: Conveyor drives vibration and the Open and Edit links highlighted',
+    src: '/src/assets/images/trendz/widgets/vibration/view-waveform.webp',
+    alt: 'Vibration analysis widget with the Waveform view: the acceleration of a conveyor drive over 1.2 seconds, and the sample navigator below it',
+    caption: 'Waveform: the signal in time.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/view-spectrum.webp',
+    alt: 'Vibration analysis widget with the Spectrum view: peaks of the same recording by frequency, with the highest one at 1083.6 Hz',
+    caption: 'Spectrum: the energy at each frequency.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/view-envelope.webp',
+    alt: 'Vibration analysis widget with the Envelope view: a row of evenly spaced peaks that starts at 108.6 Hz, labeled BPFO',
+    caption: 'Envelope: repeating impacts, often a sign of bearing damage.',
   },
 ]} />
-
-When the widget has nothing to show, it says why:
-
-| Message | Reason |
-|---|---|
-| No vibration model selected | No model is set in the settings or in the dashboard state. |
-| Select an item to show vibration analysis | The datasource alias resolves to no entity. |
-| The selected item is not part of this vibration model | The entity from the alias is not a machine of the model. |
-| This vibration model has no scanned items yet | The model has no scanned recordings. |
-| Failed to load the vibration model | Trendz did not return the model, for example because it was deleted. |
 
 ## Filter by dashboard alias
 
-The widget datasource picks the machine. Use an alias of the **Entity from dashboard state** type, and the widget shows
-the machine selected on the dashboard, for example a row clicked in an entities table. Sharing from Trendz creates this
-alias and the table for you. To build it by hand, follow
-<DocLink product={props.product} path='widgets/view#set-up-the-alias'>Set up the alias</DocLink> for the Analytics view
-widget. The steps are the same.
-
-The widget picks the machine this way:
-
-- The alias resolves to a machine of the model: the widget shows that machine.
-- The alias resolves to no entity: the widget asks you to select an item.
-- The widget has no datasource: it shows the first scanned machine of the model, by name.
-
-## Widget settings
-
-The widget settings are on the **Appearance** tab of the widget editor. To open them, click **Edit mode** on the
-dashboard and click **Edit widget** on the Vibration analysis widget.
+Let users choose the machine. They click a row in a table on the dashboard, and the widget shows that machine. One
+widget works for all machines of the model.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/vibration/settings-1-form.webp',
-    alt: 'Appearance tab of the Vibration analysis widget editor with the Data settings group, Model source, Vibration model, Axis, Sample parameter, and Default view',
-    caption: 'Top of the Appearance tab.',
-  },
-  {
-    src: '/src/assets/images/trendz/widgets/vibration/settings-2-form-bottom.webp',
-    alt: 'Appearance tab of the Vibration analysis widget editor with Use dashboard time window turned on and the Real-time update configuration group',
-    caption: 'Bottom of the Appearance tab.',
+    src: '/src/assets/images/trendz/widgets/vibration/alias-result.webp',
+    alt: 'Dashboard with the Conveyor 4E row selected in the Machines table, and the Vibration analysis widget showing the waveform of that machine, both highlighted',
+    caption: 'A click in the table changes the machine in the widget.',
   },
 ]} />
 
-The table lists every setting on the tab, in form order.
+### How it works
 
-| Setting | Default | What it does |
-|---|---|---|
-| **Units by default**, **Decimals by default**, **"No data to display" alternative message** | Empty | The standard ThingsBoard **Data settings** group. The widget does not use these fields. Units and decimals come from the vibration model. |
-| **Model source** | Specific model | Where the widget gets the model. **Specific model** uses the model in **Vibration model**. **Dashboard state** reads the model ID from a dashboard state parameter. See [Switch the model](#switch-the-model). |
-| **Vibration model** | Empty | The model the widget shows. Shown when **Model source** is **Specific model**. |
-| **State parameter name** | `modelId` | The dashboard state parameter that holds the model ID. Shown when **Model source** is **Dashboard state**. |
-| **Axis** | First axis of the model | The measurement axis the widget opens. Shown when a specific model with axes is selected. |
-| **Sample parameter** | Empty | The dashboard state parameter that holds the timestamp of the recording to open, in milliseconds. Empty, missing, or unknown: the latest recording opens. See [Open a specific recording](#open-a-specific-recording). |
-| **Default view** | Waveform | The view the widget opens with: **Waveform**, **Spectrum**, or **Envelope**. Users can switch views on the dashboard. |
-| **Use dashboard time window** | On from the library, off when shared from Trendz | The widget shows the recordings in the dashboard time window. See [Use the dashboard time window](#use-the-dashboard-time-window). |
-| **Update data in real-time** | Off | Checks for new recordings at a fixed interval. See [Refresh data automatically](#refresh-data-automatically). |
-| **Interval for updating data in real-time** | 1 minute | How often the widget checks for new recordings. You can change it when **Update data in real-time** is on. |
+An alias remembers which entity is selected on the dashboard. The widget takes the alias from its datasource:
 
-The other tabs of the widget editor work as in any ThingsBoard widget. The **Data** tab holds the datasource that
-picks the machine.
+- **The alias has a machine of the model**: The widget shows this machine.
+- **The alias is empty**: The widget asks to select an item.
+- **The alias has another entity**: The widget says that the item is not part of the model.
+- **The widget has no alias**: The widget shows the first scanned machine by name.
 
-### Use the dashboard time window
-
-With **Use dashboard time window** off, the sample navigator shows every recording of the machine, from the first to
-the last. The dashboard time window has no effect.
-
-Turn it on to let the dashboard choose the range. The sample navigator then shows only the recordings in the
-dashboard time window. When a user changes the time window, the widget loads the recordings for the new range.
-
-<Steps>
-1. Open the widget settings and turn on **Use dashboard time window**. Click **Apply**, then click **Save** on the
-   dashboard.
-2. Set the dashboard time window, for example **Realtime - last 7 days**. The sample navigator shows the recordings
-   of the last seven days.
-</Steps>
-
-<Aside type="caution">
-With **Use dashboard time window** on, a time window without recordings leaves the widget empty. Pick a range that
-covers the recordings of the machine.
+<Aside type="note">
+If you shared the model from Trendz with **Entities table** selected, all of this already works. Trendz created the
+table and the alias for you, so you can skip the steps below.
 </Aside>
 
-### Refresh data automatically
+### Set up the alias
 
-Turn on real-time updates to show new recordings as they arrive. The widget checks Trendz at a fixed interval and
-reloads only when the machine has a recording newer than the one it shows.
+Set up the alias yourself when you add the widget from the widgets library.
+
+**Create the alias**
 
 <Steps>
-1. Open the widget settings. In **Real-time update configuration**, turn on **Update data in real-time**.
-2. Set **Interval for updating data in real-time** in minutes, for example **5**. The smallest interval is 1 minute.
-3. Click **Apply**, then click **Save** on the dashboard. The widget now checks for new recordings every five
-   minutes.
+1. Open the dashboard in ThingsBoard, click **Edit mode**, and click **Aliases**.
+2. Click **Add alias**.
+3. Enter the alias name and set **Filter type** to **Entity from dashboard state**. In **Default state entity**,
+   select the machine to show when the dashboard opens. Click **Add**.
+4. Click **Save**.
 </Steps>
-
-## Dynamic model selection
-
-One widget can serve machines of different models. Pumps and conveyor drives, for example, need separate models
-because they run at different speeds and use different bearings. The widget can read the model and the recording from
-the dashboard state, so other widgets choose what it shows.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/widgets/vibration/state-flow.svg',
-    alt: 'Flow: a row click in the Machines table sets entityId and modelId in the dashboard state, a row click in the Recordings table sets sampleTs, and the Vibration analysis widget reads the state and loads Pump 1E at Dec 20, 17:00 from the Pumps vibration model in Trendz',
-    caption: 'Table clicks write to the dashboard state, and the widget reads the machine, model, and recording from it.',
+    src: '/src/assets/images/trendz/widgets/vibration/alias-1-aliases.webp',
+    alt: 'Dashboard in edit mode with a Machines table, the Vibration analysis widget, and the Aliases button in the toolbar highlighted',
+    caption: 'Step 1: Aliases.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/alias-2-add-alias.webp',
+    alt: 'Entity aliases dialog with the Add alias button highlighted',
+    caption: 'Step 2: Add alias.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/alias-3-alias-dialog.webp',
+    alt: 'Add alias dialog with the alias name, the Entity from dashboard state filter type, the default state entity, and the Add button highlighted',
+    caption: 'Step 3: name, filter type, and default machine.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/alias-4-save.webp',
+    alt: 'Entity aliases dialog with the new alias in the list and the Save button highlighted',
+    caption: 'Step 4: Save.',
+  },
+]} />
+
+**Use the alias in the widget**
+
+<Steps>
+1. Stay in edit mode and click **Edit widget** on the Vibration analysis widget.
+2. On the **Data** tab, select your alias in **Entity alias**.
+3. Click **Apply**, close the editor, and click **Save**. The widget shows the default machine.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/alias-5-edit-widget.webp',
+    alt: 'Dashboard in edit mode with the Edit widget button of the Vibration analysis widget highlighted',
+    caption: 'Step 1: Edit widget.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/alias-6-data.webp',
+    alt: 'Data tab of the widget editor with Entity alias highlighted',
+    caption: 'Step 2: Entity alias.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/alias-7-apply.webp',
+    alt: 'Widget editor with the Apply button highlighted',
+    caption: 'Step 3: Apply.',
+  },
+]} />
+
+Now users need a way to select a machine. Add an **On row click** action of the type
+<DocLink product={Products.PE} path='user-guide/actions/#update-current-dashboard-state'>Update current dashboard state</DocLink>
+to an entities table and turn on **Set entity from widget**.
+
+## Widget settings
+
+To open the settings, click **Edit mode** on the dashboard and click **Edit widget** on the Vibration analysis widget.
+The widget editor has five tabs. Most of the time you need only **Appearance**.
+
+- **Data**: Needs only the entity alias, and only if you
+  [filter the widget by a dashboard alias](#filter-by-dashboard-alias). Otherwise, leave it empty.
+- **Appearance**: Holds the settings of the widget in four blocks:
+  - [Data settings](#data-settings): model and dates.
+  - [Display settings](#display-settings): first view.
+  - [Real-time update](#real-time-update): automatic refresh.
+  - [Click actions](#click-actions): clicked recording.
+- **Widget card**, **Actions**, and **Layout**: Work the same as in any ThingsBoard widget. On **Actions**, you can
+  add only buttons in the widget header.
+
+### Data settings
+
+Choose the model and the recordings it shows.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/settings-data.webp',
+    alt: 'Appearance tab with the Data settings block highlighted: Model source, Vibration model, Axis, and Use dashboard time window',
+    caption: 'Data settings.',
+  },
+]} />
+
+- **Model source**: Where the widget takes the model from. **Specific model** always shows the model that you select
+  here. **Dashboard state** shows the model that another widget sends. See [Switch the model](#switch-the-model). The
+  default is **Specific model**.
+- **Vibration model**: The model to show. The field appears when **Model source** is **Specific model**. Empty by
+  default.
+- **State parameter name**: The dashboard state parameter with the model ID. The field appears when **Model source**
+  is **Dashboard state**. The default is `modelId`.
+- **Axis**: The measurement axis to show. The field appears after you select a model. The default is the first axis of
+  the model.
+- **Use dashboard time window**: The widget shows only the recordings from the dashboard time window. When it is off,
+  the widget shows all recordings of the machine. On by default when you add the widget from the library, and off when
+  you share the model from Trendz.
+
+  <ImageGallery images={[
+    {
+      src: '/src/assets/images/trendz/widgets/vibration/time-window-on.webp',
+      alt: 'Appearance tab with Use dashboard time window turned on and highlighted',
+      caption: 'Turn on Use dashboard time window.',
+    },
+    {
+      src: '/src/assets/images/trendz/widgets/vibration/time-window-week.webp',
+      alt: 'Dashboard with the time window set to the last 7 days and the sample navigator with recordings from Dec 17 to Dec 21, both highlighted',
+      caption: 'The dashboard shows the last 7 days, and the sample navigator shows the recordings of these days.',
+    },
+    {
+      src: '/src/assets/images/trendz/widgets/vibration/time-window-yesterday.webp',
+      alt: 'Dashboard with the time window set to Yesterday and the sample navigator with the recordings of Dec 21 only, both highlighted',
+      caption: 'The dashboard shows yesterday, and the widget follows.',
+    },
+  ]} />
+
+### Display settings
+
+Choose what users see first.
+
+- **Default view**: The view that opens with the dashboard: **Waveform**, **Spectrum**, or **Envelope**. Users can
+  still switch to another view. The default is **Waveform**.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/settings-display.webp',
+    alt: 'Appearance tab with the Display settings block highlighted: Default view',
+    caption: 'Display settings.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/default-view-setting.webp',
+    alt: 'Appearance tab with Default view set to Envelope and highlighted',
+    caption: 'Default view set to Envelope.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/default-view-result.webp',
+    alt: 'Dashboard with the Vibration analysis widget opened on the Envelope view, with the Envelope button highlighted',
+    caption: 'The widget opens on the Envelope view.',
+  },
+]} />
+
+### Real-time update
+
+Show new recordings while the dashboard is open. Use it for dashboards that stay open, for example on a wall screen.
+
+- **Update data in real-time**: The widget checks for new recordings at a fixed interval. It loads the data again only
+  when the machine has a newer recording. Off by default.
+- **Interval for updating data in real-time**: How often the widget checks, in minutes. You can change it when
+  the updates are on. The default is 1 minute.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/settings-real-time.webp',
+    alt: 'Appearance tab with the Real-time update block highlighted: Update data in real-time and Interval for updating data in real-time',
+    caption: 'Real-time update.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/real-time-on.webp',
+    alt: 'Appearance tab with Update data in real-time turned on and the interval set to 5 minutes, both highlighted',
+    caption: 'The widget checks for new recordings every 5 minutes.',
+  },
+]} />
+
+### Click actions
+
+Let users open a recording from another widget on the dashboard.
+
+- **Open sample clicked in another widget**: The widget opens the recording that a user clicks in another widget. The
+  field next to the switch is the dashboard state parameter with the time of the recording. Off by default. When you
+  turn it on, the default name is `sampleTs`. For the full setup, see [Open a specific
+  recording](#open-a-specific-recording).
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/settings-click-actions.webp',
+    alt: 'Appearance tab with the Click actions block highlighted: Open sample clicked in another widget and its parameter field',
+    caption: 'Click actions.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/sample-widget-2-switch.webp',
+    alt: 'Appearance tab with Open sample clicked in another widget turned on and the sampleTs parameter name, highlighted',
+    caption: 'The switch is on, and the widget reads the sampleTs parameter.',
+  },
+]} />
+
+## Dynamic model selection
+
+One widget can show machines of different models. For example, pumps and conveyor drives need separate models because
+they run at different speeds and have different bearings. The widget can take the model and the recording from the
+dashboard state, so other widgets choose what it shows.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-state-flow.svg',
+    alt: 'A row click in the Machines table sets entityId and modelId in the dashboard state, a row click in the Recordings table sets sampleTs, and the Vibration analysis widget reads the state and loads that machine and recording from the Pumps vibration model in Trendz',
+    caption: 'Clicks in the tables write to the dashboard state, and the widget reads the machine, the model, and the recording from it.',
   },
 ]} />
 
 ### Switch the model
 
-In this example, a **Machines** table lists conveyor drives and pumps. Each device has a `vibrationModelId` attribute
-with the ID of its vibration model. A row click puts the device and its model ID into the dashboard state.
+A user clicks a machine in a table, and the widget loads the model of this machine.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/demo-model-1.webp',
+    alt: 'Dashboard with a Machines table of conveyor drives and pumps, and the Vibration analysis widget with the message No vibration model selected',
+    caption: 'Before a click, no model is selected.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/demo-model-2.webp',
+    alt: 'Dashboard with the Pump 1E row selected and the spectrum of that pump with its highest peak at 26.4 Hz, both highlighted',
+    caption: 'A click on a pump loads the pump model.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/demo-model-3.webp',
+    alt: 'Dashboard with the Conveyor 4E row selected and the spectrum of that conveyor drive with peaks up to 1,750 Hz, both highlighted',
+    caption: 'A click on a conveyor drive loads the conveyor model.',
+  },
+]} />
+
+**How to set up**
+
+The widget needs an **Entity from dashboard state** alias. If you do not have one,
+[create the alias](#set-up-the-alias) first. The rest of the setup has three parts.
+
+**1. Save the model ID on each machine**
 
 <Steps>
-1. Add an attribute with the model ID to each machine, for example `vibrationModelId`. The model ID is in the URL of
-   the model in Trendz.
-2. Add an entities table with all machines. On its **Data** tab, add `vibrationModelId` as an attribute key. You can
-   hide the column.
-3. On the **Actions** tab of the table, add an **On row click** action of the **Custom action** type with this code:
+1. Open the vibration model in Trendz and copy its ID from the page address.
+2. In ThingsBoard, open the device of the machine. On the **Attributes** tab, select **Server attributes** and click
+   **Add** (+).
+3. Enter `vibrationModelId` in **Key**, paste the model ID as the value, and click **Add**. Do the same for every
+   machine.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-id-1-url.webp',
+    alt: 'Vibration model in Trendz opened in a browser, with the model ID in the page address highlighted',
+    caption: 'Step 1: the model ID in the page address.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-id-2-attributes.webp',
+    alt: 'Attributes tab of a device with the Server attributes scope and the Add button highlighted',
+    caption: 'Step 2: Server attributes and Add.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-id-3-attribute.webp',
+    alt: 'Add attribute dialog with the vibrationModelId key, the model ID as the value, and the Add button highlighted',
+    caption: 'Step 3: the attribute with the model ID.',
+  },
+]} />
+
+**2. Send the model ID from the table**
+
+<Steps>
+1. Open the dashboard, click **Edit mode**, and click **Edit widget** on an entities table with your machines.
+2. On the **Data** tab, add the `vibrationModelId` attribute to **Data keys**. You can hide this column in the
+   settings of the key.
+3. On the **Actions** tab, click **Add action** (+).
+4. Set **Action source** to **On row click**, enter a name, and set **Action** to **Custom action**.
+5. Paste this function and click **Add**. If the widgets are not on the default dashboard state, replace `default`
+   with the ID of their state.
 
    ```js
    var params = {
@@ -271,57 +535,113 @@ with the ID of its vibration model. A row click puts the device and its model ID
    widgetContext.stateController.updateState('default', params);
    ```
 
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/vibration/dynamic-2-action.webp',
-       alt: 'Edit action dialog of the Machines table with the Custom action type and the code that sets entityId, entityName, and modelId highlighted',
-     },
-   ]} />
-
-4. Open the settings of the Vibration analysis widget. On the **Data** tab, use an **Entity from dashboard state**
-   alias as the datasource.
-5. On the **Appearance** tab, set **Model source** to **Dashboard state** and keep **State parameter name** as
-   `modelId`. Click **Apply**, then click **Save** on the dashboard.
-
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/vibration/dynamic-1-settings.webp',
-       alt: 'Appearance tab of the Vibration analysis widget editor with Model source set to Dashboard state and State parameter name set to modelId, highlighted',
-     },
-   ]} />
-
-6. Click a pump in the table, for example **Pump 1E**. The widget loads the **Pumps vibration** model and shows that
-   pump.
-
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/vibration/dynamic-3-result.webp',
-       alt: 'Machine vibration dashboard with the Pump 1E row highlighted in the Machines table and the Vibration analysis widget showing the spectrum of Pump 1E with the 1x peak at 26.4 Hz',
-     },
-   ]} />
+6. Click **Apply** and close the editor.
 </Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-table-1-edit-widget.webp',
+    alt: 'Dashboard in edit mode with the Edit widget button of the Machines table highlighted',
+    caption: 'Step 1: Edit widget.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-table-2-data-key.webp',
+    alt: 'Data tab of the entities table with the vibrationModelId data key highlighted',
+    caption: 'Step 2: the vibrationModelId data key.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-table-3-add-action.webp',
+    alt: 'Actions tab of the widget editor with the Add action button highlighted',
+    caption: 'Step 3: Add action.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-table-4-action-dialog.webp',
+    alt: 'Add action dialog with Action source On row click, a name, and Action Custom action, all highlighted',
+    caption: 'Step 4: Action source, Name, and Action.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-table-5-function.webp',
+    alt: 'Add action dialog with the custom action function and the Add button highlighted',
+    caption: 'Step 5: the function and Add.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-table-6-apply.webp',
+    alt: 'Actions tab with the new action in the list and the Apply button highlighted',
+    caption: 'Step 6: Apply.',
+  },
+]} />
+
+**3. Read the model ID in the widget**
+
+<Steps>
+1. Click **Edit widget** on the Vibration analysis widget.
+2. On the **Data** tab, select the **Entity from dashboard state** alias in **Entity alias**.
+3. On the **Appearance** tab, set **Model source** to **Dashboard state** and keep `modelId` in **State parameter
+   name**.
+4. Click **Apply**, close the editor, and click **Save**.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-widget-1-edit-widget.webp',
+    alt: 'Dashboard in edit mode with the Edit widget button of the Vibration analysis widget highlighted',
+    caption: 'Step 1: Edit widget.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-widget-2-alias.webp',
+    alt: 'Data tab of the Vibration analysis widget with Entity alias highlighted',
+    caption: 'Step 2: Entity alias.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-widget-3-model-source.webp',
+    alt: 'Appearance tab with Model source set to Dashboard state and State parameter name set to modelId, both highlighted',
+    caption: 'Step 3: Model source and State parameter name.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/model-widget-4-apply.webp',
+    alt: 'Widget editor with the Apply button highlighted',
+    caption: 'Step 4: Apply.',
+  },
+]} />
 
 ### Open a specific recording
 
-The widget opens the latest recording by default. Set **Sample parameter** to open the recording whose timestamp is in
-a dashboard state parameter. In this example, a **Recordings** table lists the RMS values that Trendz saves to
-ThingsBoard for the selected machine. A row click opens that recording.
+A user clicks a recording in a table, and the widget opens it.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/demo-sample-1.webp',
+    alt: 'Dashboard with a Recordings table of times and RMS values, and the Vibration analysis widget with the latest recording',
+    caption: 'Before a click, the widget shows the latest recording.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/demo-sample-2.webp',
+    alt: 'Dashboard with the 2026-12-21 08:00 row and the sample navigator with the same recording selected, both highlighted',
+    caption: 'A click on a row opens the recording of Dec 21, 08:00.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/demo-sample-3.webp',
+    alt: 'Dashboard with the 2026-12-20 23:00 row and the sample navigator with the same recording selected, both highlighted',
+    caption: 'A click on another row opens the recording of Dec 20, 23:00.',
+  },
+]} />
+
+**How to set up**
+
+The table shows metrics that Trendz saves in ThingsBoard for each recording. Turn on
+<DocLink product={props.product} path='vibration/monitoring#save-metrics-as-telemetry'>Save metrics as telemetry</DocLink>
+for the model first. The setup has two parts.
+
+**1. Send the time of the recording from the table**
 
 <Steps>
-1. Open the settings of the Vibration analysis widget and set **Sample parameter**, for example `sampleTs`. Click
-   **Apply**.
-
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/vibration/sample-1-settings.webp',
-       alt: 'Appearance tab of the Vibration analysis widget editor with Sample parameter set to sampleTs, highlighted',
-     },
-   ]} />
-
-2. Add a timeseries table for the selected machine with a metric that Trendz saves at each recording, for example
-   `_EVD_vibration_metrics_gRMS`. Trendz writes these keys when **Save metrics as telemetry** is on in the model's monitoring settings. The key starts with `_EVD_`, then the **Telemetry key** of the model and the metric name.
-3. On the **Actions** tab of the table, add an **On row click** action of the **Custom action** type. The code keeps
-   the current state and adds the timestamp of the clicked row:
+1. Open the dashboard, click **Edit mode**, and click **Edit widget** on a time series table.
+2. On the **Data** tab, select the alias of the machine and add a saved metric to **Time series data keys**, for
+   example `_EVD_vibration_metrics_gRMS`. The key is `_EVD_`, then the **Telemetry key** of the model and the metric
+   name.
+3. On the **Actions** tab, click **Add action** (+).
+4. Set **Action source** to **On row click**, enter a name, and set **Action** to **Custom action**.
+5. Paste this function and click **Add**. It keeps the selected machine and adds the time of the clicked row.
 
    ```js
    var params = Object.assign({}, widgetContext.stateController.getStateParams());
@@ -329,16 +649,69 @@ ThingsBoard for the selected machine. A row click opens that recording.
    widgetContext.stateController.updateState('default', params);
    ```
 
-4. Click **Save** on the dashboard. Click a row in the table, for example **2026-12-21 03:00:00**. The widget opens
-   that recording, and the sample navigator moves to it.
-
-   <ImageGallery images={[
-     {
-       src: '/src/assets/images/trendz/widgets/vibration/sample-2-result.webp',
-       alt: 'Machine vibration dashboard with the 2026-12-21 03:00:00 row highlighted in the Recordings table and the sample navigator showing selected Dec 21, 03:00, highlighted',
-     },
-   ]} />
+6. Click **Apply** and close the editor.
 </Steps>
 
-The widget opens the recording only when the machine in the state is the one it shows. If no recording has the
-timestamp, the latest recording opens.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/sample-table-1-edit-widget.webp',
+    alt: 'Dashboard in edit mode with the Edit widget button of the Recordings table highlighted',
+    caption: 'Step 1: Edit widget.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/sample-table-2-data.webp',
+    alt: 'Data tab of the time series table with Entity alias and the saved metric key highlighted',
+    caption: 'Step 2: Entity alias and the saved metric.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/sample-table-3-add-action.webp',
+    alt: 'Actions tab of the time series table with the Add action button highlighted',
+    caption: 'Step 3: Add action.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/sample-table-4-action-dialog.webp',
+    alt: 'Add action dialog with Action source On row click, a name, and Action Custom action, all highlighted',
+    caption: 'Step 4: Action source, Name, and Action.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/sample-table-5-function.webp',
+    alt: 'Add action dialog with the function that sets sampleTs and the Add button highlighted',
+    caption: 'Step 5: the function and Add.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/sample-table-6-apply.webp',
+    alt: 'Actions tab of the time series table with the new action in the list and the Apply button highlighted',
+    caption: 'Step 6: Apply.',
+  },
+]} />
+
+**2. Open the recording in the widget**
+
+<Steps>
+1. Click **Edit widget** on the Vibration analysis widget.
+2. On the **Appearance** tab, turn on **Open sample clicked in another widget** and keep the name `sampleTs`.
+3. Click **Apply**, close the editor, and click **Save**.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/sample-widget-1-edit-widget.webp',
+    alt: 'Dashboard with the Recordings table in edit mode and the Edit widget button of the Vibration analysis widget highlighted',
+    caption: 'Step 1: Edit widget.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/sample-widget-2-switch.webp',
+    alt: 'Appearance tab with Open sample clicked in another widget turned on and the sampleTs parameter name, highlighted',
+    caption: 'Step 2: Open sample clicked in another widget.',
+  },
+  {
+    src: '/src/assets/images/trendz/widgets/vibration/sample-widget-3-apply.webp',
+    alt: 'Widget editor with the Apply button highlighted',
+    caption: 'Step 3: Apply.',
+  },
+]} />
+
+<Aside type="note">
+The widget opens the recording only for the machine it shows. If this machine has no recording with the clicked time,
+the latest recording opens.
+</Aside>

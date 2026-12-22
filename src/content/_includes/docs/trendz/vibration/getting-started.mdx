@@ -1,4 +1,3 @@
-import { Aside } from '@astrojs/starlight/components';
 import DocLink from '@components/DocLink.astro';
 import ImageGallery from '@components/ImageGallery.astro';
 import InstallationCardGrid from '@components/InstallationCardGrid.astro';
@@ -11,13 +10,13 @@ By the end of this guide, you will have this model:
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/overview-hero.webp',
-    alt: 'Overview tab of the Conveyor drives vibration model with monitoring enabled: the verdict of Conveyor 4E, the metric trend, the Monitoring card with scheduled scanning, saved metrics, and alarm rules, and the table of machines with their ISO zones and most likely problems',
+    src: '/src/assets/images/trendz/vibration/overview-tab-health.webp',
+    alt: 'Overview tab of a vibration model: the health index of one conveyor and its chart, the ISO zone and metrics, the Monitoring card, and the table of machines with their health index',
     caption: 'The health of every machine of the profile.',
   },
 ]} />
 
-**Before you start:** you need devices of one profile in ThingsBoard whose sensors send raw vibration samples in the
+**Before you start:** You need devices of one profile in ThingsBoard whose sensors send raw vibration samples in the
 Trendz format. If they do not yet, start with [Prepare your data](#prepare-your-data).
 
 ## Prepare your data
@@ -27,7 +26,7 @@ Trendz format. If they do not yet, start with [Prepare your data](#prepare-your-
 Use a vibration sensor that records the raw signal, not only a summary value like RMS. Many wireless IIoT
 vibration sensors and vibration gateways can do this when set to send the raw time waveform. A sensor that
 reports only RMS, peak, or temperature cannot be analyzed. Mount it on the bearing housing and set it to record a
-**sample** at a fixed interval, for example once an hour: about 3 seconds of acceleration readings, sent to
+**sample** at a fixed interval, like once an hour: about 3 seconds of acceleration readings, sent to
 ThingsBoard as one telemetry value.
 
 Pick a sample rate of at least twice the highest frequency you want to analyze. Bearing faults and envelope
@@ -56,10 +55,10 @@ with a comma between the axes. Every axis must hold the same number of readings.
 0.12 -0.03 0.45 0.11 …, 0.02 -0.07 0.30 0.01 …, 0.20 0.04 -0.12 0.09 …
 ```
 
-If the sensor sends another shape, such as a JSON array or one reading per message, convert it in the device's
-<DocLink product={Products.PE} path='user-guide/rule-engine'>rule chain</DocLink> before it is saved, for example with a
+If the sensor sends another shape, like a JSON array or one reading per message, convert it in the device's
+<DocLink product={Products.PE} path='user-guide/rule-engine'>rule chain</DocLink> before it is saved. A
 <DocLink product={Products.PE} path='reference/rule-engine/nodes/transformation/script'>script transformation node</DocLink>
-that joins the array into one space-separated string.
+can join the array into one space-separated string.
 
 ## Create your first model
 
@@ -74,7 +73,7 @@ Go to **Vibration Models** in the left menu (1) and click **Create model** (2).
     caption: 'Open Vibration Models (1), then click Create model (2).',
   },
   {
-    src: '/src/assets/images/trendz/vibration/getting-started-wizard-open.webp',
+    src: '/src/assets/images/trendz/vibration/getting-started-scope-open.webp',
     alt: 'New vibration model wizard opened on the Scope step, with the steps Scope, Scan settings, Machine details, and Bearings at the top',
     caption: 'The wizard opens on the Scope step.',
   },
@@ -88,22 +87,22 @@ Pick the **Entity type**, **Device** or **Asset**, and the profile of your machi
 - **All items** covers every machine of the profile, including machines added to it later. Use it for a fleet.
 - **Manual selection** covers only the machines you check in the list. Use it to start with a few machines, or to
   leave out the ones without a sensor.
-- **Related to…** covers the machines linked through ThingsBoard relations to items of another profile, for example
+- **Related to…** covers the machines linked through ThingsBoard relations to items of another profile, like
   the conveyors of one production line. Pick that profile, then all of its items or the ones you check.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/getting-started-wizard-profile.webp',
-    alt: 'Scope step of the wizard with the profile list open, listing Compressors, Conveyor drives, Fans, Mixers, Pumps, and Site Energy',
+    src: '/src/assets/images/trendz/vibration/getting-started-scope-profile.webp',
+    alt: 'Scope step of the wizard with the profile list open, listing Building meter, Conveyor drive, and Pump',
     caption: 'Pick the profile.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/getting-started-wizard-items-mode.webp',
+    src: '/src/assets/images/trendz/vibration/getting-started-scope-items.webp',
     alt: 'Items to analyze list open with All items, which includes all 5 items of the profile, Manual selection, and Related to…',
     caption: 'Choose All items, Manual selection, or Related to….',
   },
   {
-    src: '/src/assets/images/trendz/vibration/getting-started-wizard-items-manual.webp',
+    src: '/src/assets/images/trendz/vibration/getting-started-scope-manual.webp',
     alt: 'Manual selection with Conveyor 4A and Conveyor 4E checked in the item list, 2 of 5 selected',
     caption: 'Manual selection: check the machines to analyze.',
   },
@@ -124,19 +123,27 @@ Tell Trendz where the samples are and what they measure:
    <DocLink product={props.product} path='vibration/basics#acceleration-velocity-and-displacement'>Vibration Analysis Basics</DocLink>.
 2. Pick the **Telemetry key** that holds the samples. The list shows the telemetry keys of the profile. The key must
    hold samples in the [Trendz format](#trendz-vibration-data-input-formats).
-3. Check the **Data readiness** panel on the right (1). **Ready** means Trendz found samples it can analyze. The
+3. Leave **Metadata telemetry** at **None**, unless your sensors send details of each sample to a second key. How it
+   works is described in
+   <DocLink product={props.product} path='vibration/interface/properties-tab#vibration-telemetry'>Vibration telemetry</DocLink>.
+4. Check the **Data readiness** panel on the right (1). **Ready** means Trendz found samples it can analyze. The
    panel also shows how many axes and points per sample it read.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/getting-started-wizard-unit.webp',
+    src: '/src/assets/images/trendz/vibration/getting-started-scope-unit.webp',
     alt: 'Signal unit list open with g, mm/s², and in/s²',
     caption: 'Pick the signal unit.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/getting-started-wizard-key.webp',
-    alt: 'Telemetry key list open with the keys stage and vibration of the Conveyor drives profile',
+    src: '/src/assets/images/trendz/vibration/getting-started-scope-key.webp',
+    alt: 'Telemetry key list open with the key vibration',
     caption: 'Pick the telemetry key.',
+  },
+  {
+    src: '/src/assets/images/trendz/vibration/getting-started-scope-metadata.webp',
+    alt: 'Metadata telemetry select highlighted, set to None',
+    caption: 'Metadata telemetry is optional.',
   },
 ]} />
 
@@ -144,7 +151,7 @@ Then click **Next** (2).
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/getting-started-wizard-readiness.webp',
+    src: '/src/assets/images/trendz/vibration/getting-started-scope-readiness.webp',
     alt: 'Scope step with the Data readiness panel marked 1, reading Ready with 5 items, the vibration key, 1 axis, 158 telemetry points, and 33k points per sample, and the Next button marked 2',
     caption: 'Check Data readiness (1), then click Next (2).',
   },
@@ -154,7 +161,7 @@ Then click **Next** (2).
 
 Tell Trendz how fast the sensor records, and how much history the first scan reads.
 
-**Points per second** is the sample rate: how many readings the sensor records each second. Type it in, for example
+**Points per second** is the sample rate: how many readings the sensor records each second. Type it in, like
 **25600**. If it differs between machines, switch **Manual** to **From attribute** and pick the attribute that holds
 it on each machine. Why the sample rate matters is explained in
 <DocLink product={props.product} path='vibration/basics#what-a-sample-is'>Vibration Analysis Basics</DocLink>.
@@ -205,12 +212,9 @@ Click **Next**.
 
 ### Step 5. Add machine details (optional)
 
-<Aside type="tip">
-If you do not know what to set here, click **Next**. You can add machine details later on the
+If you do not know what to set here, click **Next**. The health index works without machine details, and you can add them
+later on the
 <DocLink product={props.product} path='vibration/interface/properties-tab#machine-details'>Properties tab</DocLink>.
-</Aside>
-
-Machine details turn readings into verdicts.
 
 **ISO class** grades velocity RMS into the ISO zones A to D. **Manual** applies one class to every machine,
 **From attribute** reads it per machine. The zones and classes are described in
@@ -225,7 +229,7 @@ Machine details turn readings into verdicts.
 ]} />
 
 **Shaft speed** is the rotation speed in RPM, entered by hand or read from an attribute or a telemetry key. Without
-it, Trendz tracks vibration levels but cannot name shaft or bearing faults. Why the speed matters is described in
+it, Trendz cannot show the frequency bands or mark the bearing fault frequencies. Why the speed matters is described in
 <DocLink product={props.product} path='vibration/basics#rotation-speed-and-orders'>Vibration Analysis Basics</DocLink>.
 
 <ImageGallery images={[
@@ -253,20 +257,18 @@ Once the details are set, click **Next**.
 
 ### Step 6. Add bearings (optional)
 
-<Aside type="tip">
 If you do not know your bearings, click **Create model** without adding one. You can add bearings later on the
 <DocLink product={props.product} path='vibration/interface/properties-tab#bearings'>Properties tab</DocLink>.
-</Aside>
 
-Bearings let Trendz mark their fault frequencies, BPFO, BPFI, BSF, and FTF, on the spectra and name the defect.
-What the four frequencies mean is explained in
+Bearings let Trendz mark their fault frequencies, BPFO, BPFI, BSF, and FTF, on the envelope spectrum, and raise an
+alarm when a bearing defect appears. What the four frequencies mean is explained in
 <DocLink product={props.product} path='vibration/basics#bearing-fault-frequencies-bpfo-bpfi-bsf-ftf-and-envelope-analysis'>Vibration Analysis Basics</DocLink>.
 The fault frequencies turn into hertz only with a shaft speed, so set it in Step 5.
 
 **Add a bearing.**
 
 1. Click **Add bearing**.
-2. A new row, such as **Bearing 1**, appears in the list and opens on the right. A warning icon stays on it until
+2. A new row, like **Bearing 1**, appears in the list and opens on the right. A warning icon stays on it until
    the bearing is complete: hover it to read **Complete this bearing or remove it**.
 3. Enter the bearing as described below.
 
@@ -290,7 +292,7 @@ The fault frequencies turn into hertz only with a shaft speed, so set it in Step
 
 **Enter the bearing.** It applies to every machine of the model:
 
-1. Type a name, for example **Drive end — SKF 6205**.
+1. Type a name, like **Drive end — SKF 6205**.
 2. Under **Defined by**, choose **Fault frequencies** or **Geometry**, and fill in the fields. Both are described
    in the table below.
 3. Check **Resolved at … RPM** below the fields: it shows each fault frequency in hertz at the shaft speed.
@@ -323,7 +325,7 @@ The fault frequencies turn into hertz only with a shaft speed, so set it in Step
   },
 ]} />
 
-For more bearing settings, such as reading a different bearing for each machine from an attribute, see
+For more bearing settings, like reading a different bearing for each machine from an attribute, see
 <DocLink product={props.product} path='vibration/interface/properties-tab#bearings'>Properties Tab</DocLink>.
 
 Once the bearings are set, click **Create model**. Trendz starts the first scan.
@@ -339,13 +341,18 @@ Once the bearings are set, click **Create model**. Trendz starts the first scan.
 ### Step 7. See the results
 
 The model opens on the **Overview** tab, and results appear as the scan runs. Select a machine in the table to see
-its health and how it changes over time. The tab is described in
-<DocLink product={props.product} path='vibration/interface/overview-tab'>Overview Tab</DocLink>.
+its **health index**: one number that says how far the machine is from its own baseline. Below 2 is normal, from 2 the
+machine needs watching, and from 3.5 you should find the cause.
+
+By default, the baseline is the first 20% of the scanned history. If the machine was already damaged at that time, pick
+another period, as described in
+<DocLink product={props.product} path='vibration/interface/overview-tab#baseline'>Baseline</DocLink>. The rest of the tab
+is described in <DocLink product={props.product} path='vibration/interface/overview-tab'>Overview Tab</DocLink>.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/getting-started-results.webp',
-    alt: 'Overview tab of the new Pumps vibration model with Pump Unit 1C selected: ISO zone D, looseness as the shaft problem, and the metric trend, with monitoring off and every machine scanned minutes ago',
+    src: '/src/assets/images/trendz/vibration/overview-tab-first-results.webp',
+    alt: 'Overview tab of a new vibration model: health index 5.43 with the Alarm label, ISO zone C, and the health index chart, with monitoring off and every machine scanned a few seconds ago',
     caption: 'The first results of a new model, with monitoring still off.',
   },
 ]} />
@@ -355,23 +362,23 @@ its health and how it changes over time. The tab is described in
 A new model scans once. To scan new samples as they arrive, click **Configure** on the
 <DocLink product={props.product} path='vibration/interface/overview-tab#monitoring-card'>Monitoring card</DocLink> of the **Overview** tab:
 
-1. Switch **Scheduled scanning** on and choose how often, for example every 6 hours.
+1. Switch **Scheduled scanning** on and choose how often, like every 6 hours.
 2. Click **Save changes**.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/vibration/getting-started-configure.webp',
-    alt: 'Overview tab of the Pumps vibration model with the Configure button of the Monitoring card highlighted',
+    src: '/src/assets/images/trendz/vibration/getting-started-open-configure.webp',
+    alt: 'Overview tab of a vibration model with the Configure button of the Monitoring card highlighted',
     caption: 'Click Configure.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/getting-started-monitoring-off.webp',
-    alt: 'Monitoring configuration dialog of the Pumps vibration model with the Scheduled scanning card highlighted and switched off',
+    src: '/src/assets/images/trendz/vibration/getting-started-config-off.webp',
+    alt: 'Monitoring configuration dialog of a new model with all three switches off',
     caption: 'Scheduled scanning is off on a new model.',
   },
   {
-    src: '/src/assets/images/trendz/vibration/getting-started-monitoring-schedule.webp',
-    alt: 'Monitoring configuration with Scheduled scanning switched on, running every 6 hours for all items in the profile, and the Save changes button highlighted',
+    src: '/src/assets/images/trendz/vibration/getting-started-config-schedule.webp',
+    alt: 'Monitoring configuration with the Scheduled scanning switch highlighted and on, running every 6 hours for all items in the profile',
     caption: 'Switch it on, then click Save changes.',
   },
 ]} />
@@ -386,7 +393,7 @@ That's it: the model now keeps its results current on its own.
   {
     path: 'vibration/interface/overview-tab',
     title: 'Overview Tab',
-    description: 'The verdict for each machine: ISO zone, shaft problem, and bearing defect.',
+    description: 'The health of each machine: its health index, ISO zone, and latest readings.',
     icon: '/src/assets/images/trendz/vibration/icon-gauge.svg',
     accent: '#d97706',
     hero: true,
@@ -431,7 +438,7 @@ That's it: the model now keeps its results current on its own.
   {
     path: 'vibration/basics',
     title: 'Vibration Analysis Basics',
-    description: 'Samples, metrics, spectra, and the fault signatures Trendz looks for.',
+    description: 'Samples, metrics, the health index, spectra, and what faults look like in them.',
     icon: '/src/assets/images/trendz/vibration/icon-book.svg',
     accent: '#10b981',
     hero: true,

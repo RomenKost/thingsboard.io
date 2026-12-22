@@ -3,7 +3,7 @@ import DocLink from '@components/DocLink.astro';
 import ImageGallery from '@components/ImageGallery.astro';
 
 **Vibration analysis** is the measurement of how a machine vibrates and the interpretation of that signal to
-find developing faults, such as unbalance, misalignment, looseness, and bearing damage, weeks before they cause
+find developing faults, like unbalance, misalignment, looseness, or bearing damage, weeks before they cause
 a failure. It is the most widely used technique in predictive maintenance for rotating machines: pumps, fans,
 motors, compressors, and gearboxes.
 
@@ -24,7 +24,8 @@ vertical, horizontal, and axial, along the shaft.
 Vibration telemetry differs from temperature or pressure in one important way: speed. A bearing fault can excite
 the housing thousands of times per second, so a single reading per minute carries no information about it.
 The sensor therefore records a short burst, comparable to a short audio recording of the machine, and the whole
-burst is stored as one telemetry value. Trendz calls this a **sample**. A sample contains thousands of points, and
+burst is stored as one telemetry value. Trendz calls this a **sample**, and in a few places a **capture**. A sample
+contains thousands of points, and
 the **sample rate**, the number of points recorded per second, determines the highest frequency that can be
 analyzed: half the sample rate.
 
@@ -94,9 +95,9 @@ more than a small rigidly mounted one:
 
 A Class II pump reading 3.1 mm/s is in zone C, while the same reading on a Class III compressor is still zone B.
 Once the class is set in <DocLink product={props.product} path='vibration/interface/properties-tab#machine-details'>Machine details</DocLink>, every machine in the model receives a zone letter alongside its readings, and
-the zone boundaries appear as reference lines on the velocity RMS trend.
+you can raise an alarm when a machine reaches a zone.
 
-ISO 10816-1 has been withdrawn and replaced by [ISO 20816-1](https://www.iso.org/standard/63180.html), which
+ISO 10816-1 has been withdrawn and replaced by <a href="https://www.iso.org/standard/63180.html" target="_blank" rel="noopener noreferrer">ISO 20816-1</a>, which
 combines it with the shaft vibration standard ISO 7919-1 and keeps the A to D zone scheme. The class limits in
 the table above come from ISO 10816-1. They are still the values most vibration sensors, handbooks, and
 analysts quote, which is why Trendz uses them.
@@ -106,8 +107,56 @@ analysts quote, which is why Trendz uses them.
   following sections cover the analysis that identifies the cause.
 </Aside>
 
-**See it in Trendz:** the metrics and their factors are shown on the
-<DocLink product={props.product} path='vibration/interface/overview-tab#vibration-level-view'>Overview tab</DocLink>, and they can
+**See it in Trendz:** the metrics, their factors, and the ISO zone are shown on the
+<DocLink product={props.product} path='vibration/interface/overview-tab#latest-readings'>Overview tab</DocLink>.
+
+### Health index
+
+The four metrics and the ISO zone describe how strong the vibration is. The **health index** answers a different
+question: is this machine still vibrating the way it did when it was healthy? It is one number per sample, and it
+grows with the distance from the machine's own **baseline**.
+
+Trendz compares three things with the baseline: how strong the vibration is, how sharp its peaks are, and which
+frequencies it is made of. The more of this changes, the higher the index, and the direction does not matter: a
+machine that became much quieter also stands out, because that can mean a loose sensor or a broken belt. One reading
+that drifts alone usually stays below the watch level.
+
+| Health index | Level | What it means |
+|--------------|-------|---------------|
+| Below 2 | **Normal** | The usual scatter between samples. A healthy machine stays around 1 or lower |
+| 2 to 3.5 | **Watch** | A clear change. Check the machine more often |
+| 3.5 or higher | **Alarm** | The vibration is far from the baseline. Find the cause |
+
+The levels are the same for every machine, because each machine is measured against itself. You do not need an ISO
+class or a shaft speed to use them.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/vibration/overview-tab-health-chart.webp',
+    alt: 'Health index chart of one machine: the shaded baseline on the left, the index close to 1 for two days, then a rise above the watch line at 2 and the alarm line at 3.5',
+    caption: 'The health index of one machine: normal for two days, then above the watch and alarm levels.',
+  },
+]} />
+
+**The baseline.** The baseline is the period that counts as normal. By default it is the first 20% of the history
+Trendz stored for the machine. It is set once and does not move when new samples arrive, so a slow change stays
+visible. Change it in these cases:
+
+- The machine was already damaged, being repaired, or being installed when the history began.
+- The machine was repaired, or a part was replaced, and its normal is different now.
+- The machine runs at a new load or speed from now on.
+
+Pick a period when the machine worked normally, with samples from all its usual loads and speeds. After the change,
+Trendz scores the whole history again. How to change it is described in
+<DocLink product={props.product} path='vibration/interface/overview-tab#baseline'>Overview Tab</DocLink>.
+
+**What the index does not tell you.** The health index says that the machine changed, not which part is failing. A
+new load or another speed can raise it too. To find the cause, open the sample in the
+<DocLink product={props.product} path='vibration/interface/analyzer-tab'>Analyzer tab</DocLink> and look at its
+spectrum.
+
+**See it in Trendz:** the health index of every machine is on the
+<DocLink product={props.product} path='vibration/interface/overview-tab#item-card'>Overview tab</DocLink>, and it can
 drive alarms as described in <DocLink product={props.product} path='vibration/monitoring#alarm-rules'>Monitoring and alarms</DocLink>.
 
 ## Time waveform and FFT spectrum
@@ -207,8 +256,9 @@ peak between whole orders originates from a component with its own rotation rate
 ]} />
 
 Trendz needs the shaft speed to apply this: as a fixed value, a device attribute, or a telemetry key for machines
-that change speed. With the speed known, it converts orders to Hz, labels the peaks, and enables fault diagnosis.
-Without it, Trendz still tracks levels but cannot attribute what it sees.
+that change speed. With the speed known, it converts orders to Hz, labels the peaks, and splits the spectrum into
+frequency bands. Without it, Trendz still tracks the metrics and the health index, but cannot tell which part of the
+machine a peak belongs to.
 
 **See it in Trendz:** the speed is set under
 <DocLink product={props.product} path='vibration/interface/properties-tab#machine-details'>Machine details</DocLink>. The
@@ -272,12 +322,10 @@ non-synchronous band suggests a bearing or gear problem and calls for the bearin
 next section. Band trending is reliable because it does not depend on finding individual peaks, and it works
 even when the spectrum is noisy.
 
-
-**See it in Trendz:** Trendz computes the five band levels for every sample, compares each with the machine's own
-median, and turns the pattern of growth into a score per fault family, reported as **Probable** or **Not seen**.
-The scores are on the <DocLink product={props.product} path='vibration/interface/overview-tab#shaft-fault-scores'>Overview tab</DocLink>,
-and the <DocLink product={props.product} path='vibration/interface/overview-tab#shaft-faults-view'>Shaft faults view</DocLink>
-shows the trend of each band.
+**See it in Trendz:** Trendz computes the five band levels for every sample and compares each with the machine's own
+median. The <DocLink product={props.product} path='vibration/interface/monitoring-tab#series-tiles'>Monitoring tab</DocLink>
+shows the trend of each band, and an alarm rule can watch any of them. Trendz does not name the shaft fault for you:
+compare the bands that grew with the table above.
 
 ## Bearing fault frequencies (BPFO, BPFI, BSF, FTF) and envelope analysis
 
@@ -322,19 +370,18 @@ this method to every sample.
   },
 ]} />
 
-Trendz marks BPFO, BPFI, BSF, and FTF on the envelope spectrum for every configured bearing, scores how closely
-the peaks match, and names the damaged part. Because it tracks each fault frequency over time, it also reports
-when a peak first appeared and how fast it is growing.
+Trendz marks BPFO, BPFI, BSF, and FTF on the envelope spectrum for every configured bearing. A **Bearing defect**
+alarm rule checks every new sample for these peaks, and can also react to how much a peak has grown.
 
 <Aside type="note">
-  A bearing verdict is a strong indication, not a certainty. Trendz reports it as **Probable** and presents the
-  evidence, so you can open the sample and review the spectrum yourself.
+  A detected bearing defect is a strong indication, not a certainty. Open the sample and look at the spectrum
+  yourself before you plan the repair.
 </Aside>
 
 **See it in Trendz:** the
 <DocLink product={props.product} path='vibration/interface/analyzer-tab#envelope-view'>Envelope view</DocLink> of the
-Analyzer shows the envelope spectrum with the fault frequencies marked, the
-<DocLink product={props.product} path='vibration/interface/overview-tab#bearing-faults-view'>Bearing faults view</DocLink> of
-the Overview tracks them over time, and a
+Analyzer shows the envelope spectrum with the fault frequencies marked, its
+<DocLink product={props.product} path='vibration/interface/analyzer-tab#frequency-history-1'>Frequency history</DocLink>
+shows how one of them grew over time, and a
 <DocLink product={props.product} path='vibration/monitoring#step-2-choose-what-the-rule-watches'>Bearing defect alarm rule</DocLink>
 raises a ThingsBoard alarm when one is detected.

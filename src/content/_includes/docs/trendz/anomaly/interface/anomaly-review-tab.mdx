@@ -1,0 +1,151 @@
+import DocLink from '@components/DocLink.astro';
+import ImageGallery from '@components/ImageGallery.astro';
+import InstallationCardGrid from '@components/InstallationCardGrid.astro';
+
+The **Anomaly Review** tab shows one anomaly in detail: what the telemetry looked like, how strong the anomaly is, and
+why the model marked it. Use it to decide whether the anomaly is a real problem.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/review-anomaly.webp',
+    alt: 'Anomaly Review tab with an energy anomaly of a building from May 17 to May 19: the peak score of 1057, the shaded time on the chart, the reason Spike, and the table of anomalies',
+    caption: 'An energy spike in one of the buildings.',
+  },
+]} />
+
+## Layout
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/review-layout.webp',
+    alt: 'Anomaly Review tab with four numbered areas: the anomaly card, the chart, the Why it is anomalous card, and the Anomaly Score Table',
+    caption: 'The Anomaly Review tab: the anomaly (1), the chart (2), the reasons (3), and the table (4).',
+  },
+]} />
+
+| # | Area | Contents |
+|---|------|----------|
+| **1** | **[Anomaly card](#anomaly-card)** | The item, the time, and the score of the selected anomaly |
+| **2** | **[Chart](#chart)** | The telemetry around the anomaly, and the score |
+| **3** | **[Why it is anomalous](#why-it-is-anomalous)** | The fields behind the anomaly, and how they changed |
+| **4** | **[Anomaly Score Table](#anomaly-score-table)** | All anomalies of the model |
+
+## Components
+
+### Anomaly card
+
+- **Peak score**: The highest score of the anomaly. Next to it you see how many times it is over the threshold, like
+  ×5.3.
+- **Duration**: How long the anomaly lasted.
+- **Modes of the episode**: The
+  <DocLink product={props.product} path='anomaly/how-it-works#clusters-normal-and-rare-behavior'>clusters</DocLink> that
+  the item went through during the anomaly. Click one to see where else this behavior happened.
+- **Explore all clusters**: Opens all these clusters on the
+  <DocLink product={props.product} path='anomaly/interface/clusters-tab'>Clusters tab</DocLink>.
+- **Alarm severity**: The severity of the ThingsBoard alarm, if the anomaly raised one.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/clusters-of-anomaly.webp',
+    alt: 'Clusters tab opened with Explore all clusters: all clusters of one anomaly are selected on the chart, in the table, and on the map',
+    caption: 'Explore all clusters: every cluster of the anomaly on the Clusters tab.',
+  },
+]} />
+
+### Chart
+
+The lines are the telemetry of the item, and the shaded area is the anomaly. You also see the time before and after it,
+so you can compare it with the usual behavior.
+
+The strip below the lines is the anomaly score. It is counted in thresholds: ×2 means twice the threshold. The dashed
+line is the threshold itself. Hover over the chart to see the values, and drag the slider at the bottom to zoom.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/review-score-tooltip.webp',
+    alt: 'Chart of an anomaly with a tooltip that shows the energy and the score at one moment, above the score strip with the dashed threshold line',
+    caption: 'The value and the score at one moment.',
+  },
+]} />
+
+### Why it is anomalous
+
+One card for each field that caused the anomaly, with the strongest first. A card shows the kind of change, the value
+during the anomaly next to the usual value, and the share of the score that comes from this field.
+
+Start your check with the first card. If a pump has an anomaly and 80% of the score comes from the pressure, look at the
+pressure first. **Stuck** often points to a broken sensor, not to a broken machine.
+
+All kinds of change are explained in
+<DocLink product={props.product} path='anomaly/how-it-works#why-it-is-anomalous'>Why it is anomalous</DocLink>.
+
+### Anomaly Score Table
+
+All anomalies of the model. Click a row to see it in the cards and on the chart above.
+
+| Column | Description |
+|--------|-------------|
+| **Item** | The device or asset |
+| **Start**, **End**, **Duration** | When the anomaly happened, and how long it lasted |
+| **Peak score** | The highest score, and how many times it is over the threshold. The label **weak** marks anomalies below two thresholds |
+| **Own mode** | The cluster at the peak of the anomaly, and whether it is normal or rare |
+| **Main reason** | The field and the kind of change with the largest share of the score |
+| **Impact** | The score and the duration together |
+| **Alarm Severity** | The severity of the ThingsBoard alarm, if there is one |
+
+The filters above the table show only the anomalies you need:
+
+- **Any level**: Anomalies with a score that reaches an
+  <DocLink product={props.product} path='anomaly/monitoring#generate-alarms'>alarm level</DocLink>: **Warning**,
+  **Minor**, **Major**, or **Critical**. It works even when alarms are off.
+- **All time**: Anomalies of the last 24 hours, 7 days, 30 days, or of the whole history.
+- **All own modes**: Anomalies of the clusters you select.
+- **Peak ≥**: Anomalies with this peak score or a higher one. Enter it as a number of thresholds or in points.
+- **All items**: Anomalies of the devices or assets you select.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/review-filters.webp',
+    alt: 'Anomaly Score Table with the filters highlighted and Peak set to 3 thresholds, which leaves three anomalies',
+    caption: 'Only the anomalies that are three times over the threshold.',
+  },
+]} />
+
+**What to do with an anomaly**
+
+- **It is a real problem**: Check the field from the first reason card. To hear about the next one on time, turn on
+  <DocLink product={props.product} path='anomaly/monitoring#generate-alarms'>alarms</DocLink>.
+- **It is normal for you**: Open its clusters and
+  <DocLink product={props.product} path='anomaly/interface/clusters-tab#mark-a-cluster-as-normal-or-anomalous'>mark them
+  as normal</DocLink>.
+- **There are too many weak anomalies**: Choose a stricter
+  <DocLink product={props.product} path='anomaly/interface/properties-tab#detection'>Sensitivity</DocLink>.
+
+## Explore other tabs
+
+<InstallationCardGrid product={props.product} items={[
+  {
+    path: 'anomaly/interface/result-tab',
+    title: 'Result Tab',
+    description: 'All anomalies of the model at a glance, by day and by item.',
+    icon: '/src/assets/images/trendz/vibration/icon-gauge.svg',
+    accent: '#d97706',
+    hero: true,
+  },
+  {
+    path: 'anomaly/interface/clusters-tab',
+    title: 'Clusters Tab',
+    description: 'The normal and rare behavior the model learned, and how to correct it.',
+    icon: '/src/assets/images/trendz/vibration/icon-spectrum.svg',
+    accent: '#2A7DEC',
+    hero: true,
+  },
+  {
+    path: 'anomaly/interface/training-report-tab',
+    title: 'Training Report Tab',
+    description: 'How the model was trained, which faults it finds, and how often it is wrong.',
+    icon: '/src/assets/images/trendz/vibration/icon-book.svg',
+    accent: '#7c3aed',
+    hero: true,
+  },
+]} />
