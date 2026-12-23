@@ -147,7 +147,8 @@ The three buttons in the top right corner of the model page work on every tab.
 
 ### Scan Recent Data
 
-Use it to check the last hours now, or to look for anomalies in older data.
+Use it to check the last hours now, or to look for anomalies in older data. Choose the date range and the devices, then
+click **Run**.
 
 <ImageGallery images={[
   {
@@ -157,7 +158,7 @@ Use it to check the last hours now, or to look for anomalies in older data.
   },
 ]} />
 
-For the steps, see <DocLink product={props.product} path='anomaly/monitoring#manual-scan'>Manual scan</DocLink>.
+This scan replaces the anomalies of the period. It does not save scores to ThingsBoard and does not raise alarms.
 
 ### Share to dashboard
 
@@ -236,8 +237,8 @@ data.
 - **Settings changed**: The results belong to the old settings.
 - **Anomaly engine updated**: The new version of Trendz detects anomalies more accurately, and the model must learn again.
 
-The training deletes the old anomalies and finds them again with the new model. To learn what happens to scans and
-alarms, see <DocLink product={props.product} path='anomaly/monitoring#after-retraining'>After retraining</DocLink>.
+The training deletes the old anomalies and finds them again with the new model. If you changed the
+settings, <DocLink product={props.product} path='anomaly/monitoring#set-up-monitoring'>turn on monitoring</DocLink> again after it.
 
 ## Where to go next
 

@@ -108,11 +108,6 @@ The lower part lists every anomaly of the model.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-levels-1-filter.webp',
-    alt: 'Anomaly Score Table with the level filter open and highlighted: Any level, Warning and above, Minor and above, Major and above, and Critical',
-    caption: 'Any level.',
-  },
-  {
     src: '/src/assets/images/trendz/anomaly/review-filter-time.webp',
     alt: 'Anomaly Score Table with the time filter open and highlighted: All time, Last 24 hours, Last 7 days, and Last 30 days',
     caption: 'All time.',
@@ -134,8 +129,6 @@ The lower part lists every anomaly of the model.
   },
 ]} />
 
-- **Any level**: Anomalies that reach an alarm level. It works even when alarms are off, so you can use it to
-  <DocLink product={props.product} path='anomaly/monitoring#how-to-choose-the-alarm-levels'>choose the alarm levels</DocLink>.
 - **All time**: Anomalies of the last 24 hours, 7 days, or 30 days.
 - **All own modes**: Anomalies of the clusters you select.
 - **Peak ≥**: Anomalies with this score or a higher one, in thresholds or in points.
