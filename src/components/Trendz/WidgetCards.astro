@@ -1,0 +1,74 @@
+---
+// WidgetCards.astro
+// Cards of the Trendz widgets for ThingsBoard dashboards, with a picture and one sentence each.
+//
+// Usage:
+//   <WidgetCards />
+//   <WidgetCards exclude={['anomaly', 'chat-assistant']} columns={2} />
+
+import RuleNodeCardGrid, { type CardItem } from '@components/RuleNodeCardGrid.astro';
+
+type WidgetId = 'telemetry-explorer' | 'anomaly' | 'prediction' | 'view' | 'vibration' | 'chat-assistant';
+
+interface Props {
+	/** Widgets to leave out, like the one the page describes. */
+	exclude?: WidgetId[];
+	/** Desktop column count, as in RuleNodeCardGrid. */
+	columns?: 2 | 3;
+}
+
+const { exclude = [], columns } = Astro.props;
+
+const widgets: (CardItem & { id: WidgetId })[] = [
+	{
+		id: 'telemetry-explorer',
+		href: '/docs/trendz/widgets/telemetry-explorer/',
+		title: 'Telemetry explorer',
+		description: 'Pick any telemetry of a device or asset, see it on charts right away, and compare two time periods. No view to build first.',
+		image: '/src/assets/images/trendz/widgets/overview/card-telemetry-explorer.webp',
+		alt: 'List of telemetry keys with three keys selected and a chart for each of them',
+	},
+	{
+		id: 'anomaly',
+		href: '/docs/trendz/widgets/anomaly/',
+		title: 'Anomaly detection',
+		description: 'Show what an anomaly model found: key metrics, an activity heatmap, the top anomalies, and a chart of each one.',
+		image: '/src/assets/images/trendz/widgets/overview/card-anomaly.webp',
+		alt: 'Line chart with a spike and a drop marked as anomalies and the anomaly score below them',
+	},
+	{
+		id: 'prediction',
+		href: '/docs/trendz/widgets/prediction/',
+		title: 'Prediction analysis',
+		description: 'Show what a prediction model expects next, as a chart or as an information card for one device or asset.',
+		image: '/src/assets/images/trendz/widgets/overview/card-prediction.webp',
+		alt: 'Line chart that continues as a dashed forecast and reaches a limit line',
+	},
+	{
+		id: 'view',
+		href: '/docs/trendz/widgets/view/',
+		title: 'Analytics view',
+		description: 'Show a saved Trendz view, such as a chart, table, or heatmap, and filter it by the entity selected on the dashboard.',
+		image: '/src/assets/images/trendz/widgets/overview/card-view.webp',
+		alt: 'Bar chart with a time range and a filter above it',
+	},
+	{
+		id: 'vibration',
+		href: '/docs/trendz/widgets/vibration/',
+		title: 'Vibration analysis',
+		description: 'Open the vibration recordings of a machine and find the frequencies that point to a fault, such as a worn bearing.',
+		image: '/src/assets/images/trendz/widgets/overview/card-vibration.webp',
+		alt: 'Vibration spectrum with a bearing fault frequency and its two harmonics marked',
+	},
+	{
+		id: 'chat-assistant',
+		href: '/docs/trendz/widgets/chat-assistant/',
+		title: 'Chat assistant',
+		description: 'Ask a question about your data in plain words and get the answer as a chart or a table.',
+		image: '/src/assets/images/trendz/widgets/overview/card-chat-assistant.webp',
+		alt: 'Chat messages next to a bar chart built as the answer',
+	},
+];
+---
+
+<RuleNodeCardGrid items={widgets.filter(({ id }) => !exclude.includes(id))} columns={columns} />

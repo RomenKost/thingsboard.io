@@ -1,5 +1,7 @@
 import ImageGallery from '@components/ImageGallery.astro';
 import DocLink from '@components/DocLink.astro';
+import InstallationCardGrid from '@components/InstallationCardGrid.astro';
+import WidgetCards from '@components/Trendz/WidgetCards.astro';
 import { Steps, Aside } from '@astrojs/starlight/components';
 
 With the **Chat assistant** widget, users ask questions about their data right on a ThingsBoard dashboard. They write
@@ -327,3 +329,38 @@ Set where the chat gets its answers and which data it can use.
 A new widget works with an empty **Analytics server custom URL**. If you change any setting of the widget, fill it in too.
 Otherwise, the chat does not work correctly.
 </Aside>
+
+## Where to go next
+
+### Explore other widgets
+
+<WidgetCards exclude={['chat-assistant', 'vibration']} columns={2} />
+
+### More about AI in Trendz
+
+<InstallationCardGrid product={props.product} items={[
+  {
+    path: 'ai-assistance-overview#chat-page',
+    title: 'Chat page',
+    description: 'The same assistant inside Trendz, where you can save an answer as a view.',
+    icon: '/src/assets/images/trendz/widgets/icons/icon-chat.svg',
+    accent: '#10b981',
+    hero: true,
+  },
+  {
+    path: 'ai-widget-summary',
+    title: 'AI widget summary',
+    description: 'Add a button to a widget that explains its data in plain words.',
+    icon: '/src/assets/images/trendz/widgets/icons/icon-summary.svg',
+    accent: '#2A7DEC',
+    hero: true,
+  },
+  {
+    path: 'ai-assistance-prompts',
+    title: 'Prompts',
+    description: 'Write your own instructions for AI summaries and use them again.',
+    icon: '/src/assets/images/trendz/widgets/icons/icon-prompt.svg',
+    accent: '#d97706',
+    hero: true,
+  },
+]} />

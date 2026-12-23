@@ -1,5 +1,7 @@
 import ImageGallery from '@components/ImageGallery.astro';
 import DocLink from '@components/DocLink.astro';
+import InstallationCardGrid from '@components/InstallationCardGrid.astro';
+import WidgetCards from '@components/Trendz/WidgetCards.astro';
 import { Products } from '@models/site.models';
 import { Steps, Aside } from '@astrojs/starlight/components';
 import Tabs from '@components/Tabs.astro';
@@ -816,5 +818,40 @@ the first click.
     src: '/src/assets/images/trendz/widgets/view/related-12-apply.webp',
     alt: 'Actions tab with the new action in the list and the Apply button highlighted',
     caption: 'Step 5: Apply.',
+  },
+]} />
+
+## Where to go next
+
+### Explore other widgets
+
+<WidgetCards exclude={['view', 'chat-assistant']} columns={2} />
+
+### More about views
+
+<InstallationCardGrid product={props.product} items={[
+  {
+    path: 'visualizations-overview',
+    title: 'Visualizations overview',
+    description: 'All view types, like line charts and heatmaps, and how to create a view.',
+    icon: '/src/assets/images/trendz/vibration/icon-dashboard.svg',
+    accent: '#10b981',
+    hero: true,
+  },
+  {
+    path: 'calculations/overview',
+    title: 'Calculated fields',
+    description: 'Apply your own formula to telemetry and show the result in a view.',
+    icon: '/src/assets/images/trendz/widgets/icons/icon-formula.svg',
+    accent: '#2A7DEC',
+    hero: true,
+  },
+  {
+    path: 'states',
+    title: 'States',
+    description: 'Split readings into states, like low and high load, and see the time spent in each.',
+    icon: '/src/assets/images/trendz/widgets/icons/icon-states.svg',
+    accent: '#d97706',
+    hero: true,
   },
 ]} />

@@ -1,0 +1,37 @@
+import InstallationCardGrid from '@components/InstallationCardGrid.astro';
+import WidgetCards from '@components/Trendz/WidgetCards.astro';
+
+## Where to go next
+
+### Explore other widgets
+
+<WidgetCards exclude={['telemetry-explorer', 'chat-assistant']} columns={2} />
+
+### More about telemetry in Trendz
+
+<InstallationCardGrid product={props.product} items={[
+  {
+    path: 'metric/overview',
+    title: 'Metric Explorer',
+    description: 'Check the statistics and time patterns of any telemetry in Trendz.',
+    icon: '/src/assets/images/trendz/widgets/icons/icon-explore.svg',
+    accent: '#10b981',
+    hero: true,
+  },
+  {
+    path: 'metric/generate-new-metric',
+    title: 'Generate new metrics',
+    description: 'Create a new metric from the telemetry you already have.',
+    icon: '/src/assets/images/trendz/widgets/icons/icon-new-metric.svg',
+    accent: '#2A7DEC',
+    hero: true,
+  },
+  {
+    path: 'telemetry-aggregation',
+    title: 'Telemetry aggregation',
+    description: 'How Trendz turns raw telemetry into averages, sums, and other values.',
+    icon: '/src/assets/images/trendz/widgets/icons/icon-aggregation.svg',
+    accent: '#d97706',
+    hero: true,
+  },
+]} />

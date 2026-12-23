@@ -1,5 +1,7 @@
 import ImageGallery from '@components/ImageGallery.astro';
 import DocLink from '@components/DocLink.astro';
+import InstallationCardGrid from '@components/InstallationCardGrid.astro';
+import WidgetCards from '@components/Trendz/WidgetCards.astro';
 import { Products } from '@models/site.models';
 import { Steps, Aside } from '@astrojs/starlight/components';
 import Tabs from '@components/Tabs.astro';
@@ -660,3 +662,38 @@ Everything is on by default.
 The channel name is the field next to the switch. Change it only to keep two groups of widgets separate on one dashboard.
 For example, use `classrooms-day` in one group and `offices-day` in the other.
 </Aside>
+
+## Where to go next
+
+### Explore other widgets
+
+<WidgetCards exclude={['anomaly', 'chat-assistant']} columns={2} />
+
+### More about anomaly detection
+
+<InstallationCardGrid product={props.product} items={[
+  {
+    path: 'anomaly/how-it-works',
+    title: 'How it works',
+    description: 'Windows, clusters, scores, and thresholds, explained on one example.',
+    icon: '/src/assets/images/trendz/vibration/icon-book.svg',
+    accent: '#10b981',
+    hero: true,
+  },
+  {
+    path: 'anomaly/getting-started',
+    title: 'Build your first model',
+    description: 'Pick what to detect, build the model, and read the first anomalies.',
+    icon: '/src/assets/images/trendz/vibration/icon-flag.svg',
+    accent: '#2A7DEC',
+    hero: true,
+  },
+  {
+    path: 'anomaly/monitoring',
+    title: 'Monitoring & alarms',
+    description: 'Scan new data on a schedule, save the scores to ThingsBoard, and raise alarms.',
+    icon: '/src/assets/images/trendz/vibration/icon-clock.svg',
+    accent: '#d97706',
+    hero: true,
+  },
+]} />

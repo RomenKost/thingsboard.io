@@ -1,5 +1,7 @@
 import ImageGallery from '@components/ImageGallery.astro';
 import DocLink from '@components/DocLink.astro';
+import InstallationCardGrid from '@components/InstallationCardGrid.astro';
+import WidgetCards from '@components/Trendz/WidgetCards.astro';
 import { Products } from '@models/site.models';
 import { Steps, Aside } from '@astrojs/starlight/components';
 import Tabs from '@components/Tabs.astro';
@@ -610,3 +612,38 @@ Load the prediction again at a fixed interval. Use it for dashboards that stay o
 The widget loads the latest result, but it does not run the model. To get new predictions, turn on **Periodic refresh**
 in the <DocLink product={props.product} path='prediction/monitoring'>continuous monitoring</DocLink> of the model.
 </Aside>
+
+## Where to go next
+
+### Explore other widgets
+
+<WidgetCards exclude={['prediction', 'chat-assistant']} columns={2} />
+
+### More about predictions
+
+<InstallationCardGrid product={props.product} items={[
+  {
+    path: 'prediction/models-and-accuracy',
+    title: 'Models & accuracy',
+    description: 'How a model learns, its settings, and how accurate its forecasts are.',
+    icon: '/src/assets/images/trendz/prediction/icon-accuracy.svg',
+    accent: '#10b981',
+    hero: true,
+  },
+  {
+    path: 'prediction/getting-started',
+    title: 'Build your first model',
+    description: 'Pick a metric, build a 7-day forecast, and keep it up to date.',
+    icon: '/src/assets/images/trendz/prediction/icon-flag.svg',
+    accent: '#2A7DEC',
+    hero: true,
+  },
+  {
+    path: 'prediction/monitoring',
+    title: 'Monitoring & alarms',
+    description: 'Refresh and retrain on a schedule, save forecasts to ThingsBoard, and raise alarms.',
+    icon: '/src/assets/images/trendz/prediction/icon-clock.svg',
+    accent: '#d97706',
+    hero: true,
+  },
+]} />

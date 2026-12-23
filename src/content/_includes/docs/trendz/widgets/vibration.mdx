@@ -1,5 +1,7 @@
 import ImageGallery from '@components/ImageGallery.astro';
 import DocLink from '@components/DocLink.astro';
+import InstallationCardGrid from '@components/InstallationCardGrid.astro';
+import WidgetCards from '@components/Trendz/WidgetCards.astro';
 import { Products } from '@models/site.models';
 import { Steps, Aside } from '@astrojs/starlight/components';
 import Tabs from '@components/Tabs.astro';
@@ -679,3 +681,38 @@ for the model first. The setup has two parts.
 The widget opens the recording only for the machine it shows. If this machine has no recording with the clicked time,
 the latest recording opens.
 </Aside>
+
+## Where to go next
+
+### Explore other widgets
+
+<WidgetCards exclude={['vibration', 'chat-assistant']} columns={2} />
+
+### More about vibration analysis
+
+<InstallationCardGrid product={props.product} items={[
+  {
+    path: 'vibration/basics',
+    title: 'Vibration analysis basics',
+    description: 'Samples, metrics, the health index, spectra, and what faults look like in them.',
+    icon: '/src/assets/images/trendz/vibration/icon-book.svg',
+    accent: '#10b981',
+    hero: true,
+  },
+  {
+    path: 'vibration/getting-started',
+    title: 'Build your first model',
+    description: 'Send samples from a sensor, build the model, and read the health index.',
+    icon: '/src/assets/images/trendz/vibration/icon-flag.svg',
+    accent: '#2A7DEC',
+    hero: true,
+  },
+  {
+    path: 'vibration/monitoring',
+    title: 'Monitoring & alarms',
+    description: 'Scan on a schedule, save metrics to ThingsBoard, and raise alarms when a machine changes.',
+    icon: '/src/assets/images/trendz/vibration/icon-clock.svg',
+    accent: '#d97706',
+    hero: true,
+  },
+]} />
