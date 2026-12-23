@@ -2,18 +2,8 @@ import DocLink from '@components/DocLink.astro';
 import ImageGallery from '@components/ImageGallery.astro';
 import InstallationCardGrid from '@components/InstallationCardGrid.astro';
 
-The **Result** tab shows all anomalies of the model at a glance: how many there are, when they happened, and which items
-have the most of them. A model opens on this tab.
-
-<ImageGallery images={[
-  {
-    src: '/src/assets/images/trendz/anomaly/overview-result.webp',
-    alt: 'Result tab of an anomaly model for eight buildings with the key metrics, the activity heatmap, the ranked items, and the top anomalies',
-    caption: 'The Result tab of a model that watches eight buildings.',
-  },
-]} />
-
-## Layout
+The **Result** tab shows all anomalies of the model at a glance: how many there are, when they happened, and which
+devices have the most. A model opens on this tab.
 
 <ImageGallery images={[
   {
@@ -23,17 +13,40 @@ have the most of them. A model opens on this tab.
   },
 ]} />
 
-| # | Area | Contents |
-|---|------|----------|
-| **1** | **[Key Metrics](#key-metrics)** | The totals of the last 90 days |
-| **2** | **[Analysis Scope](#analysis-scope)** | What the model has scanned |
-| **3** | **[Cluster Analysis](#cluster-analysis)** | How many kinds of behavior the model learned |
-| **4** | **[Continuous Monitoring](#continuous-monitoring)** | What runs on its own: scans, saved scores, and alarms |
-| **5** | **[Activity Heatmap](#activity-heatmap)** | The last 90 days, day by day |
-| **6** | **[Ranked Items](#ranked-items)** | Every device or asset with its anomalies |
-| **7** | **[Top Anomalies](#top-anomalies)** | The anomalies with the highest scores |
+1. **Key Metrics**: The totals of the last 90 days.
+2. **Analysis Scope**: What the model has scanned.
+3. **Cluster Analysis**: How many kinds of behavior the model learned.
+4. **Continuous Monitoring**: What runs on its own: scans, saved scores, and alarms.
+5. **Activity Heatmap**: The last 90 days, day by day.
+6. **Ranked Items**: Every device or asset with its anomalies.
+7. **Top Anomalies**: The anomalies with the highest scores.
 
-## Components
+## Model state
+
+The four cards at the top tell you if the model works, and what it works with.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/result-block-metrics.webp',
+    alt: 'Result tab with Key Metrics highlighted: 10 anomalies, 5 of 8 affected, the peak score 733, and the health 95%',
+    caption: 'Key Metrics.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/result-block-scope.webp',
+    alt: 'Result tab with Analysis Scope highlighted: the time window, the scanned items, the fields, the profile, the total impact, and the last scan',
+    caption: 'Analysis Scope.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/result-block-clusters.webp',
+    alt: 'Result tab with Cluster Analysis highlighted: 38 clusters and a bar with the largest of them',
+    caption: 'Cluster Analysis.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/result-block-monitoring.webp',
+    alt: 'Result tab with Continuous Monitoring highlighted: Periodic Scanning, Score Telemetry, Alarm Generation, and the Configure button',
+    caption: 'Continuous Monitoring.',
+  },
+]} />
 
 ### Key Metrics
 
@@ -42,83 +55,109 @@ Four totals for the last 90 days:
 - **Anomalies**: The number of anomalies.
 - **Affected**: The number of items with at least one anomaly, out of the scanned items.
 - **Peak Score**: The highest anomaly score.
-- **Health**: The share of the scanned time without anomalies, in percent.
+- **Health**: The share of time without anomalies, in percent.
 
 ### Analysis Scope
 
-What the numbers on this tab are based on:
-
-- **Time Window**: The length of the history that the model has scanned.
+- **Time Window**: The length of the scanned history.
 - **Items Scanned**: The number of scanned items, out of all items of the profile.
 - **Fields**: The number of telemetry fields the model compares.
 - **Profile**: The device or asset profile.
-- **Total Impact**: The <DocLink product={props.product} path='anomaly/how-it-works#score-and-impact'>impact</DocLink>
+- **Total Impact**: The <DocLink product={props.product} path='anomaly/how-it-works#compare-score-and-impact'>impact</DocLink>
   of all anomalies of the last 90 days together.
 - **Last Scan**: When the model scanned data for the last time.
 
 ### Cluster Analysis
 
-How many kinds of behavior the model learned. The bar shows the largest clusters and their share of the history, and the
-gray part is all the others. One very large cluster is typical for equipment that works in the same way all day.
+The bar shows the largest clusters and their share of the history. The gray part is all the others.
 
-Click a cluster to see it on the <DocLink product={props.product} path='anomaly/interface/clusters-tab'>Clusters
-tab</DocLink>, or click **All clusters** to open the full list.
+Click a cluster, or **All clusters**, to open the <DocLink product={props.product} path='anomaly/interface/clusters-tab'>Clusters tab</DocLink>.
 
 ### Continuous Monitoring
 
-What the model does without you: **Periodic Scanning**, **Score Telemetry**, and **Alarm Generation**. A green dot means
-that it is on. To change it, click **Configure**. The settings are described in
-<DocLink product={props.product} path='anomaly/monitoring'>Monitoring and alarms</DocLink>.
+A green dot means that the function is on: **Periodic Scanning**, **Score Telemetry**, or **Alarm Generation**. To
+change it, click **Configure**. See <DocLink product={props.product} path='anomaly/monitoring#set-up-monitoring'>Set up monitoring</DocLink>.
+
+## Found anomalies
+
+The rest of the tab answers three questions: when it happened, which device to check first, and which anomalies are the
+strongest.
 
 ### Activity Heatmap
 
-One cell is one day, and the heatmap shows the last 90 days. The color shows the highest score of the day:
-
-- **Green**: The day was scanned, and there are no anomalies.
-- **Yellow**, **orange**, and **red**: There are anomalies with a low, medium, or high score. The levels are relative:
-  the model divides the range between its lowest and highest score of the 90 days into three equal parts.
-- **Gray**: The day is not scanned yet.
-
-Hover over a day to see the number of anomalies and the highest score.
+One cell is one day. The color shows the highest score of this day.
 
 <ImageGallery images={[
   {
+    src: '/src/assets/images/trendz/anomaly/result-block-heatmap.webp',
+    alt: 'Result tab with the Activity Heatmap highlighted: 90 days, most of them green, some yellow, and four red',
+    caption: 'The last 90 days.',
+  },
+  {
     src: '/src/assets/images/trendz/anomaly/result-heatmap-day.webp',
     alt: 'Activity Heatmap with the tooltip of one day that shows the date, the number of anomalies, and the highest score',
-    caption: 'The details of one day.',
+    caption: 'Hover over a day to see its details.',
   },
 ]} />
+
+- **Green**: No anomalies.
+- **Yellow**, **orange**, and **red**: A low, medium, or high score. The days are compared with each other, so red is
+  the worst of these 90 days.
+- **Gray**: The day is not scanned yet.
 
 Many colored days in a row for most items can mean that the normal behavior changed. In this case, train the model on
 newer data.
 
 ### Ranked Items
 
-All items of the model with their anomalies for the whole scanned history. Start here when you ask which machine to
-check first.
+Start here when you ask which device to check first. The table covers the whole scanned history.
 
-| Column | Description |
-|--------|-------------|
-| **Item** | The device or asset |
-| **Related to** | The parent item, like the machine of a sensor. Only for models that select items with <DocLink product={props.product} path='anomaly/interface/properties-tab#entity-selection'>Related to…</DocLink> |
-| **Anomalies** | The number of anomalies |
-| **Peak Score** | The highest score. A high value means a sharp event |
-| **Total Duration** | How long all its anomalies lasted together |
-| **Total Impact** | The impact of all its anomalies. A high value with a low peak score means a long, slow problem |
-| **Last Seen** | The end of the latest anomaly |
-| **Alarms** | The number of ThingsBoard alarms |
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/result-block-items.webp',
+    alt: 'Result tab with the Ranked Items table highlighted: eight buildings with their anomalies, peak score, total duration, total impact, last anomaly, and alarms',
+    caption: 'All items of the model.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/result-items-sorted.webp',
+    alt: 'Ranked Items table sorted by Total Impact, with this column highlighted',
+    caption: 'Sorted by Total Impact.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/result-items-opened.webp',
+    alt: 'Anomaly Review tab that shows only the anomalies of the item you clicked',
+    caption: 'Click an item to open its anomalies.',
+  },
+]} />
 
-The latest anomalies are at the top. Click a column header to sort by another column. Click an item to open its
-anomalies on the <DocLink product={props.product} path='anomaly/interface/anomaly-review-tab'>Anomaly Review
-tab</DocLink>.
+Click a column header to sort:
+
+- **By Peak Score**: Devices with a sharp event are at the top.
+- **By Total Impact**: Devices with a long problem are at the top, even if its score is low.
+- **By Last Seen**: Devices with the newest anomalies are at the top. This is the default.
+
+If the model selects items with <DocLink product={props.product} path='anomaly/interface/properties-tab#entity-selection'>Related to…</DocLink>,
+the table also shows the parent of each item in **Related to**.
 
 ### Top Anomalies
 
-The anomalies of the whole scanned history, with the highest score first. Each card shows the item, the score, the time,
-and the duration. Click a card to open the anomaly on the
-<DocLink product={props.product} path='anomaly/interface/anomaly-review-tab'>Anomaly Review tab</DocLink>.
+The anomalies of the whole scanned history, with the highest score first. Click a card to see the anomaly on the chart
+and its reason.
 
-## Explore other tabs
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/result-block-top.webp',
+    alt: 'Result tab with the Top Anomalies list highlighted: the item, the score, the time, and the duration of each anomaly',
+    caption: 'The strongest anomalies.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/review-anomaly.webp',
+    alt: 'Anomaly Review tab with the anomaly from the first card: the shaded time on the chart, the reason Spike, and the table of anomalies',
+    caption: 'The anomaly from the first card.',
+  },
+]} />
+
+## Where to go next
 
 <span id="review-tab"></span>
 <span id="cluster-info-tab"></span>
@@ -142,11 +181,11 @@ and the duration. Click a card to open the anomaly on the
     hero: true,
   },
   {
-    path: 'anomaly/interface/workspace',
-    title: 'Workspace',
-    description: 'The list of models, the latest scans in System Pulse, tasks, and the actions of a model.',
-    icon: '/src/assets/images/trendz/vibration/icon-dashboard.svg',
-    accent: '#d97706',
+    path: 'anomaly/monitoring',
+    title: 'Monitoring & Alarms',
+    description: 'Scan new data on a schedule, save the scores to ThingsBoard, and raise alarms.',
+    icon: '/src/assets/images/trendz/vibration/icon-clock.svg',
+    accent: '#2A7DEC',
     hero: true,
   },
 ]} />

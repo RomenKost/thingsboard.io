@@ -1,7 +1,8 @@
-import { Aside, Steps } from '@astrojs/starlight/components';
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 import DocLink from '@components/DocLink.astro';
 import ImageGallery from '@components/ImageGallery.astro';
 import InstallationCardGrid from '@components/InstallationCardGrid.astro';
+import { Products } from '@models/site.models';
 
 In this guide you create your first anomaly model. It learns the usual behavior of your devices from their telemetry and
 finds the moments that do not fit. The setup has three short screens, and the training takes from seconds to a few
@@ -11,53 +12,82 @@ By the end of this guide, you will have this model:
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/start-6-result.webp',
-    alt: 'Result tab of a new anomaly model with the key metrics, the cluster analysis, the activity heatmap with one anomaly in November, the ranked items, and the top anomalies',
+    src: '/src/assets/images/trendz/anomaly/start-0-result.webp',
+    alt: 'Result tab of a new anomaly model with the key metrics, the cluster analysis, the activity heatmap, the ranked items, and the top anomalies, and with periodic scanning turned on',
     caption: 'The result: every anomaly in one year of data, for each device and over time.',
   },
 ]} />
 
+## Train first, then scan
+
+An anomaly model works in two stages:
+
+1. **Train**: The model studies the history of healthy devices and learns what is normal.
+2. **Scan**: The model compares other similar devices with this normal behavior. What does not fit is an anomaly.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/train-then-scan.svg',
+    alt: 'Three healthy pumps train an anomaly model, and the model learns their normal behavior. Then it scans three other pumps: two are normal, and the one with a spike is an anomaly',
+    caption: 'Pump 5 does not behave like the healthy pumps, so the model marks it as an anomaly.',
+  },
+]} />
+
+The devices from the training are scanned right away, so you see their anomalies as soon as the model is ready. The other
+devices you scan after that, once or on a schedule.
+
 ## Before you start
 
 You need devices or assets of one profile that send numeric telemetry to ThingsBoard. The model learns from the past, so
-choose a period with enough history:
-
-- **A repeating pattern**: Include at least a few weeks. If the weekend differs from the workday, or summer from winter,
-  the history must include both.
-- **Mostly normal work**: A few old faults do not hurt. A period with constant faults teaches the model that they are
-  normal.
+you also need enough history: at least a few weeks. If the weekend differs from the workday, or summer from winter, the
+history must include both.
 
 ## Create your first model
 
 ### Step 1. Open the wizard
 
 <Steps>
-1. Open **Anomaly Models** in the left menu.
-2. Click **Create model**.
+1. In the left menu of Trendz, click **Anomaly Models**. If the menu shows only icons, click the arrow on its edge to see
+   the names. The page opens on the **Summary** tab.
+2. Create a model in one of two ways:
+   - **Option 1**: In **Profile Coverage**, click **+ Create** next to the profile you want to scan. The wizard opens with
+     this profile already selected. A profile that already has a model shows **View** instead, so use option 2 for it.
+   - **Option 2**: Click **Create model** in the top right corner of any tab. You choose the profile later, in step 3.
 </Steps>
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/start-1-create.webp',
-    alt: 'Models tab of Anomaly Detection with the Create model button highlighted',
-    caption: 'Step 2: Create model.',
+    src: '/src/assets/images/trendz/anomaly/start-1-1-menu.webp',
+    alt: 'Trendz with the left menu open and Anomaly Models highlighted',
+    caption: 'Step 1: Anomaly Models in the left menu.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-1-2-profile-create.webp',
+    alt: 'Summary tab of Anomaly Detection with the Create button next to a profile highlighted in Profile Coverage',
+    caption: 'Option 1: + Create next to the profile.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-1-3-create-model.webp',
+    alt: 'Summary tab of Anomaly Detection with the Create model button in the top right corner highlighted',
+    caption: 'Option 2: Create model in the top right corner.',
   },
 ]} />
 
 ### Step 2. Choose detection intent
 
-An intent is the goal of the model. Trendz uses it to choose the settings for you.
+An intent is the goal of the model. Trendz uses it to choose the settings for you. For the first model, use **Quick
+Scan**: it trains the fastest.
 
 <Steps>
-1. Select an intent.
+1. Select **Quick Scan**.
 2. Click **Next**.
 </Steps>
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/start-2-intent.webp',
-    alt: 'What would you like to detect screen with four intents, Operational Monitoring selected and highlighted, and the Next button highlighted',
-    caption: 'Steps 1 and 2: the intent and Next.',
+    src: '/src/assets/images/trendz/anomaly/start-2-quick-scan.webp',
+    alt: 'What would you like to detect screen with four intents, Quick Scan selected and highlighted, and the Next button highlighted',
+    caption: 'Steps 1 and 2: Quick Scan and Next.',
   },
 ]} />
 
@@ -68,7 +98,7 @@ An intent is the goal of the model. Trendz uses it to choose the settings for yo
 - **Operational Monitoring**: Watches your devices all the time. The model scans new data every day and saves the scores
   to ThingsBoard from the start. Use it for equipment with a daily or weekly rhythm.
 - **Comparative Analysis**: Finds devices that behave differently from the others. Behavior is normal only when enough
-  devices share it. Use it for a group of similar machines.
+  devices share it. Use it for a group of similar machines, and select the whole group in the next step.
 - **Health Monitoring**: Finds slow changes over months, like a loss of efficiency. The model compares trends and
   averages instead of the exact shape of the curve.
 
@@ -76,28 +106,61 @@ The default is **Quick Scan**. You can turn the scanning of new data on or off l
 
 ### Step 3. Configure input scope
 
-Choose what the model learns from.
+Choose the devices and the data that the model learns from.
 
 <Steps>
 1. Select **Device profiles** or **Asset profiles**, and then the profile.
-2. Choose the devices or assets: **All items** of the profile, or only some of them.
-3. Select one or more telemetry keys. Choose keys that describe the same machine or process, like the pressure and the
-   temperature of a pump.
-4. Select the date range to learn from.
-5. Check **Data Readiness** and click **Next**.
+2. Choose the items: **All items** of the profile, or **Manual selection** to pick only some of them.
+3. Select one or more telemetry keys.
+4. Select the date range.
+5. Check the status in **Data Readiness** and click **Next**.
 </Steps>
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/start-3-scope.webp',
-    alt: 'Configure Input Scope screen with the profile, the items, the telemetry key, the date range Last year, and the Next button highlighted, and the Data Readiness card with the status Excellent on the right',
-    caption: 'Steps 1–5: the profile, the items, the telemetry, the date range, and Next.',
+    src: '/src/assets/images/trendz/anomaly/start-3-1-profile.webp',
+    alt: 'Configure Input Scope screen with Device profiles and the profile in the open list highlighted',
+    caption: 'Step 1: the profile.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-3-2-items.webp',
+    alt: 'Configure Input Scope screen with the list of the ways to choose items highlighted: All items, Manual selection, and Related to',
+    caption: 'Step 2: all items or only some of them.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-3-2-manual.webp',
+    alt: 'Configure Input Scope screen with Manual selection and the list of items highlighted, with every item checked except one',
+    caption: 'Step 2: Manual selection of the healthiest devices.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-3-3-key.webp',
+    alt: 'Configure Input Scope screen with a telemetry key in the open list highlighted',
+    caption: 'Step 3: the telemetry key.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-3-4-range.webp',
+    alt: 'Configure Input Scope screen with the date ranges highlighted and Last year selected',
+    caption: 'Step 4: the date range.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-3-5-status.webp',
+    alt: 'Configure Input Scope screen with the status Excellent in Data Readiness and the Next button highlighted',
+    caption: 'Step 5: the status and Next.',
   },
 ]} />
 
-**Data Readiness** checks your selection while you change it. It shows the number of items and keys, the points for each
-device, how often the data arrives, and the period it covers. The status goes from **EXCELLENT** to **POOR**. If it is
-**POOR**, choose a longer period or a key that sends data more often.
+If the status is **POOR**, choose a longer period or a key that sends data more often.
+
+<Aside type="tip" title="What to choose">
+The model takes what it sees often as normal, so show it good examples:
+
+- **Devices**: The healthiest ones. A fault that repeats day after day looks normal to the model. If you do not know which
+  devices are healthy, take **All items**: a rare fault does not become normal.
+- **Telemetry**: Keys that describe the same machine or process, like the pressure and the temperature of a pump.
+- **Date range**: A time of normal work. A few old faults do not hurt.
+
+You scan the other devices in [step 7](#step-7-scan-other-devices).
+</Aside>
 
 ### Step 4. Review & build
 
@@ -106,20 +169,36 @@ The recommended values are already selected. For a first model, keep them.
 <Steps>
 1. Choose the **Sensitivity**.
 2. Choose the **Detection Granularity**.
-3. If you train on many devices or a long history, click **Estimate** to see the cost of the training.
+3. If you train on many devices or a long history, click **Estimate** to see the cost of the training. For the details,
+   hover over the result.
 4. Click **Finish**.
 </Steps>
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/start-4-review.webp',
-    alt: 'Review and Build screen with the Sensitivity options, the Detection Granularity options, the Estimate button, and the Finish button highlighted',
-    caption: 'Steps 1–4: Sensitivity, Detection Granularity, Estimate, and Finish.',
+    src: '/src/assets/images/trendz/anomaly/start-4-1-levels.webp',
+    alt: 'Review and Build screen with the Sensitivity options Strict, Balanced, and Don\'t miss anything highlighted, and Balanced selected',
+    caption: 'Step 1: the sensitivity.',
   },
   {
-    src: '/src/assets/images/trendz/anomaly/start-4-estimate.webp',
-    alt: 'Review and Build screen with the details of the training cost: items, points to load, windows, memory, and loading time, and the text Fits the limits',
-    caption: 'Step 3: the cost of the training.',
+    src: '/src/assets/images/trendz/anomaly/start-4-2-length.webp',
+    alt: 'Review and Build screen with the Detection Granularity options from 30 minutes to one month highlighted, and 12 hours selected and marked Advised',
+    caption: 'Step 2: the granularity, with the advised value selected.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-4-3-cost-button.webp',
+    alt: 'Review and Build screen with the Estimate button in the Training cost card highlighted',
+    caption: 'Step 3: Estimate.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-4-4-cost-details.webp',
+    alt: 'Review and Build screen with the details of the training cost: items, points to read, windows, memory, and loading time, and the text Fits the limits',
+    caption: 'Step 3: the details of the cost.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-4-5-build.webp',
+    alt: 'Review and Build screen with the Finish button highlighted',
+    caption: 'Step 4: Finish.',
   },
 ]} />
 
@@ -132,13 +211,13 @@ The recommended values are already selected. For a first model, keep them.
 ### Step 5. Wait for the training
 
 The dialog shows what the model is doing now. The longest part is **Searching parameters**, when the model
-<DocLink product={props.product} path='anomaly/how-it-works#automatic-tuning-and-sensitivity'>tries different
+<DocLink product={props.product} path='anomaly/how-it-works#auto-mode'>tries different
 settings</DocLink> on your data. When the training ends, the model opens. You do not have to wait: click **Run in
 background**, and the training goes on while you work.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/start-5-building.webp',
+    src: '/src/assets/images/trendz/anomaly/start-5-progress.webp',
     alt: 'Building model dialog with the progress in percent and the stages Counting points, Loading data, Data profile, Searching parameters, Training the model, Checking the history, and Saving',
     caption: 'The training in progress.',
   },
@@ -146,33 +225,334 @@ background**, and the training goes on while you work.
 
 ### Step 6. See the results
 
-The model opens on the <DocLink product={props.product} path='anomaly/interface/result-tab'>Result tab</DocLink>. To
-check one anomaly, click it in **Top Anomalies**. The
-<DocLink product={props.product} path='anomaly/interface/anomaly-review-tab'>Anomaly Review tab</DocLink> shows it on
-the telemetry chart, together with the reason.
+The model opens on the **Result** tab.
+
+<Steps>
+1. Look at **Key Metrics** and **Activity Heatmap**. They show how many anomalies the last 90 days have, and on which days.
+2. In **Ranked Items**, see which devices have anomalies.
+3. In **Top Anomalies**, click the first one. It has the highest score.
+4. The **Anomaly Review** tab opens. See the anomaly on the telemetry chart and the reason in **Why it is anomalous**.
+</Steps>
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/review-anomaly.webp',
-    alt: 'Anomaly Review tab with an energy spike of a building shaded on the chart, its peak score of 1057, and the reason Spike',
-    caption: 'One anomaly: when it happened, how strong it is, and why.',
+    src: '/src/assets/images/trendz/anomaly/start-6-1-metrics.webp',
+    alt: 'Result tab with Key Metrics and Activity Heatmap highlighted: 5 anomalies on 3 of 7 devices, most days green, and three red days in November',
+    caption: 'Step 1: how many anomalies, and when.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-6-2-items.webp',
+    alt: 'Result tab with the Ranked Items table highlighted: the number of anomalies, the peak score, and the last anomaly of each device',
+    caption: 'Step 2: the devices and their anomalies.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-6-3-top.webp',
+    alt: 'Result tab with the first anomaly in Top Anomalies highlighted',
+    caption: 'Step 3: the anomaly with the highest score.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-6-4-review.webp',
+    alt: 'Anomaly Review tab with an energy spike of a building shaded on the chart, its peak score of 723, and the reason Spike',
+    caption: 'Step 4: when it happened, how strong it is, and why.',
   },
 ]} />
 
-**If the result is not what you expect**
+**Learn more about each tab**
 
-- **Too many anomalies**: Choose a stricter
-  <DocLink product={props.product} path='anomaly/interface/properties-tab#detection'>Sensitivity</DocLink>, or
-  <DocLink product={props.product} path='anomaly/interface/clusters-tab#mark-a-cluster-as-normal-or-anomalous'>mark a
-  cluster</DocLink> with planned events as normal.
-- **A known fault is missing**: Choose a higher sensitivity, or a shorter granularity if the fault was short.
-- **Everything after some date is anomalous**: The normal behavior changed. Train the model on the data after this date.
+<CardGrid>
+  <LinkCard
+    title="Result"
+    description="All anomalies of the model: how many, when, and on which devices."
+    href="/docs/trendz/anomaly/interface/result-tab/"
+  />
+  <LinkCard
+    title="Anomaly Review"
+    description="One anomaly in detail: the telemetry, the score, and the reason."
+    href="/docs/trendz/anomaly/interface/anomaly-review-tab/"
+  />
+  <LinkCard
+    title="Clusters"
+    description="What the model learned as normal, and how to correct it."
+    href="/docs/trendz/anomaly/interface/clusters-tab/"
+  />
+  <LinkCard
+    title="Properties"
+    description="The settings of the model, like the sensitivity."
+    href="/docs/trendz/anomaly/interface/properties-tab/"
+  />
+</CardGrid>
 
-### Step 7. Keep it up to date
+Is the result not what you expected? See [Improve the result](#improve-the-result).
 
-With **Operational Monitoring**, the model already scans new data every day. With the other intents, turn on
-<DocLink product={props.product} path='anomaly/monitoring#periodic-scanning'>Periodic Scanning</DocLink>. There you also
-turn on alarms.
+### Step 7. Scan other devices
+
+Now the model knows what is normal. Show it devices that were not in the training, and it finds how they differ.
+
+<Steps>
+1. Click **Scan Recent Data** in the top right corner.
+2. Click the date range and select the period to scan.
+3. In **Scope**, choose the devices:
+   - **All in profile**: Every device of the profile.
+   - **Specific**: Only the devices you pick.
+4. Click **Run**. When the scan ends, the new devices are in **Ranked Items** next to the trained ones.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/start-7-1-button.webp',
+    alt: 'Result tab with the Scan Recent Data button in the top right corner highlighted',
+    caption: 'Step 1: Scan Recent Data.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-7-2-dates.webp',
+    alt: 'Scan Recent Data dialog with the open date picker, and the date range and Last year highlighted',
+    caption: 'Step 2: the date range.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-7-3-all.webp',
+    alt: 'Scan Recent Data dialog with the All in profile scope highlighted',
+    caption: 'Step 3: every device of the profile.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-7-4-specific.webp',
+    alt: 'Scan Recent Data dialog with the Specific scope and one selected device highlighted',
+    caption: 'Step 3: only the devices you pick.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-7-5-run.webp',
+    alt: 'Scan Recent Data dialog with the Run button highlighted',
+    caption: 'Step 4: Run.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-7-6-result.webp',
+    alt: 'Result tab after the scan: a device that was not in the training is highlighted in Ranked Items and has one anomaly',
+    caption: 'The result: a device from outside the training, with one anomaly.',
+  },
+]} />
+
+<Aside type="note">
+Scan only devices that are similar to the ones from the training. If a device is very different, like a much bigger pump,
+the model shows anomalies for it all the time, even when it works normally. Train a separate model for such devices.
+</Aside>
+
+### Step 8. Turn on periodic scanning
+
+**Quick Scan** checks the history once, so the label next to the model name is **Disabled**. Turn on periodic scanning, and
+the model checks new data on a schedule.
+
+<Steps>
+1. On the **Result** tab, click **Configure** in **Continuous Monitoring**.
+2. Turn on **Periodic Scanning** and set how often to scan. The default is once a day.
+3. In **Scope**, select which devices to scan. The options are the same as in step 7.
+4. Click **Save Changes**. The label changes to **Enabled**.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/start-8-1-configure.webp',
+    alt: 'Result tab with the Configure button in Continuous Monitoring highlighted',
+    caption: 'Step 1: Configure.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-8-2-toggle.webp',
+    alt: 'Monitoring configuration dialog with the Periodic Scanning toggle and the interval of 1 day highlighted',
+    caption: 'Step 2: the toggle and the interval.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-8-3-scope.webp',
+    alt: 'Monitoring configuration dialog with the All in profile scope highlighted',
+    caption: 'Step 3: the devices to scan.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-8-4-save.webp',
+    alt: 'Monitoring configuration dialog with the Save Changes button highlighted',
+    caption: 'Step 4: Save Changes.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-8-5-enabled.webp',
+    alt: 'Result tab with the Enabled label next to the model name and the text Every 1d, 8 entities under Periodic Scanning highlighted',
+    caption: 'The result: the model scans every day.',
+  },
+]} />
+
+A model with the **Operational Monitoring** intent does this from the start, but only for the devices from the training.
+
+**Get notified about new anomalies**
+
+Turn on alarms, and ThingsBoard notifies you when a scheduled scan finds a new anomaly.
+
+<Steps>
+1. Click **Configure** again and turn on **Generate Alerts**.
+2. Enter the **Alarm type** and check the **Severity thresholds**. For the first model, keep the default values.
+3. Click **Save Changes**.
+4. After a scan finds an anomaly, click the bell in ThingsBoard to see the new alarm.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/start-8-alarm-1-toggle.webp',
+    alt: 'Monitoring configuration dialog with the Generate Alerts toggle turned on and highlighted',
+    caption: 'Step 1: Generate Alerts.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-8-alarm-2-settings.webp',
+    alt: 'Monitoring configuration dialog with the alarm type and the thresholds for Warning, Minor, Major, and Critical highlighted',
+    caption: 'Step 2: the alarm type and the thresholds.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-8-alarm-3-save.webp',
+    alt: 'Monitoring configuration dialog with the Save Changes button highlighted',
+    caption: 'Step 3: Save Changes.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/start-8-alarm-4-bell.webp',
+    alt: 'Alarms page of ThingsBoard with the bell highlighted and a list of notifications about new alarms of the type Anomaly',
+    caption: 'Step 4: the notifications about new anomalies.',
+  },
+]} />
+
+By default, tenant administrators get the notification in ThingsBoard. To notify other people, change the recipients in the
+**New alarm** rule. To send emails, turn on **Email** in its template. See
+<DocLink product={Products.PE} path='user-guide/notifications'>Notifications</DocLink>. For all alarm settings, see
+<DocLink product={props.product} path='anomaly/monitoring'>Monitoring & Alarms</DocLink>.
+
+## Share on a dashboard
+
+Add the anomalies to a ThingsBoard dashboard, so you can see them there without opening Trendz.
+
+<Steps>
+1. Open the model and click **Share to dashboard**.
+2. Click **New dashboard** and enter the dashboard name.
+3. Select the widgets to add.
+4. Click **Add**. Trendz creates the dashboard with these widgets.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/share-1-button.webp',
+    alt: 'Result tab with the Share to dashboard button in the top right corner highlighted',
+    caption: 'Step 1: Share to dashboard.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/share-2-new.webp',
+    alt: 'Share to dashboard dialog with the New dashboard tab and the dashboard name highlighted',
+    caption: 'Step 2: New dashboard and its name.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/share-3-widgets.webp',
+    alt: 'Share to dashboard dialog with the five widgets highlighted: Key metrics, Activity heatmap, Top anomalies, Anomaly chart, and Entities table',
+    caption: 'Step 3: the widgets.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/share-4-add.webp',
+    alt: 'Share to dashboard dialog with the Add button highlighted',
+    caption: 'Step 4: Add.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/share-5-dashboard.webp',
+    alt: 'ThingsBoard dashboard with a selected building in the Entities table, and its key metrics, activity heatmap, top anomalies, and anomaly chart',
+    caption: 'The result: click a device to see its anomalies.',
+  },
+]} />
+
+To use an existing dashboard or to change the widgets, see
+<DocLink product={props.product} path='widgets/anomaly'>Anomaly widget</DocLink>.
+
+## Improve the result
+
+Find your case and start with the first step. After a change on the
+<DocLink product={props.product} path='anomaly/interface/properties-tab'>Properties</DocLink> tab, click **Apply changes**
+and then **Rebuild**. The model trains again.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/improve-apply.webp',
+    alt: 'Properties tab with a changed sensitivity and the Apply changes button highlighted',
+    caption: 'Apply changes.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/improve-rebuild.webp',
+    alt: 'Confirmation dialog of the rebuild with the Rebuild button highlighted',
+    caption: 'Rebuild.',
+  },
+]} />
+
+### Too few anomalies
+
+The model finds nothing, or it misses a fault you know about. If all devices are healthy, no anomalies is the correct
+result.
+
+<Steps>
+1. On the **Properties** tab, choose a higher **Sensitivity**, like **Don't miss anything**.
+2. If this is not enough, open **AUTO search** on the
+   <DocLink product={props.product} path='anomaly/interface/training-report-tab#auto-search'>Training report</DocLink> tab.
+   Click **Build** next to a setting with more **False alarms / item / month**.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/improve-few-1-sensitivity.webp',
+    alt: 'Properties tab with the open Sensitivity list and Don\'t miss anything highlighted',
+    caption: 'Step 1: a higher sensitivity.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/improve-few-2-build.webp',
+    alt: 'AUTO search table with a setting that has 0.81 false alarms per item per month, more than 0.24 of the chosen setting, and its Build button highlighted',
+    caption: 'Step 2: Build another setting.',
+  },
+]} />
+
+### Too many anomalies
+
+The model shows events that are normal for you.
+
+<Steps>
+1. On the **Properties** tab, choose a stricter **Sensitivity**.
+2. If a planned event is still an anomaly, select its cluster on the
+   <DocLink product={props.product} path='anomaly/interface/clusters-tab#mark-a-cluster-as-normal-or-anomalous'>Clusters</DocLink>
+   tab and click **Mark normal**.
+3. Click **Apply labels**.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/improve-many-1-sensitivity.webp',
+    alt: 'Properties tab with the open Sensitivity list and Strict highlighted',
+    caption: 'Step 1: a stricter sensitivity.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/improve-many-2-mark.webp',
+    alt: 'Clusters tab with a selected rare cluster, its energy spike on the chart, and the Mark normal button highlighted',
+    caption: 'Step 2: Mark normal.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/improve-many-3-labels.webp',
+    alt: 'Clusters tab with the cluster marked as normal and the Apply labels button highlighted',
+    caption: 'Step 3: Apply labels.',
+  },
+]} />
+
+### Everything after some date is an anomaly
+
+The normal behavior of the devices changed. Train the model only on the data after the change.
+
+<Steps>
+1. On the **Properties** tab, click the date range.
+2. In the calendar, click a start day after the change, and then the end day.
+</Steps>
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/improve-date-1-range.webp',
+    alt: 'Properties tab with the date range in Telemetry Selection highlighted',
+    caption: 'Step 1: the date range.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/improve-date-2-calendar.webp',
+    alt: 'Open calendar with the start day June 1 and the end day December 23 highlighted',
+    caption: 'Step 2: the start day and the end day.',
+  },
+]} />
 
 ## Advanced mode
 
@@ -204,37 +584,6 @@ change **Tuning** to **Automatic**.
 </Aside>
 
 ## Where to go next
-
-### Explore the model
-
-<InstallationCardGrid product={props.product} items={[
-  {
-    path: 'anomaly/interface/result-tab',
-    title: 'Result Tab',
-    description: 'All anomalies of the model at a glance: when they happened and which items have the most.',
-    icon: '/src/assets/images/trendz/vibration/icon-gauge.svg',
-    accent: '#d97706',
-    hero: true,
-  },
-  {
-    path: 'anomaly/interface/anomaly-review-tab',
-    title: 'Anomaly Review Tab',
-    description: 'One anomaly in detail: the telemetry, the score, and the reason.',
-    icon: '/src/assets/images/trendz/vibration/icon-alarm.svg',
-    accent: '#E21C46',
-    hero: true,
-  },
-  {
-    path: 'anomaly/interface/clusters-tab',
-    title: 'Clusters Tab',
-    description: 'What the model learned as normal, and how to correct it.',
-    icon: '/src/assets/images/trendz/vibration/icon-spectrum.svg',
-    accent: '#2A7DEC',
-    hero: true,
-  },
-]} />
-
-### Go further
 
 <InstallationCardGrid product={props.product} items={[
   {

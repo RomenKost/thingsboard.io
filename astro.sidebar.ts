@@ -3794,10 +3794,10 @@ export const trendzSidebar: SidebarConfig = [
 						collapsed: true,
 						items: [
 							'docs/trendz/widgets/view',
-							'docs/trendz/widgets/telemetry-explorer',
-							'docs/trendz/widgets/anomaly',
-							'docs/trendz/widgets/prediction',
-							'docs/trendz/widgets/vibration',
+							{ slug: 'docs/trendz/widgets/telemetry-explorer', badge: { text: 'NEW', class: 'tb-badge' } },
+							{ slug: 'docs/trendz/widgets/anomaly', badge: { text: 'NEW', class: 'tb-badge' } },
+							{ slug: 'docs/trendz/widgets/prediction', badge: { text: 'NEW', class: 'tb-badge' } },
+							{ slug: 'docs/trendz/widgets/vibration', badge: { text: 'NEW', class: 'tb-badge' } },
 							'docs/trendz/widgets/chat-assistant',
 						],
 					},
@@ -3816,6 +3816,7 @@ export const trendzSidebar: SidebarConfig = [
 			{
 				label: 'Anomaly Detection',
 				collapsed: true,
+				badge: { text: 'NEW', class: 'tb-badge' },
 				items: [
 					{ slug: 'docs/trendz/anomaly/overview', label: 'Overview' },
 					{ slug: 'docs/trendz/anomaly/getting-started', label: 'Getting Started' },
@@ -3828,12 +3829,20 @@ export const trendzSidebar: SidebarConfig = [
 							{ slug: 'docs/trendz/anomaly/interface/result-tab', label: 'Result Tab' },
 							{ slug: 'docs/trendz/anomaly/interface/anomaly-review-tab', label: 'Anomaly Review Tab' },
 							{ slug: 'docs/trendz/anomaly/interface/clusters-tab', label: 'Clusters Tab' },
-							{ slug: 'docs/trendz/anomaly/interface/training-report-tab', label: 'Training Report Tab' },
+							{
+								slug: 'docs/trendz/anomaly/interface/training-report-tab',
+								label: 'Training Report Tab',
+								badge: { text: 'NEW', class: 'tb-badge' },
+							},
 							{ slug: 'docs/trendz/anomaly/interface/properties-tab', label: 'Properties Tab' },
 						],
 					},
 					{ slug: 'docs/trendz/anomaly/monitoring', label: 'Monitoring & Alarms' },
-					{ slug: 'docs/trendz/anomaly/visualization', label: 'Visualize Anomaly Data' },
+					{
+						slug: 'docs/trendz/anomaly/visualization',
+						label: 'Visualize Anomaly Data',
+						badge: { text: 'NEW', class: 'tb-badge' },
+					},
 				],
 			},
 			{

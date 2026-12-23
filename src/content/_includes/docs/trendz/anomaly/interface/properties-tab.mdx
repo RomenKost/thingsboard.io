@@ -4,46 +4,40 @@ import ImageGallery from '@components/ImageGallery.astro';
 import InstallationCardGrid from '@components/InstallationCardGrid.astro';
 
 The **Properties** tab holds the settings of the model: which data it learns from, and how it finds anomalies. The same
-form opens when you create a model in
-<DocLink product={props.product} path='anomaly/getting-started#advanced-mode'>Advanced mode</DocLink>.
-
-Most models need only the first four cards. The other three hold the details of the algorithm, and with **Automatic**
-tuning the model fills them in for you.
-
-<ImageGallery images={[
-  {
-    src: '/src/assets/images/trendz/anomaly/properties-lower-cards.webp',
-    alt: 'Properties tab with Automatic tuning: the clustering, segmentation, and anomaly detection settings are gray and have the text Chosen by the last build',
-    caption: 'With Automatic tuning, the gray settings show what the last training chose.',
-  },
-]} />
-
-## Layout
+form opens when you create a model in <DocLink product={props.product} path='anomaly/getting-started#advanced-mode'>Advanced mode</DocLink>.
 
 <ImageGallery images={[
   {
     src: '/src/assets/images/trendz/anomaly/properties-layout.webp',
     alt: 'Properties tab with eight numbered areas: Model Name, Entity Selection, Telemetry Selection, Detection, Clustering Settings, Segmentation Settings, Anomaly Detection Settings, and Apply changes',
-    caption: 'The Properties tab: seven cards (1–7) and Apply changes (8).',
+    caption: 'The Properties tab: the main settings (1–4), the algorithm (5–7), and Apply changes (8).',
   },
 ]} />
 
-| # | Area | Contents |
-|---|------|----------|
-| **1** | **[Model Name](#model-name)** | The name in the list of models |
-| **2** | **[Entity Selection](#entity-selection)** | The devices or assets |
-| **3** | **[Telemetry Selection](#telemetry-selection)** | The telemetry fields and the date range |
-| **4** | **[Detection](#detection)** | Automatic or manual tuning, and the sensitivity |
-| **5** | **[Clustering Settings](#clustering-settings)** | How the model groups similar windows |
-| **6** | **[Segmentation Settings](#segmentation-settings)** | How the model cuts the history into windows |
-| **7** | **[Anomaly Detection Settings](#anomaly-detection-settings)** | How the model compares windows, and when a window is anomalous |
-| **8** | **[Apply changes](#apply-changes)** | Saves the settings and trains the model |
+1. **Model Name**: The name in the list of models.
+2. **Entity Selection**: The devices or assets.
+3. **Telemetry Selection**: The telemetry fields and the date range.
+4. **Detection**: Automatic or manual tuning, and the sensitivity.
+5. **Clustering Settings**: How the model groups similar windows.
+6. **Segmentation Settings**: How the model cuts the history into windows.
+7. **Anomaly Detection Settings**: When a window is anomalous.
+8. **Apply changes**: Saves the settings and trains the model.
 
 <span id="general-settings"></span>
 
-## Components
+## Main settings
+
+Most models need only these four cards.
 
 ### Model Name
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/properties-block-1-name.webp',
+    alt: 'Properties tab with the Model Name card highlighted',
+    caption: 'Model Name.',
+  },
+]} />
 
 The name of the model on all pages. You can change it at any time, and the model does not train again.
 
@@ -51,15 +45,12 @@ The name of the model on all pages. You can change it at any time, and the model
 
 The devices or assets that the model learns from and scans.
 
-- **Profile type**: **Device profiles** or **Asset profiles**. The default is **Device profiles**.
-- **Profile**: The profile of the items. A model works with one profile.
-- **Items**: Which items of the profile the model uses. The default is **All entities**.
-  - **All entities**: All items of the profile.
-  - **Manual selection**: Only the items you choose.
-  - **Related to…**: Only the items that belong to other items, like all sensors of one building. Choose the profile of
-    the parent items, and then all of them or only some.
-
 <ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/properties-block-2-entity.webp',
+    alt: 'Properties tab with the Entity Selection card highlighted: Device profiles, Building meter, and All entities',
+    caption: 'Entity Selection.',
+  },
   {
     src: '/src/assets/images/trendz/anomaly/properties-entity-scope.webp',
     alt: 'Entity Selection card with the list open: All entities, Manual selection, and Related to',
@@ -72,30 +63,38 @@ The devices or assets that the model learns from and scans.
   },
 ]} />
 
+- **Profile type**: **Device profiles** or **Asset profiles**. The default is **Device profiles**.
+- **Profile**: The profile of the items. A model works with one profile.
+- **Items**: Which items of the profile the model uses. The default is **All entities**.
+  - **All entities**: All items of the profile.
+  - **Manual selection**: Only the items you choose.
+  - **Related to…**: Only the items that belong to other items, like all sensors of one building. Choose the profile of
+    the parent items, and then all of them or only some.
+
 ### Telemetry Selection
 
-- **Telemetry fields**: One or more numeric fields of the selected profile. With several fields, the model also learns
-  how they change together, so choose fields that describe the same process.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/properties-block-3-telemetry.webp',
+    alt: 'Properties tab with the Telemetry Selection card highlighted: the field energy and the date range of one year',
+    caption: 'Telemetry Selection.',
+  },
+]} />
+
+- **Telemetry fields**: One or more numeric fields of the profile. With several fields, the model also learns how they
+  change together, so choose fields that describe the same process.
 - **Date Range Selection**: The history that the model learns from: **Last 30 days**, **Last 90 days**, **Last year**,
-  **Last 3 years**, or your own range. The default starts at the beginning of the previous month and ends now. A year is
-  a good choice if the behavior depends on the season.
+  **Last 3 years**, or your own range. The default starts at the beginning of the previous month and ends now. Choose a
+  year if the behavior depends on the season.
 
 ### Detection
 
-- **Tuning**: Who chooses the settings of the algorithm.
-  - **Automatic**: The model
-    <DocLink product={props.product} path='anomaly/how-it-works#automatic-tuning-and-sensitivity'>tries different
-    settings</DocLink> on your data and keeps the best one. This is the default for models from the wizard.
-  - **Manual**: The model uses the values you enter in the next three cards. This is the default in **Advanced mode**.
-- **Sensitivity**: How many false alarms are acceptable. **Strict** allows about one per item per month, **Balanced**
-  about two, and **Don't miss anything** about four. Only for **Automatic** tuning. The default is **Balanced**.
-- **Detection Granularity**: The window length that the search starts from, from 30 minutes to one month. Only for
-  **Automatic** tuning. The default in the wizard is the **Advised** value for your data.
-
-If you change **Automatic** to **Manual**, the next three cards keep the values from the last training. You can use them
-as a start and change only one or two.
-
 <ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/properties-block-4-detection.webp',
+    alt: 'Properties tab with the Detection card highlighted: Automatic tuning, the sensitivity, and the granularity of 12 hours',
+    caption: 'Detection with Automatic tuning.',
+  },
   {
     src: '/src/assets/images/trendz/anomaly/properties-manual-tuning.webp',
     alt: 'Properties tab with Tuning set to Manual and highlighted, and the clustering, segmentation, and anomaly detection settings open for changes',
@@ -103,11 +102,34 @@ as a start and change only one or two.
   },
 ]} />
 
+- **Tuning**: Who chooses the settings of the algorithm.
+  - **Automatic**: The model <DocLink product={props.product} path='anomaly/how-it-works#auto-mode'>tries different settings</DocLink> on your data and keeps the
+    best one. This is the default for models from the wizard.
+  - **Manual**: The model uses the values you enter in the next three cards. This is the default in **Advanced mode**.
+- **Sensitivity**: How many false alarms are acceptable. **Strict** allows about one per item per month, **Balanced**
+  about two, and **Don't miss anything** about four. Only for **Automatic** tuning. The default is **Balanced**.
+- **Detection Granularity**: The window length that the search starts from, from 30 minutes to one month. Only for
+  **Automatic** tuning. The default in the wizard is the **Advised** value for your data.
+
+If you change **Automatic** to **Manual**, the next three cards keep the values from the last training. Start with them
+and change one or two.
+
+## Algorithm settings
+
+With **Automatic** tuning, the model fills in these three cards for you, and they are gray. To change them, set
+**Tuning** to **Manual**.
+
 ### Clustering Settings
 
-How the model groups similar windows. The idea is explained in
-<DocLink product={props.product} path='anomaly/how-it-works#clusters-normal-and-rare-behavior'>Clusters: normal and rare
-behavior</DocLink>.
+How the model <DocLink product={props.product} path='anomaly/how-it-works#stage-4-separate-normal-and-rare-clusters'>groups similar windows</DocLink>.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/properties-block-5-clustering.webp',
+    alt: 'Properties tab with the Clustering Settings card highlighted: the algorithm, the cluster count, and the distance function',
+    caption: 'Clustering Settings.',
+  },
+]} />
 
 - **Cluster Algorithm**: The method that groups the windows. The default is **K-Means**.
   - **K-Means**: Fast, and works well for most data.
@@ -131,8 +153,15 @@ behavior</DocLink>.
 
 ### Segmentation Settings
 
-How the model cuts the history into
-<DocLink product={props.product} path='anomaly/how-it-works#windows'>windows</DocLink>.
+How the model <DocLink product={props.product} path='anomaly/how-it-works#stage-1-cut-the-history-into-windows'>cuts the history into windows</DocLink>.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/properties-block-6-segmentation.webp',
+    alt: 'Properties tab with the Segmentation Settings card highlighted: the window length, the window type, the step, and the smallest duration and number of points',
+    caption: 'Segmentation Settings.',
+  },
+]} />
 
 - **Segment Timerange**: The length of a window. Choose the length of one natural cycle, like a shift or a day. The
   default is 1 day.
@@ -148,6 +177,14 @@ How the model cuts the history into
 ### Anomaly Detection Settings
 
 How the model compares windows, and when a window becomes an anomaly.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/properties-block-7-anomaly.webp',
+    alt: 'Properties tab with the Anomaly Detection Settings card highlighted: the comparison type, the threshold factor, the aggregation, the limits, and the computed threshold',
+    caption: 'Anomaly Detection Settings.',
+  },
+]} />
 
 - **Comparison Type**: What the model compares. The default is **Behaviour based**.
   - **Behaviour based**: The shape of the curve. Finds events at an unusual time, like a night peak.
@@ -185,21 +222,20 @@ If you change only the name, the model saves it immediately. After any other cha
   },
 ]} />
 
-**What the model loses when it trains again**
+**What changes after the rebuild**
 
 - **Anomalies**: The model deletes the old ones and finds new ones.
-- **Cluster labels and groups**: You must
-  <DocLink product={props.product} path='anomaly/interface/clusters-tab#mark-a-cluster-as-normal-or-anomalous'>mark the
-  clusters</DocLink> again.
-- **Monitoring**: Periodic scanning, saved scores, and alarms are off. Turn them on again in the
-  <DocLink product={props.product} path='anomaly/monitoring'>monitoring settings</DocLink>.
+- **Cluster labels and groups**: They are gone.
+  <DocLink product={props.product} path='anomaly/interface/clusters-tab#mark-a-cluster-as-normal-or-anomalous'>Mark the clusters</DocLink> again.
+- **Monitoring**: Scanning, saved scores, and alarms are off. See
+  <DocLink product={props.product} path='anomaly/monitoring#after-retraining'>After retraining</DocLink>.
 
 <Aside type="note">
 For a new model, or a model whose training failed, the button is **Build model**. You cannot apply changes while the
 model trains.
 </Aside>
 
-## Explore other tabs
+## Where to go next
 
 <InstallationCardGrid product={props.product} items={[
   {
@@ -219,10 +255,10 @@ model trains.
     hero: true,
   },
   {
-    path: 'anomaly/interface/workspace',
-    title: 'Workspace',
-    description: 'The list of models, tasks, and the actions of a model.',
-    icon: '/src/assets/images/trendz/vibration/icon-dashboard.svg',
+    path: 'anomaly/monitoring',
+    title: 'Monitoring & Alarms',
+    description: 'Scan new data on a schedule, save the scores to ThingsBoard, and raise alarms.',
+    icon: '/src/assets/images/trendz/vibration/icon-clock.svg',
     accent: '#2A7DEC',
     hero: true,
   },

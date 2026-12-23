@@ -1,178 +1,298 @@
 import DocLink from '@components/DocLink.astro';
 import ImageGallery from '@components/ImageGallery.astro';
+import InstallationCardGrid from '@components/InstallationCardGrid.astro';
 import { Aside } from '@astrojs/starlight/components';
 
-An anomaly model learns how your devices usually behave from their history, then marks the moments that do not fit. You
-do not set limits by hand, and you do not mark old faults for it. This page explains how the model decides, so you can
-read its results and know which setting to change.
+An anomaly model learns how your devices usually behave, then finds the moments that are different. You do not set
+limits by hand, and you do not mark old faults for it.
 
-One example runs through the whole page: a model that watches the hourly energy use of eight buildings.
+The diagrams on this page show one model. It watches the hourly energy use of eight buildings, and it learned from 358
+days of history.
 
-## The idea in short
-
-The model cuts the history into pieces of equal length, called **windows**. It puts windows that look alike into groups,
-called **clusters**. Then it scores every window by its distance from the nearest normal cluster. A window with a score
-over the **threshold** is anomalous.
+## Unsupervised learning
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/how-it-works.svg',
-    alt: 'Energy of one week cut into seven day-long windows: four workdays form the Workday cluster, Saturday and Sunday form the Weekend cluster, and Thursday, which has a spike, matches no cluster. Its score is 530, over the threshold of 200, so it is an anomaly',
-    caption: 'Thursday looks like no other day, so its score is over the threshold.',
+    src: '/src/assets/images/trendz/anomaly/how-it-works-unsupervised.svg',
+    alt: 'Two weeks of hourly energy of one building, and the four groups that the model finds in them: 8 workdays, 4 weekend days, a quiet Monday, and a day with a peak of 1,435 kWh',
+    caption: 'The model sorts the days by itself.',
   },
 ]} />
 
-## Windows
+Nobody tells the model which days were good and which were bad. It compares the curves and puts similar days together.
+Then it looks at how often each behavior comes back: what comes back often is normal.
 
-A window is the piece of telemetry that the model compares. In the example, one window is one day of energy use of one
-building. New windows start every 12 hours, so they overlap, and an event at midnight is not cut in half.
+<Aside type="note">
+A fault that repeats in the training period also becomes normal. Train the model on a period when the devices worked
+well.
+</Aside>
 
-The length of the window decides what the model can see. A one-day window shows that a building stayed on overnight. A
-one-hour window shows a short peak, but it knows nothing about the shape of the day.
+## Model training
 
-The model skips windows with too little data, like a day with a long gap. To change the length, use
-<DocLink product={props.product} path='anomaly/interface/properties-tab#segmentation-settings'>Segmentation
-Settings</DocLink>.
+Every training goes through the same five stages.
 
-## Clusters: normal and rare behavior
+### Stage 1. Cut the history into windows
 
-A cluster is a group of windows with the same behavior. Workdays, weekends, and holidays of a building look different,
-so each of them gets its own cluster. The screens of Trendz also call a cluster a **mode**. It is the same thing.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/how-it-works-windows.svg',
+    alt: 'Five days of hourly energy cut into 24-hour windows that start every 12 hours. Four windows are skipped because 37 hours of data are missing. In total, 5,736 windows minus 34 skipped ones gives 5,702 windows',
+    caption: 'One-day windows of one building. The windows with the gap are skipped.',
+  },
+]} />
 
-The model does not know which behavior is good. It looks at how often the behavior comes back:
+A window is the piece of data that the model compares. A short window shows quick events, and a long one shows slow
+changes. You choose the length to start from in **Detection Granularity**.
 
-- **Normal**: The cluster was seen on enough different days. In the example, 37 clusters are normal, and the largest one
-  was seen on 348 of 358 days.
-- **Rare**: The cluster was seen on fewer than 3 days, or on fewer than 1% of the days when the history is long. It may
-  be an old fault, so the model does not learn it as normal.
+### Stage 2. Describe each window with numbers
 
-A model with the
-<DocLink product={props.product} path='anomaly/getting-started#step-2-choose-detection-intent'>Comparative
-Analysis</DocLink> intent counts devices instead of days. Behavior that only a few devices show is rare.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/how-it-works-features.svg',
+    alt: 'One day of East Classroom Hall described in two ways. Behaviour based: 19 averages that keep the shape of the curve. Feature based: average 565, minimum 196, maximum 962, trend +410, and noise 319',
+    caption: 'Two ways to describe the same window.',
+  },
+]} />
+
+The model compares numbers, not pictures:
+
+- **Behaviour based** keeps the shape of the curve. It finds events at an unusual time, like a night peak. The example
+  uses it.
+- **Feature based** keeps five numbers. It is good for slow changes and noisy data.
+
+### Stage 3. Group similar windows into clusters
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/how-it-works-clusters.svg',
+    alt: 'Map of the 38 clusters as circles, and the typical daily curves of five of them: small buildings, workdays in the largest hall, workdays in the library, weekends in two halls, and one day with a peak',
+    caption: 'The clusters of the example, and what five of them look like.',
+  },
+]} />
+
+A cluster is a group of windows with the same behavior. Some screens of Trendz call it a **mode**. Workdays and weekends
+go to different clusters, and so do large and small buildings.
+
+### Stage 4. Separate normal and rare clusters
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/how-it-works-rare.svg',
+    alt: 'Calendar of the days when each of five behaviors happened: from 348 of 358 days for small buildings to 8 days for early workdays, all normal. The day with a peak happened once, so it is rare',
+    caption: 'The model counts the days when each behavior happened.',
+  },
+]} />
+
+A cluster is **rare** if it happened on fewer than 3 days, or on fewer than 1% of the days in a long history. It can be
+an old fault, so the model does not learn it as normal. With the **Comparative Analysis** intent, the model counts
+devices instead of days.
 
 <ImageGallery images={[
   {
     src: '/src/assets/images/trendz/anomaly/clusters-rare.webp',
     alt: 'Clusters tab with rare cluster 38 selected: a day of East Classroom Hall with a sharp energy peak, marked red on the chart',
-    caption: 'The only rare cluster of the example: one day with a peak that never came back.',
+    caption: 'The same rare cluster on the Clusters tab.',
   },
 ]} />
 
-You know your equipment better than the model does. If a rare cluster is a planned event, mark it as normal on the
-<DocLink product={props.product} path='anomaly/interface/clusters-tab#mark-a-cluster-as-normal-or-anomalous'>Clusters
-tab</DocLink>.
+If a rare cluster is a planned event, mark it as normal on the <DocLink product={props.product}
+path='anomaly/interface/clusters-tab#mark-a-cluster-as-normal-or-anomalous'>Clusters tab</DocLink>.
 
-## Anomaly score and threshold
-
-The **Anomaly Score** shows how far a window is from the nearest normal cluster. The unit is the usual distance of the
-windows in that cluster:
-
-- **100**: As far as windows of this cluster usually are. This is normal.
-- **300**: Three times farther than usual.
-- **1057**: More than ten times farther than usual. This is the highest score in the example.
-
-The **threshold** is the score from which a window is anomalous. The model calculates it from the scores of the whole
-history, so that everyday changes stay under it. The threshold is never below 200. In the example, it is 201.
-
-The score of an anomaly is the highest score of its windows.
-
-### Score and impact
-
-The score shows how strong an anomaly is. It does not show how long it lasted. For that, Trendz has a second number that
-grows with both the score and the time:
-
-- **Anomaly Score**: Use it to find sharp and unusual events, like a sudden peak.
-- **Impact**: Use it to find long problems, like a pump that has run a little too hot for a week.
-
-The same second number has different names in Trendz:
-
-| Where | Score | Score and duration together |
-|-------|-------|-----------------------------|
-| Tabs of the model and the **Anomalies** list | **Score**, **Peak Score** | **Impact**, **Total Impact** |
-| Anomaly fields in views | `SCORE` | `SCORE_INDEX` |
-| Fields saved to a business entity | **Score** | **Score Index** |
-| Telemetry in ThingsBoard | `_EAD_<key>` | `_EID_<key>` |
-
-## From windows to one anomaly
-
-One problem usually covers several windows. The model joins them, so you get one anomaly and not ten:
-
-1. It takes the windows with a score at or over the threshold.
-2. It joins neighbors, and keeps a short dip under the threshold inside the same anomaly.
-3. It drops anomalies that are too short.
-4. It moves the start and the end to the moments when the score rises and falls.
-
-In the example, one building behaved unusually from May 17 to May 19. The model shows it as one anomaly with a duration
-of 2 days and 19 hours.
+### Stage 5. Set the anomaly threshold
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/review-score-tooltip.webp',
-    alt: 'Anomaly Review tab with the energy of East Classroom Hall from May 16 to May 21: the anomaly is shaded, and the strip below the chart shows the score with a dashed line for the threshold and a peak of 1057 on May 19',
-    caption: 'One anomaly: the shaded time on the chart, and its score against the threshold below.',
+    src: '/src/assets/images/trendz/anomaly/how-it-works-threshold.svg',
+    alt: 'Scores of all 5,702 windows: 94.4% are under the threshold of 201, and 322 windows, or 5.6%, are over it. The threshold is 127 plus 1.5 times the usual spread of 49.4',
+    caption: 'How the example model got its threshold of 201.',
   },
 ]} />
 
-## Why it is anomalous
+Every window gets a score, and most scores are close to 100. The model looks at how much the scores usually change, and
+sets the threshold above that. The threshold is never below 200.
 
-For each anomaly, the model shows which field is behind it and how that field changed:
+The best settings for these stages depend on your data. [AUTO mode](#auto-mode) repeats the stages with different
+settings and keeps the best result.
+
+## Finding anomalies
+
+The trained model checks old and new data in the same way.
+
+### Score each window
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/how-it-works-score.svg',
+    alt: 'Three days compared with the usual curve of the same building. May 21 has the score 101 and May 11 has 166, so both are normal. May 19 has a peak of 1,435 kWh and the score 1,057, so it is an anomaly',
+    caption: 'The farther from normal, the higher the score.',
+  },
+]} />
+
+The score shows how far a window is from the nearest normal cluster. **100** is the usual distance, and **300** is three
+times farther. From the threshold up, the window is anomalous.
+
+### Join windows into one anomaly
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/how-it-works-join.svg',
+    alt: 'Energy of West Classroom Hall and the scores of its windows. Eleven windows from April 26 to May 2 become one anomaly with the score 375 and the impact 12,168. One window with the score 393 is alone, so it is dropped',
+    caption: 'The nights of this week used too much energy: one problem, one anomaly.',
+  },
+]} />
+
+One problem usually covers several windows, so the model joins them. A short dip under the threshold stays inside. A
+window alone is usually too short, so it is dropped. The score of the anomaly is the highest score of its windows.
+
+### Compare score and impact
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/how-it-works-impact.svg',
+    alt: 'Two real anomalies on the same scale. A peak has the score 1,057, takes 2 days 19 hours, and has the impact 5,537. A long change has the score 366, takes 7 days, and has the impact 20,800',
+    caption: 'The score is the height, and the impact is the whole red area.',
+  },
+]} />
+
+**Impact** is the score multiplied by the time. Use the score to find sudden events, and the impact to find long
+problems. In views and in ThingsBoard, these numbers have <DocLink product={props.product}
+path='anomaly/visualization#names-of-score-and-impact'>other names</DocLink>.
+
+### Explain why it is anomalous
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/how-it-works-reasons.svg',
+    alt: 'Eight small charts, one for each reason, with the usual behavior and the anomaly: Level shift, Drift, Fluctuation, Spike, Pattern shift, Unusual, Stuck, and Duty',
+    caption: 'Eight reasons that the model can name.',
+  },
+]} />
+
+For each anomaly, the model shows which field changed and how:
 
 - **Level shift**: The values are higher or lower than usual.
 - **Drift**: The values slowly move away from the usual level.
 - **Fluctuation**: The values swing more or less than usual.
-- **Stuck**: The value does not change when it should.
 - **Spike**: A short, sharp peak.
 - **Pattern shift**: The usual pattern comes earlier or later.
+- **Unusual**: The behavior is different, but it is none of the others.
+- **Stuck**: The value does not change when it should.
 - **Duty**: A device that turns on and off works more or less than usual.
-- **Unusual**: The behavior is different, but it is none of the above.
 
-In the example, the reason is a **Spike**: the energy reached 1,440, and at this time it is usually between 203 and 968.
+You see the reasons on the <DocLink product={props.product}
+path='anomaly/interface/anomaly-review-tab#why-it-is-anomalous'>Anomaly Review tab</DocLink>.
 
-A model with several fields shows how much each of them adds to the score. This is where to start your check. See
-<DocLink product={props.product} path='anomaly/interface/anomaly-review-tab#why-it-is-anomalous'>Anomaly Review
-tab</DocLink>.
+## AUTO mode
 
-## Automatic tuning and sensitivity
+AUTO mode finds the settings for you. It is on for every model from the wizard, and it needs at least 14 days of
+history. On the <DocLink product={props.product} path='anomaly/interface/properties-tab#detection'>Properties
+tab</DocLink>, it is called **Automatic** tuning.
 
-By default, the model finds its own settings: the window length, the number of clusters, the clustering algorithm, and
-the threshold. This is **automatic tuning**. It works like a test:
+### What settings it tries
 
-1. The model trains on the first part of the history and keeps the last quarter for the test.
-2. It tries several settings. For each one, it counts false alarms on the test part.
-3. It adds artificial faults to the test part, like peaks and stuck values, and counts how many of them each setting
-   finds.
-4. It takes the setting that finds the most faults and stays within the limit of false alarms.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/how-it-works-tries.svg',
+    alt: 'The 12 settings of the example in 8 groups, with the share of faults that each one found: from 58% for Feature based to 90% for HDBSCAN. GMM is the best within the limits with 82%, and the final model finds 85%',
+    caption: 'Every setting that the example model tried.',
+  },
+]} />
 
-**Sensitivity** sets that limit:
+The model starts with settings that fit your data, then changes them step by step. For each one, it checks how many
+faults it finds and how many false alarms it raises.
 
-| Sensitivity | False alarms allowed for each device or asset |
-|-------------|-----------------------------------------------|
-| **Strict** | About 1 in a month |
-| **Balanced** | About 2 in a month |
-| **Don't miss anything** | About 4 in a month |
+### How it picks the best settings
 
-In the example, the model tried 12 settings. The best one found 85% of the artificial faults, with fewer than one false
-alarm for each building in a month. The
-<DocLink product={props.product} path='anomaly/interface/training-report-tab'>Training Report tab</DocLink> shows every
-setting it tried.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/how-it-works-auto.svg',
+    alt: 'Three steps of AUTO: hide the last 90 days of the history, add 74 artificial faults of 6 kinds to them, and compare the settings by faults found, false alarms, and windows marked',
+    caption: 'AUTO tests every setting on data that the model did not see.',
+  },
+]} />
 
-If you want to choose the settings yourself, use **Manual** tuning on the
-<DocLink product={props.product} path='anomaly/interface/properties-tab#detection'>Properties tab</DocLink>.
+The best setting finds the most artificial faults and stays within two limits: how many false alarms it raises, and how
+many windows it marks. In the example, HDBSCAN found 90% of the faults, but it marked too many windows, so GMM won. Then
+the sensitivity lowered the threshold, and the final model finds 85%.
 
-## What happens with new data
+### How sensitivity changes the result
 
-A trained model does not learn from new data. When it scans, it cuts the new telemetry into the same windows and
-compares them with the clusters it already has. So a scan is fast, and the same behavior always gets the same score.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/how-it-works-sensitivity.svg',
+    alt: 'The scores of South Classroom Hall with three thresholds: Strict at 275, Balanced at 250, and Don’t miss anything at 201. In all buildings, they give 22, 27, and 49 anomalies',
+    caption: 'The same scores, but a different threshold.',
+  },
+]} />
 
-New data gets into the model in two ways:
+**Sensitivity** does not change the clusters. It moves only the threshold. A lower threshold finds more anomalies, but
+it also raises more false alarms.
 
-- **Periodic scanning**: The model scans new telemetry on a schedule. See
-  <DocLink product={props.product} path='anomaly/monitoring#periodic-scanning'>Monitoring and alarms</DocLink>.
-- **Manual scan**: You choose the period to scan. See
-  <DocLink product={props.product} path='anomaly/monitoring#scan-historical-data-reprocess'>Scan historical
-  data</DocLink>.
+### See the search in the Training report
 
-<Aside type="note">
-If the normal behavior changes, like after a repair or a new work schedule, train the model again on recent data. Until
-then, it marks the new behavior as an anomaly.
-</Aside>
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/training-auto-search.webp',
+    alt: 'Training report tab with the AUTO search block: a chart and a table of the settings the model tried, with false alarms and test faults caught for each',
+    caption: 'AUTO search: every setting of the example, and why one of them won.',
+  },
+]} />
+
+The <DocLink product={props.product} path='anomaly/interface/training-report-tab'>Training report tab</DocLink> shows how your
+model was trained:
+
+- <DocLink product={props.product} path='anomaly/interface/training-report-tab#auto-search'>AUTO search</DocLink>: Every
+  setting it tried, and why one of them won.
+- <DocLink product={props.product} path='anomaly/interface/training-report-tab#normal-and-rare-modes'>Normal and rare
+  modes</DocLink>: What it learned as normal.
+- <DocLink product={props.product} path='anomaly/interface/training-report-tab#threshold'>Threshold</DocLink>: The
+  scores of all windows.
+- <DocLink product={props.product} path='anomaly/interface/training-report-tab#what-it-catches'>What it
+  catches</DocLink>: Which faults it finds, and which it misses.
+
+## Model tasks
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/how-it-works-tasks.svg',
+    alt: 'Three tasks on one timeline. Train reads the training period, builds a new model, and replaces all anomalies. Refresh scans new data on a schedule, adds anomalies, and can raise alarms and save scores. Reprocess scans any period you choose and replaces the anomalies in it',
+    caption: 'Three tasks work with the model. Only Train changes it.',
+  },
+]} />
+
+- **Train** builds the model. Run it again when normal behavior changes, like after a repair or a new work schedule.
+  Until then, the model marks the new behavior as an anomaly.
+- **Refresh** is called **Periodic Scanning** in Trendz. Only this task raises alarms and saves scores to ThingsBoard.
+  To turn it on, see <DocLink product={props.product}
+  path='anomaly/monitoring#step-2-turn-on-periodic-scanning'>Monitoring & Alarms</DocLink>.
+- **Reprocess** starts with **Scan Recent Data**. Use it to check an old period, or devices that were not in the
+  training. See <DocLink product={props.product} path='anomaly/monitoring#manual-scan'>Manual scan</DocLink>.
+
+## Where to go next
+
+<InstallationCardGrid product={props.product} items={[
+  {
+    path: 'anomaly/interface/training-report-tab',
+    title: 'Training Report Tab',
+    description: 'How your model was trained, and how much you can trust it.',
+    icon: '/src/assets/images/trendz/vibration/icon-book.svg',
+    accent: '#7c3aed',
+    hero: true,
+  },
+  {
+    path: 'anomaly/interface/clusters-tab',
+    title: 'Clusters Tab',
+    description: 'The normal and rare behavior the model learned, and how to correct it.',
+    icon: '/src/assets/images/trendz/vibration/icon-spectrum.svg',
+    accent: '#10b981',
+    hero: true,
+  },
+  {
+    path: 'anomaly/monitoring',
+    title: 'Monitoring & Alarms',
+    description: 'Scan new data on a schedule, save the scores to ThingsBoard, and raise alarms.',
+    icon: '/src/assets/images/trendz/vibration/icon-clock.svg',
+    accent: '#2A7DEC',
+    hero: true,
+  },
+]} />

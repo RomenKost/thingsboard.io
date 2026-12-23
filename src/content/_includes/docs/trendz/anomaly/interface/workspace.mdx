@@ -1,237 +1,247 @@
-import { Aside, Steps } from '@astrojs/starlight/components';
 import DocLink from '@components/DocLink.astro';
 import ImageGallery from '@components/ImageGallery.astro';
 import InstallationCardGrid from '@components/InstallationCardGrid.astro';
 
-**Anomaly Models** in the left menu is where you create, open, and manage anomaly models. You also see the anomalies of
-all models there, in one list.
+**Anomaly Models** in the left menu is where you create, open, and manage anomaly models.
 
 ## Layout
 
-You work with two screens. The **main page** covers all models of the tenant and has three tabs:
+You work with two screens. The **main page** shows all models, and the **model page** shows one of them.
 
-- **[Summary](#summary-tab)**: How many of your devices are watched, and how healthy they are.
-- **[Models](#models-tab)**: The list of models.
-- **[Anomalies](#anomalies-tab)**: The anomalies of all models in one list.
+### Main page
 
-**Create model** in the top right corner opens the wizard, described in
-<DocLink product={props.product} path='anomaly/getting-started'>Getting Started</DocLink>.
-
-The **model page** shows one model. It opens when you click **Open Model** in the list.
+It opens when you click **Anomaly Models**.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/workspace-model-page.webp',
-    alt: 'Model page with five numbered areas: the model name with the Enabled badge, Scan Recent Data, Share to dashboard, More actions, and the tabs Result, Anomaly Review, Clusters, Training report, Properties, and Tasks',
-    caption: 'The model page: name (1), actions (2–4), and tabs (5).',
+    src: '/src/assets/images/trendz/anomaly/workspace-layout-main.webp',
+    alt: 'Main page with four numbered areas: Anomaly Models in the left menu, the tabs Summary, Models, and Anomalies, the Create model button, and the content of the open tab',
+    caption: 'The main page: the menu (1), the tabs (2), Create model (3), and the open tab (4).',
   },
 ]} />
 
-| # | Area | Contents |
-|---|------|----------|
-| **1** | **Name** | The model name. The badge shows whether periodic scanning is on: **Enabled** or **Disabled** |
-| **2** | **[Scan Recent Data](#scan-recent-data)** | Scans a period that you choose |
-| **3** | **[Share to dashboard](#share-to-dashboard)** | Adds the model to a ThingsBoard dashboard |
-| **4** | **[More actions](#more-actions)** | Copies the model or opens its monitoring settings |
-| **5** | **[Tabs](#model-tabs)** | The results of the model, its settings, and its tasks |
+1. **Anomaly Models**: Brings you back to this page from any place in Trendz.
+2. **Tabs**: [Summary](#summary-tab) shows the state of all your devices, [Models](#models-tab) is the list of models,
+   and [Anomalies](#anomalies-tab) is the list of anomalies from all models.
+3. **Create model**: Opens the <DocLink product={props.product} path='anomaly/getting-started'>wizard</DocLink>. The button is on every tab.
+4. **Open tab**: The content of the tab that you choose.
 
-## Summary tab
+### Model page
 
-The page opens on this tab. It answers two questions: which devices no model watches, and where the anomalies are.
+It opens when you click **Open Model** on the **Models** or **Anomalies** tab.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/workspace-summary.webp',
+    src: '/src/assets/images/trendz/anomaly/workspace-layout-model.webp',
+    alt: 'Model page with five numbered areas: the model name with the Enabled badge, the tabs, Scan Recent Data, Share to dashboard, and More actions',
+    caption: 'The model page: the name (1), the tabs (2), and the actions (3–5).',
+  },
+]} />
+
+1. **Name**: The badge shows whether periodic scanning is on: **Enabled** or **Disabled**. Click **Anomaly Detection**
+   before the name to go back.
+2. **Tabs**: [Tasks](#tasks-tab) is described below. Each of the other tabs has [its own page](#where-to-go-next).
+3. **[Scan Recent Data](#scan-recent-data)**: Scans a period that you choose.
+4. **[Share to dashboard](#share-to-dashboard)**: Adds the model to a ThingsBoard dashboard.
+5. **[More actions](#more-actions)**: Copies the model, or opens its monitoring settings.
+
+The name, the tabs, and the actions stay in place when you switch between the tabs.
+
+## Summary tab
+
+The main page opens on this tab. Use it to see which devices no model watches, and where the anomalies are.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/workspace-tab-summary.webp',
     alt: 'Summary tab with six numbered areas: Function Monitoring, Fleet Stability, Detection Impact, Operational Automation, Profile Coverage, and System Pulse',
     caption: 'The Summary tab: totals (1–4), profiles (5), and recent scans (6).',
   },
 ]} />
 
-| # | Area | Contents |
-|---|------|----------|
-| **1** | **Function Monitoring** | How many devices and assets a model scans on a schedule, how many have a model without a schedule, and how many have no model |
-| **2** | **Fleet Stability** | How many devices and assets have anomalies, are healthy, or were never scanned |
-| **3** | **Detection Impact** | The number of anomalies that all models found, and a timeline by month. Red months have the most anomalies |
-| **4** | **Operational Automation** | The number of ThingsBoard alarms raised by the models, by severity |
-| **5** | **Profile Coverage** | Every device and asset profile, with its models and anomalies. **View** opens the models of the profile, and **+ Create** opens the wizard for it |
-| **6** | **System Pulse** | The latest scans of all models. Green means no anomalies, orange means anomalies, red means that the scan failed, and gray means that it was canceled. Click a scan to open its results |
+1. **Function Monitoring**: How many devices and assets are scanned on a schedule, have a model without a schedule, or
+   have no model.
+2. **Fleet Stability**: How many of them have anomalies, are healthy, or were never scanned.
+3. **Detection Impact**: The number of anomalies from all models, and a timeline by month. Red months have the most.
+4. **Operational Automation**: The number of ThingsBoard alarms raised by the models, by severity.
+5. **Profile Coverage**: Every device and asset profile. **View** opens its models, and **+ Create** opens the wizard for
+   it.
+6. **System Pulse**: The latest scans. Green means no anomalies, orange means anomalies, red means that the scan failed,
+   and gray means that it was canceled. Click a scan to open its results.
 
 ## Models tab
 
-The list of all models. Click a row to see the model in the panel on the right.
+All models in one list. Click a row to see the details on the right.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/workspace-models.webp',
+    src: '/src/assets/images/trendz/anomaly/workspace-tab-models.webp',
     alt: 'Models tab with three numbered areas: the search, profile filter, and chips, the table of models, and the detail panel of the selected model',
     caption: 'The Models tab: filters (1), models (2), and the detail panel (3).',
   },
 ]} />
 
-Each row in the table shows:
+1. **Filters**: Find a model by its name, its profile, or its state.
+2. **Models**: One row for each model.
+3. **Detail panel**: The results of the selected model, and what is turned on.
 
-| Column | Description |
-|--------|-------------|
-| **Name** | The model name and the profile it reads |
-| **Created** | When the model was created |
-| **Status** | **Queued** or **Running** during the training, then **Ready**. **Failed** if the training stopped with an error, and **Canceled** if you stopped it |
-| **Purpose** | The <DocLink product={props.product} path='anomaly/getting-started#step-2-choose-detection-intent'>intent</DocLink> of the model |
-| **Monitoring** | Whether the model scans new data on a schedule |
-| **Alerts** | Whether the model raises alarms |
-| **Track Score** | Whether the model saves its scores to ThingsBoard |
-| **Anomalies** | The number of anomalies the model found |
-| **Entities** | The number of devices or assets with anomalies, out of all that the model scans |
+**What each column shows**
 
-### Find a model
+- **Name**: The model name and its profile.
+- **Created**: When the model was created.
+- **Status**: **Queued** or **Running** during the training, then **Ready**. **Failed** means that the training stopped
+  with an error, and **Canceled** means that you stopped it.
+- **Purpose**: The <DocLink product={props.product} path='anomaly/getting-started#step-2-choose-detection-intent'>intent</DocLink> of the model.
+- **Monitoring**, **Alerts**, and **Track Score**: Whether the model scans new data, raises alarms, and saves its scores.
+- **Anomalies**: The number of anomalies.
+- **Entities**: The number of devices or assets with anomalies, out of all that the model scans.
 
-- **Search**: Finds models by name as you type.
-- **Profile filter**: Shows the models of one device or asset profile.
-- **Chips**: Show the models with one property: **Failed**, **Monitoring ON**, **No Monitoring**, or **Alarms ON**.
-
-### Detail panel
-
-The panel shows the anomalies, the peak score, the affected items, and the alarms of the model. Below them you see what
-is turned on, the profile, and the time of the last run.
-
-- **Open Model**: Opens the model page on the **Result** tab.
-- **Run Scan**: Scans a period that you choose. It is the same as [Scan Recent Data](#scan-recent-data).
-- **Pencil icon**: Renames the model.
-
-### Rename, train, or delete a model
-
-Click the three dots at the end of the row.
+**What you can do here**
 
 <ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/workspace-models-chip.webp',
+    alt: 'Models tab with the chip Monitoring ON selected and highlighted above the list of models',
+    caption: 'Show only the models with monitoring.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/workspace-models-panel.webp',
+    alt: 'Models tab with the Run Scan and Open Model buttons highlighted in the detail panel',
+    caption: 'Open the model or run a scan.',
+  },
   {
     src: '/src/assets/images/trendz/anomaly/workspace-models-menu.webp',
     alt: 'Models tab with the row menu of a model open and highlighted: Rename, Train, and Delete',
-    caption: 'The row menu of a model.',
+    caption: 'Rename, train, or delete the model.',
   },
 ]} />
 
-- **Rename**: Makes the name editable. Type the new name and press **Enter**.
-- **Train**: Starts the training. It is available only when the model needs it, like after a change of its settings.
-- **Delete**: Deletes the model with all its anomalies, after you confirm. You cannot restore it.
+- **Filter the list**: Click a chip: **Failed**, **Monitoring ON**, **No Monitoring**, or **Alarms ON**.
+- **Open Model**: Opens the model page.
+- **Run Scan**: Scans a period that you choose. It is the same as [Scan Recent Data](#scan-recent-data).
+- **Rename**: Click the pencil in the panel, or the three dots at the end of the row.
+- **Train**: Click the three dots. The option works only when the model [needs training](#retraining).
+- **Delete**: Click the three dots. The model and all its anomalies are deleted, and you cannot restore them.
 
 ## Anomalies tab
 
-Every anomaly of every model, the newest first. Use this tab for a daily check, when you do not want to open each model.
+The anomalies of all models, the newest first. Use it for a daily check, when you do not want to open each model.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/workspace-anomalies.webp',
+    src: '/src/assets/images/trendz/anomaly/workspace-tab-anomalies.webp',
     alt: 'Anomalies tab with three numbered areas: the search, profile filter, and date range, the table of anomalies, and the detail panel of the selected anomaly',
     caption: 'The Anomalies tab: filters (1), anomalies (2), and the detail panel (3).',
   },
 ]} />
 
-| Column | Description |
-|--------|-------------|
-| **Time** | The start and the end of the anomaly |
-| **Item** | The device or asset |
-| **Duration** | How long the anomaly lasted |
-| **Score** | The highest score of the anomaly |
-| **Impact** | The score and the duration together. See <DocLink product={props.product} path='anomaly/how-it-works#score-and-impact'>Score and impact</DocLink> |
-| **Model** | The model that found it |
-| **Alarm** | The severity of its ThingsBoard alarm, if there is one |
+1. **Filters**: The item, the profile, and the date range. The default range is the last 3 months.
+2. **Anomalies**: The time, the item, the duration, the score, the
+   <DocLink product={props.product} path='anomaly/how-it-works#compare-score-and-impact'>impact</DocLink>, the model, and the severity of the alarm.
+3. **Detail panel**: The selected anomaly. **Anomaly Review** opens it on the telemetry chart, and **Open Model** opens
+   its model.
 
-You can search by item name, choose a profile, and change the date range. The default range is the last 3 months.
+## Model actions
 
-Click a row to see the anomaly in the panel. **Open Model** opens the model, and **Anomaly Review** opens this anomaly
-on the telemetry chart.
-
-## Model tabs
-
-- **Result**: All anomalies of the model at a glance.
-- **Anomaly Review**: One anomaly in detail, and the reason for it.
-- **Clusters**: The behavior the model learned as normal.
-- **Training report**: How the model was trained, and how much you can trust it.
-- **Properties**: The settings of the model.
-- **Tasks**: The trainings and scans of the model.
-
-The first five tabs have their own pages, linked [below](#explore-the-tabs-in-detail).
-
-### Tasks tab
-
-This tab shows whether the last training or scan finished, and when.
-
-<ImageGallery images={[
-  {
-    src: '/src/assets/images/trendz/anomaly/workspace-tasks.webp',
-    alt: 'Tasks tab with three tasks of the model, the row menu with Details and Go to Task, and the System Pulse panel with the latest scans',
-    caption: 'The Tasks tab: the tasks of the model, and its latest scans in System Pulse.',
-  },
-]} />
-
-A model has up to three tasks:
-
-| Job type | What it does |
-|----------|--------------|
-| **Build anomaly model** | Trains the model |
-| **Anomaly autodiscovery** | Scans new data on the <DocLink product={props.product} path='anomaly/monitoring#periodic-scanning'>schedule</DocLink> |
-| **Find anomalies** | Scans the period you choose in [Scan Recent Data](#scan-recent-data) |
-
-Click the three dots at the end of a row for more:
-
-- **Details**: Shows every run of the task with its start time, duration, and status. A failed run shows the error.
-- **Go to Task**: Opens the task on the <DocLink product={props.product} path='tasks-service'>Tasks</DocLink> page.
-
-## Actions
-
-The actions are in the top right corner of every tab of the model.
+The three buttons in the top right corner of the model page work on every tab.
 
 ### Scan Recent Data
 
-Scans a period with the trained model. Use it to check the last hours now, or to look for anomalies in older data.
+Use it to check the last hours now, or to look for anomalies in older data.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/scan-recent-data.webp',
-    alt: 'Run Reprocess Task dialog with the date range Last 7 days, the scope Trained items, and the Run button highlighted',
+    src: '/src/assets/images/trendz/anomaly/workspace-actions-scan.webp',
+    alt: 'Scan Recent Data dialog with the date range Last 7 days and the scope Trained items highlighted',
     caption: 'The date range and the items to scan.',
   },
 ]} />
 
-For the steps and the options, see
-<DocLink product={props.product} path='anomaly/monitoring#scan-historical-data-reprocess'>Scan historical
-data</DocLink>.
+For the steps, see <DocLink product={props.product} path='anomaly/monitoring#manual-scan'>Manual scan</DocLink>.
 
 ### Share to dashboard
 
-Adds the metrics, the heatmap, the top anomalies, and the chart of the model to a ThingsBoard dashboard. See
-<DocLink product={props.product} path='widgets/anomaly#share-to-a-dashboard'>Share to a dashboard</DocLink>.
+Adds the metrics, the heatmap, the top anomalies, the chart, and the table of the model to a ThingsBoard dashboard.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/workspace-actions-share.webp',
+    alt: 'Share to dashboard dialog with the dashboard, the state, and the highlighted list of widgets to add',
+    caption: 'The dashboard and the widgets to add.',
+  },
+]} />
+
+For the steps, see <DocLink product={props.product} path='widgets/anomaly#share-to-a-dashboard'>Share to a dashboard</DocLink>.
 
 ### More actions
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/workspace-more-actions.webp',
-    alt: 'Result tab with the More actions menu open and highlighted: Duplicate and Monitoring',
+    src: '/src/assets/images/trendz/anomaly/workspace-actions-more.webp',
+    alt: 'Model page with the More actions menu open and highlighted: Duplicate and Monitoring',
     caption: 'The More actions menu.',
   },
 ]} />
 
-- **Duplicate**: Opens a new model with the same settings in a new browser tab. Change what you need and click **Build
-  model**. Use it to try other settings and keep the first model. The copy does not take the monitoring settings.
-- **Monitoring**: Opens the <DocLink product={props.product} path='anomaly/monitoring'>monitoring settings</DocLink> of
-  the model.
+- **Duplicate**: Opens a new model with the same settings in a new browser tab. Use it to try other settings and keep the
+  first model. The copy does not take the monitoring settings.
+- **Monitoring**: Opens the <DocLink product={props.product} path='anomaly/monitoring#set-up-monitoring'>monitoring settings</DocLink>.
 
-## When a model needs training
+## Tasks tab
 
-Sometimes a model shows a message with a **Train** or **Retrain** button:
+The last tab of the model page. Open it to see whether the last training or scan finished.
 
-- **The model is new**: It has settings, but it was never trained.
-- **The settings changed**: The results belong to the old settings.
-- **Trendz was updated**: The new version detects anomalies in a better way, and the model must learn again.
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/workspace-tab-tasks.webp',
+    alt: 'Tasks tab with two numbered areas: the three tasks of the model, and the System Pulse panel with the latest scans',
+    caption: 'The Tasks tab: the tasks (1), and the latest scans (2).',
+  },
+]} />
 
-Until you train the model, it does not scan new data.
+1. **Anomaly Tasks**: The tasks of the model, with the time of the last change and the status.
+2. **System Pulse**: The latest scans of this model. The colors are the same as on the [Summary tab](#summary-tab).
 
-<Aside type="note">
-Training starts from the beginning: the model loses its anomalies and turns off its monitoring. Turn the monitoring on
-again after the training.
-</Aside>
+A model has up to three tasks:
 
-## Explore the tabs in detail
+- **Build anomaly model**: Trains the model.
+- **Anomaly autodiscovery**: Scans new data on the
+  <DocLink product={props.product} path='anomaly/monitoring#step-2-turn-on-periodic-scanning'>schedule</DocLink>.
+- **Find anomalies**: Scans the period from **Scan Recent Data**.
+
+Click the three dots at the end of a row for more:
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/workspace-task-menu.webp',
+    alt: 'Tasks tab with the row menu of a task open and highlighted: Details and Go to Task',
+    caption: 'The menu of a task.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/workspace-task-details.webp',
+    alt: 'Task Executions dialog with every run of the task: the start time, the duration, the finish time, and the status',
+    caption: 'Details: every run of the task.',
+  },
+]} />
+
+- **Details**: Every run of the task. A failed run shows the error.
+- **Go to Task**: Opens the task on the <DocLink product={props.product} path='tasks-service'>Tasks</DocLink> page.
+
+## Retraining
+
+Sometimes a model shows a message with a **Train** or **Retrain** button. Until you click it, the model does not scan new
+data.
+
+- **The model is not trained yet**: The model has settings, but it was never trained.
+- **Settings changed**: The results belong to the old settings.
+- **Anomaly engine updated**: The new version of Trendz detects anomalies more accurately, and the model must learn again.
+
+The training deletes the old anomalies and finds them again with the new model. To learn what happens to scans and
+alarms, see <DocLink product={props.product} path='anomaly/monitoring#after-retraining'>After retraining</DocLink>.
+
+## Where to go next
+
+<span id="explore-the-tabs-in-detail"></span>
 
 <InstallationCardGrid product={props.product} items={[
   {
@@ -272,6 +282,14 @@ again after the training.
     description: 'Every setting of the model, and what happens when you change it.',
     icon: '/src/assets/images/trendz/vibration/icon-wrench.svg',
     accent: '#10b981',
+    hero: true,
+  },
+  {
+    path: 'anomaly/monitoring',
+    title: 'Monitoring & Alarms',
+    description: 'Scan new data on a schedule, save the scores to ThingsBoard, and raise alarms.',
+    icon: '/src/assets/images/trendz/vibration/icon-clock.svg',
+    accent: '#2A7DEC',
     hero: true,
   },
 ]} />

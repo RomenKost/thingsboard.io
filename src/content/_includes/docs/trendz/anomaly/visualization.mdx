@@ -102,7 +102,7 @@ anomalies, remove the date field.
 
 ## Business entity fields
 
-When the model <DocLink product={props.product} path='anomaly/monitoring#save-scores-as-telemetry'>saves its scores as
+When the model <DocLink product={props.product} path='anomaly/monitoring#step-3-turn-on-anomaly-score-saving'>saves its scores as
 telemetry</DocLink>, Trendz adds two fields to the business entity: the name of the model with **Score** and with
 **Score Index**. You use them like any other telemetry field.
 
@@ -136,6 +136,19 @@ too high.
 
 The model saves scores only for the data it scans after you turn on the saving. For older anomalies, use [Anomaly
 fields](#anomaly-fields).
+
+## Names of score and impact
+
+The score shows how strong an anomaly is. The impact is the
+<DocLink product={props.product} path='anomaly/how-it-works#compare-score-and-impact'>score and the duration
+together</DocLink>. The same two numbers have different names in Trendz and ThingsBoard:
+
+| Where | Score | Impact |
+|-------|-------|--------|
+| Tabs of the model and the **Anomalies** list | **Score**, **Peak Score** | **Impact**, **Total Impact** |
+| Anomaly fields in views | **SCORE** | **SCORE_INDEX** |
+| Fields saved to a business entity | **Score** | **Score Index** |
+| Telemetry in ThingsBoard | `_EAD_<key>` | `_EID_<key>` |
 
 ## Anomaly view
 

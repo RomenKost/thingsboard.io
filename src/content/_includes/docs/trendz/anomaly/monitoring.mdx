@@ -1,185 +1,405 @@
 import { Aside, Steps } from '@astrojs/starlight/components';
 import DocLink from '@components/DocLink.astro';
 import ImageGallery from '@components/ImageGallery.astro';
+import InstallationCardGrid from '@components/InstallationCardGrid.astro';
+import { Products } from '@models/site.models';
 
-A trained model can watch new data without you. It scans the data on a schedule, saves the anomaly scores to
-ThingsBoard, and raises alarms when an anomaly is strong enough.
+A trained model can watch new data for you. It scans the data on a schedule, saves the anomaly scores to ThingsBoard,
+and raises an alarm when something is wrong.
 
-<ImageGallery images={[
-  {
-    src: '/src/assets/images/trendz/anomaly/monitoring-alarm-list.webp',
-    alt: 'Alarms page of ThingsBoard with eight alarms of the type Anomaly for two buildings, with the severities Warning and Major',
-    caption: 'Alarms from an anomaly model in ThingsBoard.',
-  },
-]} />
-
-## Open the monitoring settings
-
-Use one of these ways:
-
-- **Configure** in **Continuous Monitoring** on the
-  <DocLink product={props.product} path='anomaly/interface/result-tab#continuous-monitoring'>Result tab</DocLink>.
-- **More actions** > **Monitoring** in the top right corner of the model.
+## What monitoring does
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-1-configure.webp',
-    alt: 'Result tab of a model without monitoring, with the Configure button highlighted in Continuous Monitoring',
-    caption: 'Configure on the Result tab.',
+    src: '/src/assets/images/trendz/anomaly/monitoring-scan.svg',
+    alt: 'One scheduled scan across ThingsBoard and Trendz: new telemetry is read, compared with normal behavior, and anomalies are found; then scores are saved to ThingsBoard, alarms are raised, updated, or cleared, and tenant administrators get notifications; the switches Periodic Scanning, Anomaly Score Saving, and Generate Alerts sit beside the steps they control',
+    caption: 'One scheduled scan. Each switch turns on the step beside it.',
   },
 ]} />
 
-The window has three parts. **Periodic Scanning** is the main one: scores and alarms come from scheduled scans, so you
-cannot turn them on without it. After you change something, click **Save Changes**.
+You control it with three switches:
 
-If you created the model with the **Operational Monitoring** intent, the scanning and the saving of scores are already
-on. Only the alarms are off.
+- **Periodic Scanning**: Runs the scan. The other two work only with it.
+- **Anomaly Score Saving**: Writes the scores to your devices as telemetry.
+- **Generate Alerts**: Raises and clears alarms in ThingsBoard.
 
-## Periodic scanning
+## Set up monitoring
 
-The model scans the data that arrived after the last scan. It finds new anomalies and continues the ones that still
-last.
+### Step 1. Open the monitoring settings
+
+Open the model and click **Configure** in **Continuous Monitoring** (1), or **More actions** > **Monitoring** (2).
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-2-scanning.webp',
-    alt: 'Monitoring configuration dialog with the Periodic Scanning toggle, the time range of 1 day, Align to time unit start, and the scope Trained items highlighted',
-    caption: 'A scan every day for the items the model was trained on.',
+    src: '/src/assets/images/trendz/anomaly/monitoring-setup-1-open.webp',
+    alt: 'Result tab of an anomaly model with the Configure button marked 1 and Monitoring in the More actions menu marked 2',
+    caption: 'Configure (1) or More actions > Monitoring (2).',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-setup-1-dialog.webp',
+    alt: 'Monitoring configuration dialog with three switches turned off: Periodic Scanning, Anomaly Score Saving, and Generate Alerts',
+    caption: 'The three switches.',
   },
 ]} />
 
-- **Timerange**: How often the model scans, in minutes, hours, or days. The default is 1 day.
+If you chose the **Operational Monitoring** intent for the model, the first two switches are already on.
+
+### Step 2. Turn on Periodic Scanning
+
+Turn on **Periodic Scanning**. Then choose how often the model scans, and which devices.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-setup-2-scanning.webp',
+    alt: 'Monitoring configuration dialog with the Periodic Scanning switch turned on and highlighted',
+    caption: 'Turn on Periodic Scanning.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-setup-2-frequency.webp',
+    alt: 'Timerange highlighted with its list of units open: Minute, Hour, and Day',
+    caption: 'How often to scan.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-setup-2-scope.webp',
+    alt: 'Scope highlighted with three options: Trained items, All in profile, and Specific',
+    caption: 'Which devices to scan.',
+  },
+]} />
+
+- **Timerange**: How often the model scans, in minutes, hours, or days. A scan compares complete
+  <DocLink product={props.product} path='anomaly/how-it-works#stage-1-cut-the-history-into-windows'>windows</DocLink>
+  only. If the window is one day, scanning every minute does not find anomalies earlier.
 - **Align to time unit start**: Starts the scans at the beginning of the hour or the day. If it is off, the time depends
-  on when you saved the settings. It is off by default.
-- **Scope**: Which items the model scans. The default is **Trained items**.
-  - **Trained items**: The items the model learned from.
-  - **All in profile**: All items of the profile, including the ones that the model never saw. Use it for similar
-    devices, and when you add new devices often.
-  - **Specific**: Only the items you choose.
-
-Choose a time range that fits the reaction time you need. A shorter one finds anomalies earlier, but it sends more
-requests to ThingsBoard. The model compares complete
-<DocLink product={props.product} path='anomaly/how-it-works#windows'>windows</DocLink> only, so if the window is one
-day, it does not help to scan every minute.
+  on when you saved the settings.
+- **Scope**: Which devices the model scans.
+  - **Trained items**: The devices the model learned from.
+  - **All in profile**: All devices of the profile, also the new ones. Use it when your devices are similar.
+  - **Specific**: Only the devices you choose.
 
 <Aside type="note">
-The first scan covers everything after the last scanned moment. If this was months ago, the model can find many old
-anomalies at once, and raise alarms for them too.
+The first scan starts right after you save the settings. It covers all data since the training, so it can find many old
+anomalies at once.
 </Aside>
 
-## Save scores as telemetry
+### Step 3. Turn on Anomaly Score Saving
 
-The model saves its scores to the devices as usual telemetry. Then you can use them in ThingsBoard dashboards and rule
-chains, and as <DocLink product={props.product} path='anomaly/visualization#business-entity-fields'>fields in Trendz
-views</DocLink>. To turn it on, enable **Anomaly Score Saving**.
+Turn on **Anomaly Score Saving** to use the scores in ThingsBoard dashboards and rule chains.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-3-scores.webp',
-    alt: 'Monitoring configuration dialog with the Anomaly Score Saving toggle, the telemetry key, and the write frequency highlighted',
+    src: '/src/assets/images/trendz/anomaly/monitoring-setup-3-scores.webp',
+    alt: 'Monitoring configuration dialog with the Anomaly Score Saving switch, the telemetry key, and the write frequency highlighted',
     caption: 'The telemetry key and the write frequency.',
   },
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-saved-scores.webp',
-    alt: 'Latest telemetry of a device in ThingsBoard with the saved score and score index highlighted',
-    caption: 'The saved values in the latest telemetry of a device.',
+    src: '/src/assets/images/trendz/anomaly/monitoring-setup-3-frequency.webp',
+    alt: 'Write frequency highlighted with its list open: Every minute, Every hour, and Every day',
+    caption: 'How often a value is saved.',
   },
 ]} />
 
-- **Telemetry key**: The name of the saved values. The default comes from the name of the model.
+- **Telemetry key**: The name of the saved values. If you change it later, the old values stay under the old name.
 - **Write frequency**: One value is saved for every minute, hour, or day. It cannot be longer than the window of the
-  model. The default is **Every day**.
+  model.
 
-Each item gets two keys:
+To see what is saved and how to show it on a dashboard, go to
+[Save anomalies as ThingsBoard telemetry](#save-anomalies-as-thingsboard-telemetry).
 
-- **`_EAD_<key>`**: The highest score in the interval. It is 0 when there is no anomaly.
-- **`_EID_<key>`**: The impact of the anomaly from its start until this moment. It grows while the anomaly lasts, so use
-  the latest or the highest value, not the sum.
+### Step 4. Turn on Generate Alerts
+
+Turn on **Generate Alerts** to get an alarm for every strong anomaly.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-setup-4-alerts.webp',
+    alt: 'Monitoring configuration dialog with the Generate Alerts switch, the alarm type, the action on deletion, and the severity thresholds highlighted',
+    caption: 'The alarm type, the action on deletion, and the severity levels.',
+  },
+]} />
+
+- **Alarm type**: The name of the alarm in ThingsBoard. Use a different one for each model to tell their alarms apart.
+- **On deletion**: What happens to the alarm when its anomaly is deleted, like after a new training. **Clear alarm**
+  keeps it in the history. **Delete alarm** removes it.
+- **Severity thresholds**: The lowest score for each severity. Turn off the levels you do not need.
+
+The default levels fit your model. To change them, see [How to choose the alarm
+levels](#how-to-choose-the-alarm-levels).
 
 <Aside type="note">
-If you change the key later, the old values stay under the old key. The saved values also stay in ThingsBoard after you
-delete the model.
+The first scan can raise many alarms for old anomalies. To avoid it, turn on the alarms after this scan. See [How to
+avoid an alarm storm](#how-to-avoid-an-alarm-storm).
 </Aside>
 
-## Generate alarms
+To see how an alarm starts and ends, and where to find it, go to
+[Raise ThingsBoard alarms on detected anomalies](#raise-thingsboard-alarms-on-detected-anomalies).
 
-The model raises a ThingsBoard alarm for every anomaly with a high enough score. Each anomaly has one alarm. When the
-anomaly ends, the model clears the alarm.
+### Step 5. Save
+
+Click **Save Changes**. The model becomes **Enabled**, and **Continuous Monitoring** shows what is on.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-setup-5-save.webp',
+    alt: 'Monitoring configuration dialog with all three switches turned on and the Save Changes button highlighted',
+    caption: 'Save Changes.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-setup-5-card.webp',
+    alt: 'Result tab with the Enabled badge highlighted, and Continuous Monitoring with the scan every day for eight devices, the saved scores, and the four alarm levels highlighted',
+    caption: 'The model is enabled.',
+  },
+]} />
+
+To see each scan and its result, open the
+<DocLink product={props.product} path='anomaly/interface/workspace#tasks-tab'>Tasks tab</DocLink>.
+
+## Save anomalies as ThingsBoard telemetry
+
+### What is saved to each device
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-scores.svg',
+    alt: 'Eight days of energy readings of one building with an anomaly from November 13 to 15: the saved score is 523, 836, and 483 on these days and 0 on the others, and the saved impact grows from 4,050 to 27,436 and 35,350',
+    caption: 'One anomaly, and the values saved for it every day.',
+  },
+]} />
+
+Each device gets two telemetry keys:
+
+- **`_EAD_<key>`**: The score. Use it to see how unusual the behavior is.
+- **`_EID_<key>`**: The impact. It grows while the anomaly lasts, so use the latest value, not the sum.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-scores-telemetry.webp',
+    alt: 'Latest telemetry of a device in ThingsBoard with the two saved keys highlighted: the score and the impact',
+    caption: 'The two keys in Latest telemetry of the device.',
+  },
+]} />
+
+### Show the scores on a dashboard
+
+Add the score to a chart next to the readings of the device. You see what happened and how unusual it was.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-dashboard.webp',
+    alt: 'ThingsBoard dashboard with the energy of a building and its anomaly score as red bars on one chart, and a table of anomaly alarms below',
+    caption: 'The energy and the anomaly score on one chart, with the alarms below.',
+  },
+]} />
+
+This dashboard uses two ThingsBoard widgets: **Time series chart** and **Alarms table**. You can also use the scores as
+<DocLink product={props.product} path='anomaly/visualization#business-entity-fields'>fields in Trendz views</DocLink>.
+
+## Raise ThingsBoard alarms on detected anomalies
+
+### How an alarm starts and ends
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-alarm.svg',
+    alt: 'Five days of one anomaly with four alarm levels: no alarm on day 1, a Minor alarm at the score 523 on day 2, Major at 836 on day 3, still Major on day 4 when the score is 483, and the alarm is cleared on day 5',
+    caption: 'One anomaly has one alarm.',
+  },
+]} />
+
+The severity follows the highest score of the anomaly, so it does not go down. When the anomaly ends, the model clears
+the alarm.
+
+### How to choose the alarm levels
+
+Each level is the lowest score for its severity. The lower the first level, the more alarms you get.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-levels.svg',
+    alt: 'Seventeen anomalies of one year with their scores and four alarm levels: 17 anomalies reach Warning, 7 reach Minor, 1 reaches Major, and none reaches Critical; start with Major if somebody must act now, with Minor for a daily check, and with Warning to see small changes too',
+    caption: 'The same year of data, and the number of alarms for each level.',
+  },
+]} />
+
+The default levels depend on the threshold of your model. **Warning** is the threshold itself, so every anomaly reaches
+it. **Minor** is 1.6 thresholds, **Major** is 3, and **Critical** is 4.
+
+**Check the levels on past anomalies**
+
+You can see how many alarms a level gives before you turn it on:
 
 <Steps>
-1. Turn on **Periodic Scanning**.
-2. Turn on **Generate Alerts**.
-3. Enter the **Alarm type** and choose what happens **On deletion**.
-4. Set the **Severity thresholds**.
-5. Click **Save Changes**.
+1. Open the **Anomaly Review** tab. In the table, click **Any level** and choose a level.
+2. Look at how many anomalies are left. Each of them would raise an alarm.
+3. Click some of them and look at the chart. Would you want an alarm for this?
+4. Open the monitoring settings. Turn off the levels that are too low, or change their numbers.
 </Steps>
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-4-alerts.webp',
-    alt: 'Monitoring configuration dialog with the Generate Alerts toggle, the alarm type, the action on deletion, the severity thresholds, and the Save Changes button highlighted',
-    caption: 'Steps 2–5: the alarm settings and Save Changes.',
+    src: '/src/assets/images/trendz/anomaly/monitoring-levels-1-filter.webp',
+    alt: 'Anomaly Score Table with the level filter open and highlighted: Any level, Warning and above, Minor and above, Major and above, and Critical',
+    caption: 'Step 1: choose a level.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-levels-2-count.webp',
+    alt: 'Anomaly Score Table with the filter Major and above highlighted and three anomalies left',
+    caption: 'Step 2: only three anomalies reach Major.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-levels-3-chart.webp',
+    alt: 'Anomaly Review tab with the second row of the table highlighted and this anomaly on the chart above',
+    caption: 'Step 3: one of the anomalies on the chart.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-levels-4-settings.webp',
+    alt: 'Monitoring configuration dialog with the severity thresholds highlighted: Warning is turned off, and Minor, Major, and Critical are on',
+    caption: 'Step 4: Warning is off, so alarms start with Minor.',
   },
 ]} />
 
-- **Alarm type**: The name of the alarm in ThingsBoard. Use your own name for each model, so you can tell their alarms
-  apart. The default is **Anomaly**.
-- **On deletion**: What happens to the alarm when its anomaly is deleted, like after a new training. **Clear alarm**
-  keeps it in the history, and **Delete alarm** removes it. The default is **Clear alarm**.
-- **Severity thresholds**: The lowest score for **Warning**, **Minor**, **Major**, and **Critical**. The defaults come
-  from the threshold of the model: **Warning** starts at the threshold, **Minor** at 1.6 times the threshold, **Major**
-  at 3 times, and **Critical** at 4 times. Turn off the levels you do not need.
+If a real problem is missing in the table, choose a lower level.
 
-**How to choose the thresholds**
+### How to avoid an alarm storm
 
-Open the <DocLink product={props.product} path='anomaly/interface/anomaly-review-tab#anomaly-score-table'>Anomaly Score
-Table</DocLink> and look at the anomalies you know about. Find the lowest score of a real problem and use it for the
-first level. If **Warning** gives you too many alarms, turn it off and start with **Minor**.
-
-### See the alarms in ThingsBoard
-
-The alarms are on the **Alarms** page of ThingsBoard and on the device. By default, the page shows only active alarms.
-To see the anomalies that already ended, change the status in **Alarm filter**.
+An alarm storm is when so many alarms come at once that nobody reads them. It usually happens with the first scan,
+because this scan covers all data since the training.
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/monitoring-alarm-details.webp',
-    alt: 'Alarm details in ThingsBoard with the severity Major and the additional info that contains the reason, the peak value, and the expected range',
-    caption: 'The details of an alarm.',
+    src: '/src/assets/images/trendz/anomaly/monitoring-storm.svg',
+    alt: 'Two ways to turn on monitoring: with all three switches at once, the first scan raises alarms for ten old anomalies; with Periodic Scanning first and Generate Alerts after the first scan, old anomalies raise no alarms, and a new anomaly raises one alarm',
+    caption: 'Turn on scanning first, and alarms after the first scan.',
   },
 ]} />
 
-The details contain the reason: the field, its peak value, and the expected range. Rule chains receive them together
-with the alarm, so you can add the reason to a notification.
+<Steps>
+1. Turn on **Periodic Scanning** and click **Save Changes**. The first scan starts.
+2. Wait until the scan ends. You see it on the **Tasks** tab.
+3. Check the new anomalies and choose the levels.
+4. Turn on **Generate Alerts** and click **Save Changes** again.
+</Steps>
 
-## Scan historical data (reprocess)
+If there are still too many alarms:
 
-You can scan any period with a trained model, without a schedule. Use it to check a period before the training, to scan
-new devices, or to see the latest hours now.
+- **Start with a higher level**, like **Major**. Add the lower ones later.
+- **Scan only similar devices.** A device that works differently from the trained ones looks anomalous all the time.
+- **Correct the model.** If the same normal event raises alarms again and again,
+  <DocLink product={props.product} path='anomaly/interface/clusters-tab#mark-a-cluster-as-normal-or-anomalous'>mark its
+  cluster as normal</DocLink>.
+
+### See alarms in ThingsBoard
+
+You can find the alarms on the **Alarms** page, on the device, and on your dashboards.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-alarms-list.webp',
+    alt: 'Alarms page of ThingsBoard with the filter highlighted and six alarms of the type Energy anomaly, five Warning and one Major',
+    caption: 'The Alarms page, with ended anomalies.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-alarms-details.webp',
+    alt: 'Alarm details with the severity Major and the additional info highlighted: the peak value 574 and the expected range from 157 to 324',
+    caption: 'The details of an alarm, with the reason.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-alarms-device.webp',
+    alt: 'Device details in ThingsBoard with the Alarms tab highlighted and three alarms of the device',
+    caption: 'The Alarms tab of a device.',
+  },
+]} />
+
+- **To see anomalies that already ended**, click **Filter: Active** and turn off **Active**. By default, the list shows
+  only active alarms.
+- **To see the reason**, open the details of the alarm. **Additional info** has the peak value and the expected range.
+
+### See alarms in Trendz
+
+The <DocLink product={props.product} path='anomaly/interface/anomaly-review-tab'>Anomaly Review tab</DocLink> shows the
+severity of the alarm next to its anomaly.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-alarms-trendz.webp',
+    alt: 'Anomaly Review tab with the alarm severity Major highlighted in the details of the anomaly and in the Anomaly Score Table',
+    caption: 'The same Major alarm in Trendz.',
+  },
+]} />
+
+### Get notifications
+
+ThingsBoard tells tenant administrators about every new alarm. Click the bell to see the notifications.
+
+<ImageGallery images={[
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-alarms-bell.webp',
+    alt: 'ThingsBoard with the bell highlighted and notifications about new alarms of the type Energy anomaly',
+    caption: 'Notifications about new alarms.',
+  },
+]} />
+
+To notify other people, change the recipients in the **New alarm** rule. To send emails, turn on **Email** in its
+template. See <DocLink product={Products.PE} path='user-guide/notifications'>Notifications</DocLink>.
+
+## Manual scan
+
+Scan any period when you need it: check old data, new devices, or the last hours.
 
 <Steps>
-1. Open the model and click **Scan Recent Data**. On the **Models** tab, select the model and click **Run Scan**.
-2. Choose the date range. The default is the last 7 days.
-3. Choose the items. The options are the same as in [Periodic scanning](#periodic-scanning).
-4. Click **Run**.
+1. Open the model and click **Scan Recent Data**.
+2. Choose the date range and the devices, then click **Run**.
 </Steps>
 
 <ImageGallery images={[
   {
-    src: '/src/assets/images/trendz/anomaly/scan-recent-data.webp',
-    alt: 'Run Reprocess Task dialog with the date range, the scope, and the Run button highlighted',
-    caption: 'Steps 2–4: the date range, the items, and Run.',
+    src: '/src/assets/images/trendz/anomaly/monitoring-manual-1-button.webp',
+    alt: 'Result tab of an anomaly model with the Scan Recent Data button highlighted',
+    caption: 'Step 1: Scan Recent Data.',
+  },
+  {
+    src: '/src/assets/images/trendz/anomaly/monitoring-manual-2-dialog.webp',
+    alt: 'Scan Recent Data dialog with the date range, the scope, and the Run button highlighted',
+    caption: 'Step 2: the date range, the devices, and Run.',
   },
 ]} />
 
-The new anomalies replace the old ones in this period. This scan does not save scores to ThingsBoard and does not raise
-alarms. Only scheduled scans do.
+<Aside type="note">
+A manual scan replaces the anomalies of this period. It does not save scores to ThingsBoard and does not raise alarms.
+</Aside>
 
-## After a new training
+## After retraining
 
-When a model trains again, its monitoring is turned off: the scanning, the saved scores, and the alarms. The new model
-has another threshold, so the old alarm levels do not fit it. Check the first results, open the monitoring settings, and
-turn on what you need.
+- **You train the model again with the same settings**: Monitoring stays on.
+- **You change a setting that needs a new training**: Trendz turns off all three switches. Check the new anomalies first.
+  Then open the monitoring settings and turn on what you need.
 
-To see that the scans work, open the <DocLink product={props.product} path='anomaly/interface/workspace#tasks-tab'>Tasks
-tab</DocLink>.
+The alarm levels do not change after a training. If the model has a new threshold, update them too.
+
+## Where to go next
+
+<InstallationCardGrid product={props.product} items={[
+  {
+    path: 'anomaly/visualization',
+    title: 'Visualize Anomaly Data',
+    description: 'Show anomalies and their scores in Trendz views and on ThingsBoard dashboards.',
+    icon: '/src/assets/images/trendz/vibration/icon-spectrum.svg',
+    accent: '#10b981',
+    hero: true,
+  },
+  {
+    path: 'anomaly/interface/anomaly-review-tab',
+    title: 'Anomaly Review Tab',
+    description: 'Look at each anomaly, its reasons, and the readings around it.',
+    icon: '/src/assets/images/trendz/vibration/icon-book.svg',
+    accent: '#7c3aed',
+    hero: true,
+  },
+  {
+    path: 'anomaly/how-it-works',
+    title: 'How It Works',
+    description: 'How the model learns normal behavior and scores new data.',
+    icon: '/src/assets/images/trendz/vibration/icon-clock.svg',
+    accent: '#2A7DEC',
+    hero: true,
+  },
+]} />
